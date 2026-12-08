@@ -8,7 +8,6 @@ import { socialLinkSchema, type SocialLinkValues } from "@/lib/validators";
 import { createSocialLink, updateSocialLink, deleteSocialLink } from "@/lib/data/actions";
 import { normalizeUrl } from "@/lib/utils";
 import { Button, Input, Label, Card, Badge } from "@/components/ui";
-import { Loader2, Edit2, Trash2, X, CheckCircle2, Share2 } from "lucide-react";
 
 interface SocialLink {
   id: string;
@@ -129,14 +128,14 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
             </h2>
             {editingLink && (
               <Button onClick={handleCancelEdit} variant="ghost" size="sm" className="h-8 w-8 p-0">
-                <X className="h-4 w-4" />
+                <i className="fa-solid fa-xmark h-4 w-4" aria-hidden="true" />
               </Button>
             )}
           </div>
 
           {success && (
             <div className="border border-border p-3 rounded-sm bg-surface flex items-center space-x-2 text-caption">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <i className="fa-solid fa-circle-check h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{success}</span>
             </div>
           )}
@@ -204,7 +203,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
             <div className="pt-2 flex gap-3">
               <Button type="submit" disabled={isSubmitting} className="flex-1">
                 {isSubmitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : editingLink ? (
                   "Update Link"
                 ) : (
@@ -235,7 +234,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
             >
               <div className="space-y-1 truncate pr-4">
                 <div className="flex items-center space-x-2">
-                  <Share2 className="h-4 w-4 text-foreground" />
+                  <i className="fa-solid fa-share-nodes h-4 w-4 text-foreground" aria-hidden="true" />
                   <span className="text-body font-bold text-foreground">{link.label}</span>
                   <Badge className="uppercase tracking-wider text-[9px] py-0.5 px-1.5">
                     {link.platform}
@@ -254,7 +253,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
                   disabled={isSubmitting}
                   className="h-8 w-8 p-0"
                 >
-                  <Edit2 className="h-3.5 w-3.5" />
+                  <i className="fa-solid fa-pen h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
                 <Button
                   variant="ghost"
@@ -263,7 +262,7 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
                   disabled={isSubmitting}
                   className="h-8 w-8 p-0"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                 </Button>
               </div>
             </Card>

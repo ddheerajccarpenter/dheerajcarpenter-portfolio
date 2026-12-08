@@ -8,7 +8,6 @@ import {
   deleteServiceOffering,
 } from "@/lib/data/actions";
 import { Button, Input, Textarea, Card } from "@/components/ui";
-import { Plus, Trash2, Edit2, Wrench, CheckCircle2 } from "lucide-react";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
 
@@ -131,7 +130,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
           </p>
         </div>
         <Button onClick={() => handleOpenEdit()} className="shrink-0 inline-flex items-center">
-          <Plus className="mr-2 h-4 w-4" />
+          <i className="fa-solid fa-plus mr-2 h-4 w-4" aria-hidden="true" />
           Add Service
         </Button>
       </div>
@@ -239,7 +238,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
       {/* Services Grid */}
       {items.length === 0 ? (
         <div className="p-12 text-center border border-dashed border-border rounded-sm text-muted">
-          <Wrench className="mx-auto h-8 w-8 mb-3 opacity-50" />
+          <i className="fa-solid fa-wrench mx-auto h-8 w-8 mb-3 opacity-50" aria-hidden="true" />
           <p className="text-body font-medium">No service offerings created yet.</p>
           <p className="text-small text-muted mt-1">Click &quot;Add Service&quot; to list your consulting or development offerings.</p>
         </div>
@@ -279,7 +278,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                     <ul className="space-y-1.5">
                       {item.deliverables.map((d, idx) => (
                         <li key={idx} className="flex items-start text-small text-muted">
-                          <CheckCircle2 className="h-4 w-4 mr-2 text-foreground shrink-0 mt-0.5" />
+                          <i className="fa-solid fa-circle-check h-4 w-4 mr-2 text-foreground shrink-0 mt-0.5" aria-hidden="true" />
                           <span>{d}</span>
                         </li>
                       ))}
@@ -295,10 +294,10 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
 
                 <div className="flex items-center space-x-2">
                   <Button variant="ghost" size="sm" onClick={() => handleOpenEdit(item)}>
-                    <Edit2 className="h-4 w-4" />
+                    <i className="fa-solid fa-pen h-4 w-4" aria-hidden="true" />
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => handleDelete(item.id)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
+                    <i className="fa-solid fa-trash h-4 w-4 text-red-500" aria-hidden="true" />
                   </Button>
                 </div>
               </div>

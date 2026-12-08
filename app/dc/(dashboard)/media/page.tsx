@@ -4,7 +4,6 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { deleteStorageFile } from "@/lib/data/actions";
 import { Button, Input, Card, Label } from "@/components/ui";
-import { Loader2, Search, Grid, List, Copy, Trash2, Upload, FileText, Check, ExternalLink } from "lucide-react";
 
 interface StorageFile {
   name: string;
@@ -150,12 +149,12 @@ export default function MediaLibraryPage() {
           >
             {uploading ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                 Uploading...
               </>
             ) : (
               <>
-                <Upload className="mr-2 h-4 w-4" />
+                <i className="fa-solid fa-upload mr-2 h-4 w-4" aria-hidden="true" />
                 Upload File
               </>
             )}
@@ -212,7 +211,7 @@ export default function MediaLibraryPage() {
 
           <div className="flex flex-col md:flex-row justify-between items-stretch md:items-center gap-4 bg-surface border border-border p-4 rounded-sm">
             <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+              <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" aria-hidden="true" />
               <Input
                 placeholder="Search file name..."
                 className="pl-9 h-10 w-full"
@@ -228,7 +227,7 @@ export default function MediaLibraryPage() {
                   viewMode === "grid" ? "border-foreground bg-foreground text-background" : "border-border hover:bg-surface"
                 }`}
               >
-                <Grid className="h-4 w-4" />
+                <i className="fa-solid fa-table-cells h-4 w-4" aria-hidden="true" />
               </button>
               <button
                 onClick={() => setViewMode("list")}
@@ -236,19 +235,19 @@ export default function MediaLibraryPage() {
                   viewMode === "list" ? "border-foreground bg-foreground text-background" : "border-border hover:bg-surface"
                 }`}
               >
-                <List className="h-4 w-4" />
+                <i className="fa-solid fa-list h-4 w-4" aria-hidden="true" />
               </button>
             </div>
           </div>
 
           {loading ? (
             <div className="flex flex-col items-center justify-center py-20">
-              <Loader2 className="h-8 w-8 animate-spin text-muted" />
+              <i className="fa-solid fa-spinner h-8 w-8 animate-spin text-muted" aria-hidden="true" />
               <p className="text-caption text-muted mt-2">Loading library files...</p>
             </div>
           ) : filteredFiles.length === 0 ? (
             <div className="border border-border border-dashed p-16 text-center rounded-sm bg-background text-muted">
-              <FileText className="h-10 w-10 mx-auto mb-3" />
+              <i className="fa-solid fa-file-lines h-10 w-10 mx-auto mb-3" aria-hidden="true" />
               <p className="text-body font-medium">No assets found</p>
               <p className="text-caption">Upload files to display them here.</p>
             </div>
@@ -269,7 +268,7 @@ export default function MediaLibraryPage() {
                           className="h-full w-full object-cover"
                         />
                       ) : (
-                        <FileText className="h-12 w-12 text-muted" />
+                        <i className="fa-solid fa-file-lines h-12 w-12 text-muted" aria-hidden="true" />
                       )}
                     </div>
 
@@ -290,9 +289,9 @@ export default function MediaLibraryPage() {
                           title="Copy Public URL"
                         >
                           {copiedId === file.name ? (
-                            <Check className="h-3.5 w-3.5 text-foreground" />
+                            <i className="fa-solid fa-check h-3.5 w-3.5 text-foreground" aria-hidden="true" />
                           ) : (
-                            <Copy className="h-3.5 w-3.5" />
+                            <i className="fa-solid fa-copy h-3.5 w-3.5" aria-hidden="true" />
                           )}
                         </button>
                         <a
@@ -302,14 +301,14 @@ export default function MediaLibraryPage() {
                           className="p-1 text-muted hover:text-foreground transition-colors"
                           title="Open in new tab"
                         >
-                          <ExternalLink className="h-3.5 w-3.5" />
+                          <i className="fa-solid fa-up-right-from-square h-3.5 w-3.5" aria-hidden="true" />
                         </a>
                         <button
                           onClick={() => handleDelete(file.name)}
                           className="p-1 text-muted hover:text-foreground transition-colors"
                           title="Delete File"
                         >
-                          <Trash2 className="h-3.5 w-3.5" />
+                          <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                         </button>
                       </div>
                     </div>
@@ -331,7 +330,7 @@ export default function MediaLibraryPage() {
                         {isImage ? (
                           <img src={publicUrl} alt={file.name} className="h-full w-full object-cover" />
                         ) : (
-                          <FileText className="h-5 w-5 text-muted" />
+                          <i className="fa-solid fa-file-lines h-5 w-5 text-muted" aria-hidden="true" />
                         )}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -353,12 +352,12 @@ export default function MediaLibraryPage() {
                       >
                         {copiedId === file.name ? (
                           <>
-                            <Check className="h-3 w-3 mr-1" />
+                            <i className="fa-solid fa-check h-3 w-3 mr-1" aria-hidden="true" />
                             Copied
                           </>
                         ) : (
                           <>
-                            <Copy className="h-3 w-3 mr-1" />
+                            <i className="fa-solid fa-copy h-3 w-3 mr-1" aria-hidden="true" />
                             Copy Link
                           </>
                         )}
@@ -370,7 +369,7 @@ export default function MediaLibraryPage() {
                         className="p-2 border border-border rounded-sm hover:bg-surface transition-colors"
                         title="Open File"
                       >
-                        <ExternalLink className="h-3.5 w-3.5" />
+                        <i className="fa-solid fa-up-right-from-square h-3.5 w-3.5" aria-hidden="true" />
                       </a>
                       <Button
                         onClick={() => handleDelete(file.name)}
@@ -378,7 +377,7 @@ export default function MediaLibraryPage() {
                         size="sm"
                         className="h-8 p-2"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                     </div>
                   </div>

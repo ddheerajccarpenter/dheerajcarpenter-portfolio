@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { exportDatabaseContent } from "@/lib/data/actions";
 import { Button, Card } from "@/components/ui";
-import { Loader2, Download, Database, Cloud, FileCode, CheckCircle2, AlertCircle } from "lucide-react";
 
 export default function BackupCenterPage() {
   const [isExporting, setIsExporting] = useState(false);
@@ -61,14 +60,14 @@ export default function BackupCenterPage() {
 
       {success && (
         <div className="border border-border p-4 rounded-sm bg-surface flex items-center space-x-3 text-small text-foreground">
-          <CheckCircle2 className="h-5 w-5 shrink-0" />
+          <i className="fa-solid fa-circle-check h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{success}</span>
         </div>
       )}
 
       {errorMsg && (
         <div className="border border-border p-4 rounded-sm bg-surface flex items-center space-x-3 text-small text-foreground">
-          <AlertCircle className="h-5 w-5 shrink-0" />
+          <i className="fa-solid fa-circle-exclamation h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -78,7 +77,7 @@ export default function BackupCenterPage() {
         <Card className="p-6 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center space-x-2 border-b border-border pb-2">
-              <Database className="h-4 w-4 text-muted" />
+              <i className="fa-solid fa-database h-4 w-4 text-muted" aria-hidden="true" />
               <h2 className="text-h3 font-bold">SQL Database Export</h2>
             </div>
             <p className="text-caption text-muted">
@@ -94,12 +93,12 @@ export default function BackupCenterPage() {
           <Button onClick={handleExport} disabled={isExporting} className="w-full mt-4">
             {isExporting ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                 Compiling...
               </>
             ) : (
               <>
-                <Download className="mr-2 h-4 w-4" />
+                <i className="fa-solid fa-download mr-2 h-4 w-4" aria-hidden="true" />
                 Export Database
               </>
             )}
@@ -110,7 +109,7 @@ export default function BackupCenterPage() {
         <Card className="p-6 space-y-4 flex flex-col justify-between">
           <div className="space-y-3">
             <div className="flex items-center space-x-2 border-b border-border pb-2">
-              <Cloud className="h-4 w-4 text-muted" />
+              <i className="fa-solid fa-cloud h-4 w-4 text-muted" aria-hidden="true" />
               <h2 className="text-h3 font-bold">Storage Buckets Health</h2>
             </div>
             <p className="text-caption text-muted">
@@ -137,7 +136,7 @@ export default function BackupCenterPage() {
       {/* Backup Logs */}
       <Card className="space-y-4">
         <div className="flex items-center space-x-2 border-b border-border pb-2">
-          <FileCode className="h-4 w-4 text-muted" />
+          <i className="fa-solid fa-file-code h-4 w-4 text-muted" aria-hidden="true" />
           <h2 className="text-h3 font-bold">Recent Backup Snapshots</h2>
         </div>
 

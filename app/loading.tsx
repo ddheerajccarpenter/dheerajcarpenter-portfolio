@@ -1,13 +1,12 @@
 import { Skeleton } from "@/components/ui/skeleton";
 import { Container } from "@/components/layout/container";
-import { Loader2 } from "lucide-react";
 
 export default function RootLoading() {
   return (
     <div className="py-16 md:py-24 space-y-12">
       {/* Top spinner status indicator */}
       <div className="flex items-center justify-center space-x-2 text-muted pb-4">
-        <Loader2 className="h-5 w-5 animate-spin text-foreground" />
+        <i className="fa-solid fa-spinner h-5 w-5 animate-spin text-foreground" aria-hidden="true" />
         <span className="text-caption font-semibold uppercase tracking-widest">
           Loading Page...
         </span>

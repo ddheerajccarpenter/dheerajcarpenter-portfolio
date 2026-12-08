@@ -6,19 +6,6 @@ import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
-import {
-  Mail,
-  FileText,
-  ArrowUpRight,
-  Download,
-  Github,
-  Linkedin,
-  Twitter,
-  Instagram,
-  Youtube,
-  Globe,
-  type LucideIcon,
-} from "lucide-react";
 
 export const revalidate = 3600;
 
@@ -38,14 +25,16 @@ export const metadata: Metadata = {
   },
 };
 
-const PLATFORM_ICONS: Record<string, LucideIcon> = {
-  github: Github,
-  linkedin: Linkedin,
-  twitter: Twitter,
-  instagram: Instagram,
-  youtube: Youtube,
-  email: Mail,
-  website: Globe,
+const PLATFORM_ICONS: Record<string, string> = {
+  github: "fa-brands fa-github",
+  linkedin: "fa-brands fa-linkedin",
+  twitter: "fa-brands fa-x-twitter",
+  instagram: "fa-brands fa-instagram",
+  youtube: "fa-brands fa-youtube",
+  dribbble: "fa-brands fa-dribbble",
+  behance: "fa-brands fa-behance",
+  email: "fa-solid fa-envelope",
+  website: "fa-solid fa-globe",
 };
 
 export default async function ContactPage() {
@@ -92,7 +81,7 @@ export default async function ContactPage() {
                 {contactEmail && (
                   <div className="space-y-2">
                     <span className="text-caption font-semibold uppercase tracking-wider text-muted flex items-center gap-2">
-                      <Mail className="h-3.5 w-3.5 text-foreground opacity-80" />
+                      <i className="fa-solid fa-envelope h-3.5 w-3.5 text-foreground opacity-80" aria-hidden="true" />
                       Direct Email
                     </span>
                     <div>
@@ -104,13 +93,13 @@ export default async function ContactPage() {
                 {resumeUrl && (
                   <div className="space-y-3">
                     <span className="text-caption font-semibold uppercase tracking-wider text-muted flex items-center gap-2">
-                      <FileText className="h-3.5 w-3.5 text-foreground opacity-80" />
+                      <i className="fa-solid fa-file-lines h-3.5 w-3.5 text-foreground opacity-80" aria-hidden="true" />
                       Curriculum Vitae
                     </span>
                     <Button asChild variant="secondary" size="md">
                       <a href={resumeUrl} download={resumeFilename} target="_blank" rel="noopener noreferrer">
                         Download Resume (PDF)
-                        <Download className="h-4 w-4 ml-1.5 opacity-80" />
+                        <i className="fa-solid fa-download h-4 w-4 ml-1.5 opacity-80" aria-hidden="true" />
                       </a>
                     </Button>
                   </div>
@@ -125,7 +114,7 @@ export default async function ContactPage() {
                   </h3>
                   <div className="flex flex-col space-y-2.5 pt-1">
                     {socialLinks.map((link) => {
-                      const Icon = PLATFORM_ICONS[link.platform as keyof typeof PLATFORM_ICONS] || Globe;
+                      const iconClass = PLATFORM_ICONS[link.platform] || "fa-solid fa-globe";
                       return (
                         <a
                           key={link.id}
@@ -134,9 +123,9 @@ export default async function ContactPage() {
                           rel="noopener noreferrer"
                           className="inline-flex items-center text-small text-muted hover:text-foreground transition-all duration-180 gap-3 group px-3 py-2 rounded-xl hover:bg-surface/60 border border-transparent hover:border-border/60"
                         >
-                          <Icon className="h-4 w-4 text-muted group-hover:text-foreground shrink-0" aria-hidden="true" />
+                          <i className={`${iconClass} h-4 w-4 text-muted group-hover:text-foreground shrink-0`} aria-hidden="true" />
                           <span className="font-medium group-hover:underline underline-offset-4">{link.label}</span>
-                          <ArrowUpRight className="h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-foreground ml-auto" />
+                          <i className="fa-solid fa-up-right-from-square h-3.5 w-3.5 opacity-0 group-hover:opacity-100 transition-opacity text-foreground ml-auto" aria-hidden="true" />
                         </a>
                       );
                     })}

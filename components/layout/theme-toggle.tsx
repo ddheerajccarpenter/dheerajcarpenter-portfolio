@@ -4,7 +4,6 @@ import { useTheme } from "next-themes";
 import { useEffect, useState, useRef } from "react";
 import { cn } from "@/lib/utils";
 import { motion, AnimatePresence } from "motion/react";
-import { Sun, Moon } from "lucide-react";
 
 export function ThemeToggle({ className }: { className?: string }) {
   const { setTheme, resolvedTheme } = useTheme();
@@ -181,7 +180,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-center justify-center"
           >
-            <Moon className="h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-moon h-4 w-4 text-foreground" aria-hidden="true" />
           </motion.div>
         ) : (
           <motion.div
@@ -192,7 +191,7 @@ export function ThemeToggle({ className }: { className?: string }) {
             transition={{ duration: 0.22, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-center justify-center"
           >
-            <Sun className="h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-sun h-4 w-4 text-foreground" aria-hidden="true" />
           </motion.div>
         )}
       </AnimatePresence>

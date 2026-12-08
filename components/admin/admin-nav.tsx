@@ -8,24 +8,24 @@ import { createClient } from "@/lib/supabase/client";
 import { cn } from "@/lib/utils";
 import { ADMIN_NAV } from "@/lib/constants";
 
-const NAV_FLATICON_CLASSES: Record<string, string> = {
-  "/dc": "fi fi-br-apps",
-  "/dc/content": "fi fi-br-file",
-  "/dc/notifications": "fi fi-br-bell",
-  "/dc/projects": "fi fi-br-folder",
-  "/dc/posts": "fi fi-br-edit",
-  "/dc/services": "fi fi-br-cube",
-  "/dc/testimonials": "fi fi-br-comment-alt",
-  "/dc/experience": "fi fi-br-calendar",
-  "/dc/skills": "fi fi-br-layers",
-  "/dc/media": "fi fi-br-picture",
-  "/dc/messages": "fi fi-br-envelope",
-  "/dc/notes": "fi fi-br-copy",
-  "/dc/audit-logs": "fi fi-br-shield-check",
-  "/dc/seo": "fi fi-br-search",
-  "/dc/settings": "fi fi-br-settings",
-  "/dc/analytics": "fi fi-br-chart-histogram",
-  "/dc/users": "fi fi-br-users",
+const NAV_FA_CLASSES: Record<string, string> = {
+  "/dc": "fa-solid fa-table-cells-large",
+  "/dc/content": "fa-solid fa-file-lines",
+  "/dc/notifications": "fa-solid fa-bell",
+  "/dc/projects": "fa-solid fa-folder",
+  "/dc/posts": "fa-solid fa-pen-to-square",
+  "/dc/services": "fa-solid fa-cube",
+  "/dc/testimonials": "fa-solid fa-comment-dots",
+  "/dc/experience": "fa-solid fa-calendar-days",
+  "/dc/skills": "fa-solid fa-layer-group",
+  "/dc/media": "fa-solid fa-images",
+  "/dc/messages": "fa-solid fa-envelope",
+  "/dc/notes": "fa-solid fa-note-sticky",
+  "/dc/audit-logs": "fa-solid fa-shield-halved",
+  "/dc/seo": "fa-solid fa-magnifying-glass",
+  "/dc/settings": "fa-solid fa-gear",
+  "/dc/analytics": "fa-solid fa-chart-column",
+  "/dc/users": "fa-solid fa-users",
 };
 
 /** Categorised navigation sections for clear administrative hierarchy */
@@ -79,7 +79,7 @@ export function AdminSidebar() {
         <div className="shrink-0 pb-2 border-b border-border/60">
           <div className="flex items-center space-x-2.5 px-2">
             <div className="h-8 w-8 rounded-lg bg-foreground text-background flex items-center justify-center font-bold text-small shadow-xs">
-              <i className="fi fi-br-settings text-sm" aria-hidden="true" />
+              <i className="fa-solid fa-gear text-sm" aria-hidden="true" />
             </div>
             <div>
               <h2 className="text-small font-bold tracking-tight text-foreground leading-tight">
@@ -107,7 +107,7 @@ export function AdminSidebar() {
                   const item = navMap.get(href);
                   if (!item) return null;
 
-                  const iconClass = NAV_FLATICON_CLASSES[item.href] || "fi fi-br-settings";
+                  const iconClass = NAV_FA_CLASSES[item.href] || "fa-solid fa-gear";
                   const isActive =
                     item.href === "/dc"
                       ? pathname === "/dc"
@@ -156,7 +156,7 @@ export function AdminSidebar() {
           className="flex w-full items-center px-3 py-2 text-small font-medium text-muted hover:text-red-500 rounded-md transition-colors hover:bg-red-500/10 group"
         >
           <i
-            className="fi fi-br-sign-out-alt mr-3 text-base leading-none shrink-0 transition-transform group-hover:-translate-x-0.5"
+            className="fa-solid fa-right-from-bracket mr-3 text-base leading-none shrink-0 transition-transform group-hover:-translate-x-0.5"
             aria-hidden="true"
           />
           Sign Out
@@ -183,9 +183,9 @@ export function AdminMobileNav() {
   };
 
   const primaryNav = [
-    { href: "/dc", label: "Overview", icon: "fi fi-br-apps" },
-    { href: "/dc/content", label: "Content", icon: "fi fi-br-file" },
-    { href: "/dc/projects", label: "Projects", icon: "fi fi-br-folder" },
+    { href: "/dc", label: "Overview", icon: "fa-solid fa-table-cells-large" },
+    { href: "/dc/content", label: "Content", icon: "fa-solid fa-file-lines" },
+    { href: "/dc/projects", label: "Projects", icon: "fa-solid fa-folder" },
   ];
 
   return (
@@ -225,7 +225,7 @@ export function AdminMobileNav() {
               isOpen ? "text-foreground font-bold bg-surface" : "text-muted hover:text-foreground"
             )}
           >
-            <i className="fi fi-br-menu-burger text-base mb-0.5 leading-none" aria-hidden="true" />
+            <i className="fa-solid fa-bars text-base mb-0.5 leading-none" aria-hidden="true" />
             <span className="text-[11px] tracking-tight">More</span>
           </button>
         </div>
@@ -254,7 +254,7 @@ export function AdminMobileNav() {
             >
               <div className="flex items-center justify-between border-b border-border pb-3 px-1">
                 <div className="flex items-center space-x-2">
-                  <i className="fi fi-br-apps text-foreground text-sm" />
+                  <i className="fa-solid fa-table-cells-large text-foreground text-sm" aria-hidden="true" />
                   <span className="text-caption uppercase tracking-wider font-bold text-foreground">
                     Admin Navigation
                   </span>
@@ -264,7 +264,7 @@ export function AdminMobileNav() {
                   className="text-muted hover:text-foreground p-1 rounded-md"
                   aria-label="Close menu"
                 >
-                  <i className="fi fi-br-cross text-sm" />
+                  <i className="fa-solid fa-xmark text-sm" aria-hidden="true" />
                 </button>
               </div>
 
@@ -279,7 +279,7 @@ export function AdminMobileNav() {
                         const item = ADMIN_NAV.find((i) => i.href === href);
                         if (!item) return null;
 
-                        const iconClass = NAV_FLATICON_CLASSES[item.href] || "fi fi-br-settings";
+                        const iconClass = NAV_FA_CLASSES[item.href] || "fa-solid fa-gear";
                         const isActive =
                           item.href === "/dc"
                             ? pathname === "/dc"
@@ -310,7 +310,7 @@ export function AdminMobileNav() {
                   onClick={handleLogout}
                   className="flex w-full items-center space-x-3 px-3 py-2.5 rounded-lg text-small font-medium text-red-500 hover:bg-red-500/10 transition-colors border-t border-border mt-3"
                 >
-                  <i className="fi fi-br-sign-out-alt text-base leading-none" aria-hidden="true" />
+                  <i className="fa-solid fa-right-from-bracket text-base leading-none" aria-hidden="true" />
                   <span>Logout</span>
                 </button>
               </div>

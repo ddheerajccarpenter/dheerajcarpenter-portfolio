@@ -8,7 +8,6 @@ import { upsertSeoMetadata } from "@/lib/data/actions";
 import { normalizeUrl } from "@/lib/utils";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
 import { MediaUpload } from "./media-upload";
-import { Loader2, CheckCircle2, AlertCircle, Search } from "lucide-react";
 
 interface SeoRecord {
   page_key: string;
@@ -149,7 +148,7 @@ export function SeoEditor({ initialRecords }: { initialRecords: SeoRecord[] }) {
             <h2 className="text-h3 font-bold tracking-tight capitalize">
               {selectedKey} Page SEO
             </h2>
-            <Search className="h-4 w-4 text-muted" />
+            <i className="fa-solid fa-magnifying-glass h-4 w-4 text-muted" aria-hidden="true" />
           </div>
 
           <div className="space-y-2">
@@ -204,7 +203,7 @@ export function SeoEditor({ initialRecords }: { initialRecords: SeoRecord[] }) {
         <Button type="submit" disabled={isSubmitting} className="w-full">
           {isSubmitting ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
               Saving settings...
             </>
           ) : (

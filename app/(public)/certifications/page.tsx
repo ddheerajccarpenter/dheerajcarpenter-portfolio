@@ -4,7 +4,6 @@ import { Card, Button } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { Award, ExternalLink, Calendar, Download } from "lucide-react";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -57,7 +56,7 @@ export default async function PublicCertificationsPage() {
           {certifications.length === 0 ? (
             <AnimateIn variant="fade-rise" distance={14}>
               <div className="border border-border p-12 sm:p-16 text-center text-muted rounded-2xl bg-surface/40 space-y-3">
-                <Award className="mx-auto h-10 w-10 text-foreground/50" />
+                <i className="fa-solid fa-award mx-auto h-10 w-10 text-foreground/50" aria-hidden="true" />
                 <h3 className="text-lg font-bold text-foreground">Credentials &amp; Coursework</h3>
                 <p className="text-small text-muted max-w-md mx-auto leading-relaxed">
                   Verified coursework and technical certificates in software development and computer engineering are currently being cataloged.
@@ -72,14 +71,14 @@ export default async function PublicCertificationsPage() {
                     <div className="space-y-4">
                       <div className="flex items-start space-x-4">
                         <div className="p-3 bg-surface-overlay border border-border rounded-xl shrink-0 shadow-xs">
-                          <Award className="h-6 w-6 text-foreground opacity-80" />
+                          <i className="fa-solid fa-award h-6 w-6 text-foreground opacity-80" aria-hidden="true" />
                         </div>
                         <div className="space-y-1">
                           <h2 className="text-h3 font-bold text-foreground leading-snug">{cert.title}</h2>
                           <p className="text-body font-medium text-muted">{cert.issuer}</p>
                           {cert.issue_date && (
                             <p className="text-caption text-muted flex items-center gap-1.5 pt-1 font-mono">
-                              <Calendar className="h-3 w-3 text-muted shrink-0" />
+                              <i className="fa-solid fa-calendar h-3 w-3 text-muted shrink-0" aria-hidden="true" />
                               <span>Issued: {new Date(cert.issue_date).toLocaleDateString("en-US", { month: "long", year: "numeric" })}</span>
                             </p>
                           )}
@@ -92,7 +91,7 @@ export default async function PublicCertificationsPage() {
                         <Button asChild variant="primary" size="sm" className="group icon-nudge press-active">
                           <a href={cert.credential_link} target="_blank" rel="noopener noreferrer">
                             Verify Credential
-                            <ExternalLink className="h-3.5 w-3.5 ml-1.5" />
+                            <i className="fa-solid fa-up-right-from-square h-3.5 w-3.5 ml-1.5" aria-hidden="true" />
                           </a>
                         </Button>
                       )}
@@ -101,7 +100,7 @@ export default async function PublicCertificationsPage() {
                         <Button asChild variant="secondary" size="sm" className="group icon-nudge press-active">
                           <a href={cert.certificate_path} target="_blank" rel="noopener noreferrer">
                             View Certificate PDF
-                            <Download className="h-3.5 w-3.5 ml-1.5" />
+                            <i className="fa-solid fa-download h-3.5 w-3.5 ml-1.5" aria-hidden="true" />
                           </a>
                         </Button>
                       )}

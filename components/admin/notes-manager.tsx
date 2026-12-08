@@ -8,7 +8,6 @@ import {
   deleteAdminNote,
 } from "@/lib/data/actions";
 import { Button, Input, Textarea, Card } from "@/components/ui";
-import { Plus, Trash2, Pin, CheckSquare, Square, StickyNote, Copy, Check } from "lucide-react";
 
 interface NotesManagerProps {
   initialNotes: AdminNote[];
@@ -140,7 +139,7 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
           }
           className="shrink-0 inline-flex items-center"
         >
-          <Plus className="mr-2 h-4 w-4" />
+          <i className="fa-solid fa-plus mr-2 h-4 w-4" aria-hidden="true" />
           Add Note
         </Button>
       </div>
@@ -231,7 +230,7 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
       {/* Grid of Notes */}
       {notes.length === 0 ? (
         <div className="p-12 text-center border border-dashed border-border rounded-sm text-muted">
-          <StickyNote className="mx-auto h-8 w-8 mb-3 opacity-50" />
+          <i className="fa-solid fa-note-sticky mx-auto h-8 w-8 mb-3 opacity-50" aria-hidden="true" />
           <p className="text-body font-medium">No notes created yet.</p>
           <p className="text-small text-muted mt-1">Click &quot;Add Note&quot; above to write quick thoughts or task checklists.</p>
         </div>
@@ -257,9 +256,9 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
                       className="text-muted hover:text-foreground transition-colors"
                     >
                       {note.completed ? (
-                        <CheckSquare className="h-5 w-5 text-foreground" />
+                        <i className="fa-solid fa-square-check h-5 w-5 text-foreground" aria-hidden="true" />
                       ) : (
-                        <Square className="h-5 w-5" />
+                        <i className="fa-solid fa-square h-5 w-5" aria-hidden="true" />
                       )}
                     </button>
                     <h3
@@ -276,7 +275,7 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
                     className="text-muted hover:text-foreground transition-colors"
                     title={note.pinned ? "Unpin Note" : "Pin Note"}
                   >
-                    <Pin className={`h-4 w-4 ${note.pinned ? "fill-foreground text-foreground" : ""}`} />
+                    <i className={`fa-solid fa-thumbtack h-4 w-4 ${note.pinned ? "text-foreground" : "opacity-40"}`} aria-hidden="true" />
                   </button>
                 </div>
 
@@ -292,13 +291,13 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
 
                 <div className="flex items-center space-x-2">
                   <Button variant="ghost" size="sm" onClick={() => copyContent(note)} title="Copy Content">
-                    {copiedId === note.id ? <Check className="h-3.5 w-3.5 text-foreground" /> : <Copy className="h-3.5 w-3.5" />}
+                    {copiedId === note.id ? <i className="fa-solid fa-check h-3.5 w-3.5 text-foreground" aria-hidden="true" /> : <i className="fa-solid fa-copy h-3.5 w-3.5" aria-hidden="true" />}
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => setEditingNote(note)}>
                     Edit
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => handleDelete(note.id)}>
-                    <Trash2 className="h-3.5 w-3.5 text-red-500" />
+                    <i className="fa-solid fa-trash h-3.5 w-3.5 text-red-500" aria-hidden="true" />
                   </Button>
                 </div>
               </div>

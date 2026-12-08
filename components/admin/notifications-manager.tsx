@@ -9,7 +9,6 @@ import {
 } from "@/lib/data/actions";
 import { Button, Input, Textarea, Card } from "@/components/ui";
 import { useAdminToast } from "@/components/admin/admin-toast";
-import { Megaphone, Plus, Trash2, Bell, AlertTriangle, CheckCircle2, Eye, EyeOff, Loader2 } from "lucide-react";
 
 interface NotificationsManagerProps {
   initialNotifications: PublicNotification[];
@@ -90,10 +89,10 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
   };
 
   const iconMap = {
-    info: <Bell className="h-4 w-4 text-foreground shrink-0" />,
-    announcement: <Megaphone className="h-4 w-4 text-foreground shrink-0" />,
-    alert: <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />,
-    success: <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />,
+    info: <i className="fa-solid fa-bell h-4 w-4 text-foreground shrink-0" aria-hidden="true" />,
+    announcement: <i className="fa-solid fa-bullhorn h-4 w-4 text-foreground shrink-0" aria-hidden="true" />,
+    alert: <i className="fa-solid fa-triangle-exclamation h-4 w-4 text-amber-500 shrink-0" aria-hidden="true" />,
+    success: <i className="fa-solid fa-circle-check h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />,
   };
 
   return (
@@ -102,7 +101,7 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-border pb-6">
         <div>
           <h1 className="text-h2 font-bold tracking-tight text-foreground flex items-center gap-2">
-            <Megaphone className="h-6 w-6 text-foreground" />
+            <i className="fa-solid fa-bullhorn h-6 w-6 text-foreground" aria-hidden="true" />
             Public Announcements & Notifications
           </h1>
           <p className="text-small text-muted mt-1">
@@ -114,7 +113,7 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
           variant={isCreating ? "secondary" : "primary"}
           className="shrink-0"
         >
-          {isCreating ? "Cancel" : <><Plus className="mr-2 h-4 w-4" /> Send Announcement</>}
+          {isCreating ? "Cancel" : <><i className="fa-solid fa-plus mr-2 h-4 w-4" aria-hidden="true" /> Send Announcement</>}
         </Button>
       </div>
 
@@ -189,7 +188,7 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
               <Button type="submit" variant="primary" disabled={isSubmitting}>
                 {isSubmitting ? (
                   <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                    <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                     Broadcasting...
                   </>
                 ) : (
@@ -209,7 +208,7 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
 
         {notifications.length === 0 ? (
           <Card className="p-8 text-center text-muted space-y-2">
-            <Megaphone className="h-8 w-8 mx-auto text-muted/60" />
+            <i className="fa-solid fa-bullhorn h-8 w-8 mx-auto text-muted/60" aria-hidden="true" />
             <p className="text-body font-medium text-foreground">No public notifications sent yet</p>
             <p className="text-caption text-muted">Click &quot;Send Announcement&quot; above to compose your first broadcast pop-up.</p>
           </Card>
@@ -257,11 +256,11 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
                   >
                     {notif.active ? (
                       <>
-                        <EyeOff className="mr-1.5 h-3.5 w-3.5" /> Deactivate
+                        <i className="fa-solid fa-eye-slash mr-1.5 h-3.5 w-3.5" aria-hidden="true" /> Deactivate
                       </>
                     ) : (
                       <>
-                        <Eye className="mr-1.5 h-3.5 w-3.5" /> Activate
+                        <i className="fa-solid fa-eye mr-1.5 h-3.5 w-3.5" aria-hidden="true" /> Activate
                       </>
                     )}
                   </Button>
@@ -271,7 +270,7 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
                     className="text-red-500 hover:bg-red-500/10 hover:text-red-600"
                     onClick={() => handleDelete(notif.id, notif.title)}
                   >
-                    <Trash2 className="h-4 w-4" />
+                    <i className="fa-solid fa-trash h-4 w-4" aria-hidden="true" />
                   </Button>
                 </div>
               </Card>

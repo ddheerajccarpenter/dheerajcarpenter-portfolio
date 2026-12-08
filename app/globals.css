@@ -298,16 +298,31 @@
 }
 
 /* ════════════════════════════════════════════════════════════
-   Clean Icon Treatment (Handcrafted, Optical Alignment, No Jitter)
+   Font Awesome Classic Solid Icon Treatment (Optical Alignment & Sizing)
    ════════════════════════════════════════════════════════════ */
-.fi, [class^="fi-"] {
-  display: inline-block;
+.fa-solid,
+.fa-brands,
+.fa-classic {
+  display: inline-flex !important;
+  align-items: center;
+  justify-content: center;
   vertical-align: middle;
+  line-height: 1;
   transition:
     transform 220ms cubic-bezier(0.16, 1, 0.3, 1),
     color 180ms ease,
     opacity 180ms ease;
 }
+
+.fa-solid.h-2\.5, .fa-brands.h-2\.5 { font-size: 0.625rem; }
+.fa-solid.h-3, .fa-brands.h-3 { font-size: 0.75rem; }
+.fa-solid.h-3\.5, .fa-brands.h-3\.5 { font-size: 0.875rem; }
+.fa-solid.h-4, .fa-brands.h-4 { font-size: 0.9375rem; }
+.fa-solid.h-5, .fa-brands.h-5 { font-size: 1.125rem; }
+.fa-solid.h-6, .fa-brands.h-6 { font-size: 1.375rem; }
+.fa-solid.h-8, .fa-brands.h-8 { font-size: 1.75rem; }
+.fa-solid.h-10, .fa-brands.h-10 { font-size: 2.25rem; }
+.fa-solid.h-12, .fa-brands.h-12 { font-size: 2.75rem; }
 
 /* ════════════════════════════════════════════════════════════
    Tactile & Layered Interface Utilities
@@ -1325,12 +1340,14 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
 @utility icon-nudge {
   & .icon-target,
   & svg:last-child,
+  & i:last-child,
   & [data-icon] {
-    display: inline-block;
+    display: inline-flex;
     transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   &:hover .icon-target,
   &:hover svg:last-child,
+  &:hover i:last-child,
   &:hover [data-icon] {
     transform: translateX(3px);
   }

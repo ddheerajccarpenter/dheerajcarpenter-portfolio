@@ -3,7 +3,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import { createClient } from "@/lib/supabase/client";
-import { Search, X, Briefcase, Calendar, Layers, Mail, User, Command, ArrowRight, Loader2 } from "lucide-react";
 
 interface SearchResult {
   id: string;
@@ -189,16 +188,16 @@ export function GlobalSearch() {
   const getCategoryIcon = (category: string) => {
     switch (category) {
       case "projects":
-        return <Briefcase className="h-4 w-4 shrink-0 text-muted" />;
+        return <i className="fa-solid fa-briefcase h-4 w-4 shrink-0 text-muted" aria-hidden="true" />;
       case "experience":
-        return <Calendar className="h-4 w-4 shrink-0 text-muted" />;
+        return <i className="fa-solid fa-calendar-days h-4 w-4 shrink-0 text-muted" aria-hidden="true" />;
       case "skills":
-        return <Layers className="h-4 w-4 shrink-0 text-muted" />;
+        return <i className="fa-solid fa-layer-group h-4 w-4 shrink-0 text-muted" aria-hidden="true" />;
       case "messages":
-        return <Mail className="h-4 w-4 shrink-0 text-muted" />;
+        return <i className="fa-solid fa-envelope h-4 w-4 shrink-0 text-muted" aria-hidden="true" />;
       case "pages":
       default:
-        return <ArrowRight className="h-4 w-4 shrink-0 text-muted" />;
+        return <i className="fa-solid fa-arrow-right h-4 w-4 shrink-0 text-muted" aria-hidden="true" />;
     }
   };
 
@@ -209,11 +208,10 @@ export function GlobalSearch() {
         onClick={() => setIsOpen(true)}
         className="flex items-center space-x-2 border border-border bg-surface px-3 py-1.5 rounded-md hover:bg-surface/80 transition-colors text-muted hover:text-foreground text-caption"
       >
-        <Search className="h-3.5 w-3.5" />
+        <i className="fa-solid fa-magnifying-glass h-3.5 w-3.5" aria-hidden="true" />
         <span className="hidden sm:inline font-medium">Search CMS...</span>
         <div className="hidden lg:flex items-center space-x-0.5 border border-border bg-background px-1 py-0.5 rounded text-[9px] font-bold">
-          <Command className="h-2 w-2" />
-          <span>K</span>
+          <span>⌘K</span>
         </div>
       </button>
 
@@ -226,7 +224,7 @@ export function GlobalSearch() {
           >
             {/* Input Header */}
             <div className="flex items-center border-b border-border px-4 py-3 bg-surface/30">
-              <Search className="h-5 w-5 text-muted mr-3 shrink-0" />
+              <i className="fa-solid fa-magnifying-glass h-5 w-5 text-muted mr-3 shrink-0" aria-hidden="true" />
               <input
                 ref={inputRef}
                 type="text"
@@ -239,7 +237,7 @@ export function GlobalSearch() {
                 onClick={() => setIsOpen(false)}
                 className="p-1 hover:bg-surface border border-border rounded-md transition-colors ml-3"
               >
-                <X className="h-4 w-4" />
+                <i className="fa-solid fa-xmark h-4 w-4" aria-hidden="true" />
               </button>
             </div>
 
@@ -247,7 +245,7 @@ export function GlobalSearch() {
             <div className="max-h-[360px] overflow-y-auto p-2">
               {loading ? (
                 <div className="flex items-center justify-center py-12 space-x-2 text-caption text-muted">
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                   <span>Searching databases...</span>
                 </div>
               ) : query === "" ? (

@@ -8,7 +8,6 @@ import { certificationSchema, type CertificationValues } from "@/lib/validators"
 import { createCertification, updateCertification, deleteCertification } from "@/lib/data/actions";
 import { Button, Input, Label, Card, Badge } from "@/components/ui";
 import { MediaUpload } from "./media-upload";
-import { Loader2, Edit2, Trash2, X, CheckCircle2, Award, ExternalLink, Calendar, Download } from "lucide-react";
 
 interface Certification {
   id: string;
@@ -172,7 +171,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
 
           {success && (
             <div className="border border-border p-3 rounded-sm bg-surface flex items-center space-x-2 text-caption">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <i className="fa-solid fa-circle-check h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{success}</span>
             </div>
           )}
@@ -237,7 +236,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
             <div className="pt-2 flex gap-3">
               <Button type="submit" disabled={isSubmitting} className="flex-1">
                 {isSubmitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : editingCert ? (
                   "Update Certification"
                 ) : (
@@ -264,7 +263,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
 
         {certifications.length === 0 ? (
           <div className="border border-border border-dashed p-12 text-center rounded-sm bg-background text-muted">
-            <Award className="h-8 w-8 mx-auto mb-3" />
+            <i className="fa-solid fa-award h-8 w-8 mx-auto mb-3" aria-hidden="true" />
             <p className="text-body font-medium">No certifications found</p>
             <p className="text-caption">Add one on the left to get started.</p>
           </div>
@@ -298,7 +297,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
                       className="p-2 border border-border rounded-sm hover:bg-surface transition-colors"
                       title="Credential URL"
                     >
-                      <ExternalLink className="h-4 w-4" />
+                      <i className="fa-solid fa-up-right-from-square h-4 w-4" aria-hidden="true" />
                     </a>
                   )}
 
@@ -310,7 +309,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
                       className="p-2 border border-border rounded-sm hover:bg-surface transition-colors"
                       title="Download Certificate"
                     >
-                      <Download className="h-4 w-4" />
+                      <i className="fa-solid fa-download h-4 w-4" aria-hidden="true" />
                     </a>
                   )}
 
@@ -329,7 +328,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
                     size="sm"
                     className="h-8 p-2"
                   >
-                    <Edit2 className="h-3.5 w-3.5" />
+                    <i className="fa-solid fa-pen h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
 
                   <Button
@@ -338,7 +337,7 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
                     size="sm"
                     className="h-8 p-2 text-foreground hover:bg-foreground hover:text-background"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                 </div>
               </Card>

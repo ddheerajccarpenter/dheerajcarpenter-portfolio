@@ -4,7 +4,6 @@ import { Badge } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { Briefcase, GraduationCap, Award, Calendar, MapPin, ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -26,9 +25,9 @@ export const metadata: Metadata = {
 };
 
 const TYPE_ICONS = {
-  work: Briefcase,
-  education: GraduationCap,
-  certification: Award,
+  work: "fa-solid fa-briefcase",
+  education: "fa-solid fa-graduation-cap",
+  certification: "fa-solid fa-award",
 } as const;
 
 const TYPE_LABELS = {
@@ -108,7 +107,7 @@ export default async function ExperiencePage() {
         <Container>
           <div className="max-w-3xl space-y-8 border-l border-border/80 pl-6 sm:pl-8 relative ml-2 sm:ml-4">
             {displayExperiences.map((exp, index) => {
-              const Icon = TYPE_ICONS[exp.type as keyof typeof TYPE_ICONS] || Briefcase;
+              const iconClass = TYPE_ICONS[exp.type as keyof typeof TYPE_ICONS] || "fa-solid fa-briefcase";
               const typeLabel = TYPE_LABELS[exp.type as keyof typeof TYPE_LABELS] || "Role";
 
               return (
@@ -116,13 +115,13 @@ export default async function ExperiencePage() {
                   <div className="relative group">
                     {/* Timeline Node */}
                     <span className="absolute -left-[38px] sm:-left-[48px] top-1.5 bg-background p-1.5 sm:p-2 border border-border rounded-full shadow-xs transition-colors duration-200 group-hover:border-foreground/40">
-                      <Icon className="h-3.5 w-3.5 text-foreground/80" />
+                      <i className={`${iconClass} h-3.5 w-3.5 text-foreground/80`} aria-hidden="true" />
                     </span>
 
                     <div className="space-y-2 p-5 sm:p-6 rounded-2xl border border-border bg-surface/40 hover:bg-surface/70 transition-colors">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-caption font-semibold uppercase tracking-wider text-muted font-mono flex items-center gap-1.5">
-                          <Calendar className="h-3 w-3" />
+                          <i className="fa-solid fa-calendar h-3 w-3" aria-hidden="true" />
                           {exp.start_date ? new Date(exp.start_date).toLocaleDateString("en-US", { year: "numeric", month: "short" }) : ""}
                           {" — "}
                           {exp.current
@@ -147,7 +146,7 @@ export default async function ExperiencePage() {
 
                       {exp.location && (
                         <p className="text-caption text-muted flex items-center gap-1 font-mono">
-                          <MapPin className="h-3 w-3" />
+                          <i className="fa-solid fa-location-dot h-3 w-3" aria-hidden="true" />
                           {exp.location}
                         </p>
                       )}
@@ -167,7 +166,7 @@ export default async function ExperiencePage() {
                             className="text-xs font-semibold text-foreground inline-flex items-center gap-1 hover:underline underline-offset-4"
                           >
                             <span>Learn more</span>
-                            <ExternalLink className="h-3 w-3" />
+                            <i className="fa-solid fa-up-right-from-square h-3 w-3" aria-hidden="true" />
                           </a>
                         </div>
                       )}

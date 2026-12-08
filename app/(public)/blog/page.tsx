@@ -2,7 +2,6 @@ import Link from "next/link";
 import { getPublishedPosts } from "@/lib/data/public";
 import { Container } from "@/components/layout/container";
 import { Card, Badge } from "@/components/ui";
-import { Calendar, Clock, ArrowRight, Newspaper } from "lucide-react";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import type { Metadata } from "next";
@@ -57,7 +56,7 @@ export default async function BlogPage() {
         {posts.length === 0 ? (
           <AnimateIn variant="fade-rise" distance={14}>
             <div className="border border-border p-12 sm:p-16 text-center text-muted rounded-2xl bg-surface/40 space-y-3">
-              <Newspaper className="mx-auto h-10 w-10 text-foreground/50" />
+              <i className="fa-solid fa-newspaper mx-auto h-10 w-10 text-foreground/50" aria-hidden="true" />
               <h3 className="text-lg font-bold text-foreground">Writing in Progress</h3>
               <p className="text-small text-muted max-w-md mx-auto leading-relaxed">
                 New articles on Next.js, TypeScript patterns, and digital design are currently being written. Check back soon for updates.
@@ -86,7 +85,7 @@ export default async function BlogPage() {
                     <div className="space-y-3.5">
                       <div className="flex flex-wrap items-center gap-3 text-caption font-semibold text-muted font-mono">
                         <span className="flex items-center gap-1.5">
-                          <Calendar className="h-3.5 w-3.5 text-muted" />
+                          <i className="fa-solid fa-calendar h-3.5 w-3.5 text-muted" aria-hidden="true" />
                           {post.published_at
                             ? new Date(post.published_at).toLocaleDateString("en-US", {
                                 year: "numeric",
@@ -100,7 +99,7 @@ export default async function BlogPage() {
                         </span>
                         <span>•</span>
                         <span className="flex items-center gap-1.5">
-                          <Clock className="h-3.5 w-3.5 text-muted" />
+                          <i className="fa-solid fa-clock h-3.5 w-3.5 text-muted" aria-hidden="true" />
                           {post.reading_time_minutes || 4} min read
                         </span>
                       </div>
@@ -130,7 +129,7 @@ export default async function BlogPage() {
                         className="inline-flex items-center text-small font-semibold hover:underline underline-offset-4 animate-arrow-slide text-foreground gap-1.5"
                       >
                         Read full article
-                        <ArrowRight className="h-4 w-4" />
+                        <i className="fa-solid fa-arrow-right h-4 w-4" aria-hidden="true" />
                       </Link>
                     </div>
                   </div>

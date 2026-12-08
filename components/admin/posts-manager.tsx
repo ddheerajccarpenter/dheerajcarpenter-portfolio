@@ -8,7 +8,6 @@ import {
   deleteBlogPost,
 } from "@/lib/data/actions";
 import { Button, Input, Textarea, Card, Badge } from "@/components/ui";
-import { Plus, Trash2, Edit2, FileText, Clock, Eye } from "lucide-react";
 import Link from "next/link";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
@@ -149,7 +148,7 @@ export function PostsManager({ initialPosts }: PostsManagerProps) {
           </p>
         </div>
         <Button onClick={() => handleOpenEdit()} className="shrink-0 inline-flex items-center">
-          <Plus className="mr-2 h-4 w-4" />
+          <i className="fa-solid fa-plus mr-2 h-4 w-4" aria-hidden="true" />
           New Article
         </Button>
       </div>
@@ -267,7 +266,7 @@ export function PostsManager({ initialPosts }: PostsManagerProps) {
       {/* Posts Table / List */}
       {posts.length === 0 ? (
         <div className="p-12 text-center border border-dashed border-border rounded-sm text-muted">
-          <FileText className="mx-auto h-8 w-8 mb-3 opacity-50" />
+          <i className="fa-solid fa-file-lines mx-auto h-8 w-8 mb-3 opacity-50" aria-hidden="true" />
           <p className="text-body font-medium">No blog posts written yet.</p>
           <p className="text-small text-muted mt-1">Click &quot;New Article&quot; above to draft your first post.</p>
         </div>
@@ -290,7 +289,7 @@ export function PostsManager({ initialPosts }: PostsManagerProps) {
 
                 <div className="flex flex-wrap items-center gap-4 text-caption text-muted pt-1">
                   <span className="flex items-center">
-                    <Clock className="mr-1 h-3.5 w-3.5" />
+                    <i className="fa-solid fa-clock mr-1 h-3.5 w-3.5" aria-hidden="true" />
                     {post.reading_time_minutes || 3} min read
                   </span>
                   <span>/blog/{post.slug}</span>
@@ -310,16 +309,16 @@ export function PostsManager({ initialPosts }: PostsManagerProps) {
                 {post.published && (
                   <Button asChild variant="ghost" size="sm">
                     <Link href={`/blog/${post.slug}`} target="_blank">
-                      <Eye className="h-4 w-4 mr-1" />
+                      <i className="fa-solid fa-eye h-4 w-4 mr-1" aria-hidden="true" />
                       View
                     </Link>
                   </Button>
                 )}
                 <Button variant="ghost" size="sm" onClick={() => handleOpenEdit(post)}>
-                  <Edit2 className="h-4 w-4" />
+                  <i className="fa-solid fa-pen h-4 w-4" aria-hidden="true" />
                 </Button>
                 <Button variant="ghost" size="sm" onClick={() => handleDelete(post.id)}>
-                  <Trash2 className="h-4 w-4 text-red-500" />
+                  <i className="fa-solid fa-trash h-4 w-4 text-red-500" aria-hidden="true" />
                 </Button>
               </div>
             </Card>

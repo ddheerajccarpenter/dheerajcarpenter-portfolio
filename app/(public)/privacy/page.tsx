@@ -2,7 +2,6 @@ import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { Shield, Lock, EyeOff, Database, Cookie, CheckCircle2, Mail } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -39,7 +38,7 @@ export default function PrivacyPage() {
       <Container className="space-y-4">
         <AnimateIn from="up" distance={16} duration={0.4} viewport={false}>
           <div className="flex items-center gap-2 text-muted mono-eyebrow mb-2">
-            <Shield className="h-3.5 w-3.5 text-foreground/70" />
+            <i className="fa-solid fa-shield h-3.5 w-3.5 text-foreground/70" aria-hidden="true" />
             <span>Data Protection & Privacy</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -62,7 +61,7 @@ export default function PrivacyPage() {
           <AnimateIn from="up" distance={12} delay={0.15}>
             <Card className="p-6 bg-surface/60 border-border space-y-3">
               <div className="flex items-center gap-2.5 text-foreground font-semibold">
-                <EyeOff className="h-5 w-5 text-emerald-500" />
+                <i className="fa-solid fa-eye-slash h-5 w-5 text-emerald-500" aria-hidden="true" />
                 <span className="text-base">Our Core Privacy Commitment</span>
               </div>
               <p className="text-small text-muted leading-relaxed">
@@ -110,11 +109,11 @@ export default function PrivacyPage() {
               </p>
               <ul className="space-y-2 text-small text-muted">
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <i className="fa-solid fa-circle-check h-4 w-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>Responding to your messages, questions, and project collaboration inquiries.</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0 mt-0.5" />
+                  <i className="fa-solid fa-circle-check h-4 w-4 text-emerald-500 shrink-0 mt-0.5" aria-hidden="true" />
                   <span>Safeguarding the infrastructure from spam, malicious payloads, and unauthorized administrative access.</span>
                 </li>
               </ul>
@@ -129,7 +128,7 @@ export default function PrivacyPage() {
                 Local Storage & Cookies
               </h2>
               <div className="flex items-start gap-3 p-4 rounded-xl border border-border bg-surface/40">
-                <Cookie className="h-5 w-5 text-foreground/70 shrink-0 mt-0.5" />
+                <i className="fa-solid fa-cookie-bite h-5 w-5 text-foreground/70 shrink-0 mt-0.5" aria-hidden="true" />
                 <div className="text-small text-muted space-y-1">
                   <p className="font-semibold text-foreground">Zero Third-Party Advertising Cookies</p>
                   <p>
@@ -160,7 +159,7 @@ export default function PrivacyPage() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
                 <Card className="p-4 bg-surface/30 border-border space-y-1.5">
                   <div className="flex items-center gap-2 text-foreground font-semibold text-small">
-                    <Database className="h-4 w-4 text-emerald-500" />
+                    <i className="fa-solid fa-database h-4 w-4 text-emerald-500" aria-hidden="true" />
                     Supabase PostgreSQL
                   </div>
                   <p className="text-xs text-muted">
@@ -169,7 +168,7 @@ export default function PrivacyPage() {
                 </Card>
                 <Card className="p-4 bg-surface/30 border-border space-y-1.5">
                   <div className="flex items-center gap-2 text-foreground font-semibold text-small">
-                    <Lock className="h-4 w-4 text-emerald-500" />
+                    <i className="fa-solid fa-lock h-4 w-4 text-emerald-500" aria-hidden="true" />
                     Edge Delivery & HTTPS
                   </div>
                   <p className="text-xs text-muted">
@@ -213,7 +212,7 @@ export default function PrivacyPage() {
                   href="mailto:dheerajcarpenter@gmail.com"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-foreground text-background text-small font-semibold hover:opacity-90 transition-opacity"
                 >
-                  <Mail className="h-4 w-4" />
+                  <i className="fa-solid fa-envelope h-4 w-4" aria-hidden="true" />
                   dheerajcarpenter@gmail.com
                 </a>
               </div>

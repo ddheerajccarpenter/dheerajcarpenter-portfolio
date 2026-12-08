@@ -7,7 +7,6 @@ import { aboutContentSchema, type AboutContentValues } from "@/lib/validators";
 import { updateAboutContent } from "@/lib/data/actions";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
 import { MediaUpload } from "./media-upload";
-import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
 
@@ -100,7 +99,7 @@ export function AboutEditor({ initialData }: { initialData: AboutContentValues }
       <Button type="submit" disabled={isSubmitting} className="w-full md:w-auto px-10">
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
             Saving changes...
           </>
         ) : (

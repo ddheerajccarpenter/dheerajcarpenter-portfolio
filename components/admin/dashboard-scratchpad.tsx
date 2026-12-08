@@ -7,16 +7,6 @@ import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
-import {
-  CheckSquare,
-  Square,
-  Plus,
-  Trash2,
-  StickyNote,
-  Loader2,
-  ArrowRight,
-  Pin,
-} from "lucide-react";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
 
@@ -118,7 +108,7 @@ export function DashboardScratchpad({ initialNotes }: { initialNotes: NoteItem[]
       <div className="flex items-center justify-between pb-3 border-b border-border">
         <div className="flex items-center space-x-2.5">
           <div className="p-2 rounded-lg bg-surface border border-border shadow-2xs">
-            <StickyNote className="h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-note-sticky h-4 w-4 text-foreground" aria-hidden="true" />
           </div>
           <div>
             <div className="flex items-center space-x-2">
@@ -189,9 +179,9 @@ export function DashboardScratchpad({ initialNotes }: { initialNotes: NoteItem[]
           className="h-10 px-4 shrink-0 animate-btn-scale"
         >
           {isSubmitting ? (
-            <Loader2 className="h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <Plus className="h-4 w-4" />
+            <i className="fa-solid fa-plus h-4 w-4" aria-hidden="true" />
           )}
           <span className="hidden sm:inline ml-1">Add</span>
         </Button>
@@ -219,9 +209,9 @@ export function DashboardScratchpad({ initialNotes }: { initialNotes: NoteItem[]
             >
               <div className="flex items-center space-x-3 min-w-0 pr-2">
                 {note.completed ? (
-                  <CheckSquare className="h-4 w-4 text-emerald-500 shrink-0" />
+                  <i className="fa-solid fa-square-check h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
                 ) : (
-                  <Square className="h-4 w-4 text-muted shrink-0 group-hover:text-foreground" />
+                  <i className="fa-solid fa-square h-4 w-4 text-muted shrink-0 group-hover:text-foreground" aria-hidden="true" />
                 )}
                 <span
                   className={cn(
@@ -234,7 +224,7 @@ export function DashboardScratchpad({ initialNotes }: { initialNotes: NoteItem[]
                   {note.title}
                 </span>
                 {note.pinned && (
-                  <Pin className="h-3 w-3 text-amber-500 shrink-0 fill-amber-500 rotate-45" />
+                  <i className="fa-solid fa-thumbtack h-3 w-3 text-amber-500 shrink-0 rotate-45" aria-hidden="true" />
                 )}
               </div>
 
@@ -245,7 +235,7 @@ export function DashboardScratchpad({ initialNotes }: { initialNotes: NoteItem[]
                   className="opacity-0 group-hover:opacity-100 p-1 text-muted hover:text-red-500 transition-opacity"
                   title="Delete note"
                 >
-                  <Trash2 className="h-3.5 w-3.5" />
+                  <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                 </button>
               </div>
             </div>
@@ -262,7 +252,7 @@ export function DashboardScratchpad({ initialNotes }: { initialNotes: NoteItem[]
           className="inline-flex items-center text-caption font-semibold text-foreground hover:underline underline-offset-4"
         >
           <span>Open Full Scratchpad</span>
-          <ArrowRight className="h-3 w-3 ml-1" />
+          <i className="fa-solid fa-arrow-right h-3 w-3 ml-1" aria-hidden="true" />
         </Link>
       </div>
     </Card>

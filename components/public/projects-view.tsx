@@ -6,14 +6,6 @@ import { motion } from "motion/react";
 import type { Project } from "@/types/database";
 import { Card, Badge, Button } from "@/components/ui";
 import { AnimateIn } from "@/components/ui/animate-in";
-import {
-  LayoutGrid,
-  List as ListIcon,
-  ArrowRight,
-  ArrowUpRight,
-  ExternalLink,
-  Calendar,
-} from "lucide-react";
 
 interface ProjectsViewProps {
   projects: Project[];
@@ -48,7 +40,7 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
     return (
       <AnimateIn variant="fade-rise" distance={14}>
         <div className="border border-border p-12 sm:p-16 text-center text-muted rounded-2xl bg-surface/40 space-y-3">
-          <LayoutGrid className="h-10 w-10 mx-auto text-foreground/50" />
+          <i className="fa-solid fa-grip h-10 w-10 mx-auto text-foreground/50" aria-hidden="true" />
           <h3 className="text-lg font-bold text-foreground">Projects in Development</h3>
           <p className="text-small text-muted max-w-md mx-auto leading-relaxed">
             New web applications, tools, and creative projects are currently being documented. Check back soon or explore GitHub.
@@ -93,7 +85,7 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                 transition={{ type: "spring", stiffness: 450, damping: 32 }}
               />
             )}
-            <LayoutGrid className="h-3.5 w-3.5 relative z-10" />
+            <i className="fa-solid fa-grip h-3.5 w-3.5 relative z-10" aria-hidden="true" />
             <span className="hidden sm:inline relative z-10">Grid</span>
           </button>
           <button
@@ -115,7 +107,7 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                 transition={{ type: "spring", stiffness: 450, damping: 32 }}
               />
             )}
-            <ListIcon className="h-3.5 w-3.5 relative z-10" />
+            <i className="fa-solid fa-list h-3.5 w-3.5 relative z-10" aria-hidden="true" />
             <span className="hidden sm:inline relative z-10">List</span>
           </button>
         </div>
@@ -155,7 +147,7 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                           className="px-2.5 py-1 rounded-full bg-black/70 backdrop-blur-sm border border-white/20 text-[11px] font-mono text-white flex items-center gap-1 hover:bg-black transition-colors"
                         >
                           Live
-                          <ArrowUpRight className="h-3 w-3 opacity-80" />
+                          <i className="fa-solid fa-up-right-from-square h-3 w-3 opacity-80" aria-hidden="true" />
                         </a>
                       </div>
                     )}
@@ -190,13 +182,13 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                       <Button asChild variant="secondary" size="sm" className="flex-1 justify-center group-hover:border-border-strong">
                         <Link href={`/projects/${project.slug}`}>
                           View Case Study
-                          <ArrowRight className="ml-1.5 h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                          <i className="fa-solid fa-arrow-right ml-1.5 h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" aria-hidden="true" />
                         </Link>
                       </Button>
                       {project.live_url && (
                         <Button asChild variant="primary" size="sm" className="shrink-0">
                           <a href={project.live_url} target="_blank" rel="noopener noreferrer" aria-label="Visit Live Demo">
-                            <ExternalLink className="h-3.5 w-3.5" />
+                            <i className="fa-solid fa-up-right-from-square h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         </Button>
                       )}
@@ -255,7 +247,7 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                         )}
                         {project.created_at && (
                           <span className="inline-flex items-center gap-1 text-xs text-muted font-mono">
-                            <Calendar className="h-3 w-3 opacity-60" />
+                            <i className="fa-solid fa-calendar h-3 w-3 opacity-60" aria-hidden="true" />
                             {new Date(project.created_at).getFullYear()}
                           </span>
                         )}
@@ -287,13 +279,13 @@ export function ProjectsView({ projects }: ProjectsViewProps) {
                     <Button asChild variant="secondary" size="sm" className="text-xs">
                       <Link href={`/projects/${project.slug}`}>
                         Case Study
-                        <ArrowRight className="ml-1 h-3 w-3 group-hover:translate-x-0.5 transition-transform" />
+                        <i className="fa-solid fa-arrow-right ml-1 h-3 w-3 group-hover:translate-x-0.5 transition-transform" aria-hidden="true" />
                       </Link>
                     </Button>
                     {project.live_url && (
                       <Button asChild variant="primary" size="sm" className="text-xs">
                         <a href={project.live_url} target="_blank" rel="noopener noreferrer">
-                          <ExternalLink className="h-3 w-3" />
+                          <i className="fa-solid fa-up-right-from-square h-3 w-3" aria-hidden="true" />
                         </a>
                       </Button>
                     )}

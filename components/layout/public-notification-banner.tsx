@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Bell, Megaphone, AlertTriangle, CheckCircle2, X } from "lucide-react";
 import type { PublicNotification } from "@/types/database";
 
 interface PublicNotificationBannerProps {
@@ -45,10 +44,10 @@ export function PublicNotificationBanner({ notification }: PublicNotificationBan
   if (!notification || !notification.active) return null;
 
   const iconMap = {
-    info: <Bell className="h-4 w-4 text-foreground shrink-0" />,
-    announcement: <Megaphone className="h-4 w-4 text-foreground shrink-0" />,
-    alert: <AlertTriangle className="h-4 w-4 text-amber-500 shrink-0" />,
-    success: <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />,
+    info: <i className="fa-solid fa-bell h-4 w-4 text-foreground shrink-0" aria-hidden="true" />,
+    announcement: <i className="fa-solid fa-bullhorn h-4 w-4 text-foreground shrink-0" aria-hidden="true" />,
+    alert: <i className="fa-solid fa-triangle-exclamation h-4 w-4 text-amber-500 shrink-0" aria-hidden="true" />,
+    success: <i className="fa-solid fa-circle-check h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />,
   };
 
   return (
@@ -85,7 +84,7 @@ export function PublicNotificationBanner({ notification }: PublicNotificationBan
               className="text-muted hover:text-foreground p-1 rounded-md transition-colors shrink-0 -mr-1 -mt-1"
               aria-label="Dismiss announcement"
             >
-              <X className="h-4 w-4" />
+              <i className="fa-solid fa-xmark h-4 w-4" aria-hidden="true" />
             </button>
           </div>
         </motion.div>

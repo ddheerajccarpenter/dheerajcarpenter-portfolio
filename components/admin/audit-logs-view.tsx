@@ -4,7 +4,6 @@ import { useState } from "react";
 import type { AuditLog } from "@/types/database";
 import { clearAuditLogs } from "@/lib/data/actions";
 import { Button, Input, Card, Badge } from "@/components/ui";
-import { ShieldAlert, Trash2, Search, Filter, ShieldCheck, Activity, Clock, RefreshCw } from "lucide-react";
 
 interface AuditLogsViewProps {
   initialLogs: AuditLog[];
@@ -54,12 +53,12 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
         </div>
         <div className="flex items-center gap-3">
           <Button variant="secondary" onClick={() => window.location.reload()}>
-            <RefreshCw className="mr-2 h-4 w-4" />
+            <i className="fa-solid fa-arrows-rotate mr-2 h-4 w-4" aria-hidden="true" />
             Refresh
           </Button>
           {logs.length > 0 && (
             <Button variant="ghost" onClick={handleClear} disabled={loading} className="text-red-500 hover:text-red-600">
-              <Trash2 className="mr-2 h-4 w-4" />
+              <i className="fa-solid fa-trash mr-2 h-4 w-4" aria-hidden="true" />
               Clear Logs
             </Button>
           )}
@@ -69,7 +68,7 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row gap-4 justify-between items-center bg-surface p-4 border border-border rounded-sm">
         <div className="relative w-full sm:w-80">
-          <Search className="absolute left-3 top-3 h-4 w-4 text-muted" />
+          <i className="fa-solid fa-magnifying-glass absolute left-3 top-3 h-4 w-4 text-muted" aria-hidden="true" />
           <Input
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
@@ -79,7 +78,7 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="h-4 w-4 text-muted shrink-0" />
+          <i className="fa-solid fa-filter h-4 w-4 text-muted shrink-0" aria-hidden="true" />
           <select
             value={moduleFilter}
             onChange={(e) => setModuleFilter(e.target.value)}
@@ -98,7 +97,7 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
       {/* Logs Table / Timeline */}
       {filteredLogs.length === 0 ? (
         <div className="p-12 text-center border border-dashed border-border rounded-sm text-muted">
-          <Activity className="mx-auto h-8 w-8 mb-3 opacity-50" />
+          <i className="fa-solid fa-wave-square mx-auto h-8 w-8 mb-3 opacity-50" aria-hidden="true" />
           <p className="text-body font-medium">No audit logs found.</p>
           <p className="text-small text-muted mt-1">Actions performed in the admin panel will automatically be logged here.</p>
         </div>
@@ -119,7 +118,7 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
               <div className="flex items-center gap-4 text-caption text-muted shrink-0">
                 <span>{log.user_email}</span>
                 <span className="flex items-center">
-                  <Clock className="mr-1 h-3.5 w-3.5" />
+                  <i className="fa-solid fa-clock mr-1 h-3.5 w-3.5" aria-hidden="true" />
                   {new Date(log.created_at).toLocaleString("en-US", {
                     month: "short",
                     day: "numeric",

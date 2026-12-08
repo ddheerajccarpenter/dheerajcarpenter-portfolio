@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { markSubmissionRead, deleteSubmission } from "@/lib/data/actions";
 import { Button, Input, Card } from "@/components/ui";
-import { Loader2, Search, Mail, MailOpen, Trash2, Reply, ArrowLeft, Calendar, User } from "lucide-react";
 
 interface Submission {
   id: string;
@@ -111,7 +110,7 @@ export default function MessagesPage() {
 
       {loading ? (
         <div className="flex flex-col items-center justify-center flex-1">
-          <Loader2 className="h-8 w-8 animate-spin text-muted" />
+          <i className="fa-solid fa-spinner h-8 w-8 animate-spin text-muted" aria-hidden="true" />
           <p className="text-caption text-muted mt-2">Loading inbox messages...</p>
         </div>
       ) : (
@@ -125,7 +124,7 @@ export default function MessagesPage() {
             {/* Search and Filters */}
             <div className="p-4 border-b border-border space-y-3 bg-surface/30">
               <div className="relative">
-                <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" />
+                <i className="fa-solid fa-magnifying-glass absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted" aria-hidden="true" />
                 <Input
                   placeholder="Search inbox..."
                   className="pl-9 h-10 w-full"
@@ -155,7 +154,7 @@ export default function MessagesPage() {
             <div className="flex-1 overflow-y-auto divide-y divide-border">
               {filteredMessages.length === 0 ? (
                 <div className="p-12 text-center text-muted">
-                  <Mail className="h-6 w-6 mx-auto mb-2 text-muted/50" />
+                  <i className="fa-solid fa-envelope h-6 w-6 mx-auto mb-2 text-muted/50" aria-hidden="true" />
                   <p className="text-caption font-medium">No messages found</p>
                 </div>
               ) : (
@@ -207,7 +206,7 @@ export default function MessagesPage() {
                     onClick={() => setSelectedId(null)}
                     className="md:hidden p-1.5 border border-border rounded-sm hover:bg-surface transition-colors"
                   >
-                    <ArrowLeft className="h-4 w-4" />
+                    <i className="fa-solid fa-arrow-left h-4 w-4" aria-hidden="true" />
                   </button>
 
                   <div className="flex items-center space-x-2 ml-auto">
@@ -217,7 +216,7 @@ export default function MessagesPage() {
                       )}`}
                       className="inline-flex items-center justify-center rounded-sm bg-foreground text-background text-[11px] font-semibold uppercase tracking-wider px-4 py-2 hover:opacity-90 transition-opacity"
                     >
-                      <Reply className="h-3.5 w-3.5 mr-1.5" />
+                      <i className="fa-solid fa-reply h-3.5 w-3.5 mr-1.5" aria-hidden="true" />
                       Reply
                     </a>
 
@@ -229,9 +228,9 @@ export default function MessagesPage() {
                       className="h-9 p-2.5"
                     >
                       {mutatingId === selectedMsg.id ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                       ) : (
-                        <Trash2 className="h-4 w-4 text-foreground" />
+                        <i className="fa-solid fa-trash h-4 w-4 text-foreground" aria-hidden="true" />
                       )}
                     </Button>
                   </div>
@@ -248,7 +247,7 @@ export default function MessagesPage() {
                   <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-small">
                     <div className="flex items-center space-x-3">
                       <div className="h-9 w-9 bg-surface border border-border rounded-full flex items-center justify-center shrink-0">
-                        <User className="h-4 w-4 text-muted" />
+                        <i className="fa-solid fa-user h-4 w-4 text-muted" aria-hidden="true" />
                       </div>
                       <div>
                         <p className="font-bold text-foreground">{selectedMsg.name}</p>
@@ -257,7 +256,7 @@ export default function MessagesPage() {
                     </div>
 
                     <div className="flex items-center space-x-2 text-caption text-muted">
-                      <Calendar className="h-3.5 w-3.5" />
+                      <i className="fa-solid fa-calendar h-3.5 w-3.5" aria-hidden="true" />
                       <span>
                         {new Date(selectedMsg.created_at).toLocaleDateString("en-US", {
                           weekday: "long",
@@ -279,7 +278,7 @@ export default function MessagesPage() {
               </div>
             ) : (
               <div className="text-center p-12 text-muted">
-                <MailOpen className="h-8 w-8 mx-auto mb-3 text-muted/30" />
+                <i className="fa-solid fa-envelope-open h-8 w-8 mx-auto mb-3 text-muted/30" aria-hidden="true" />
                 <p className="text-body font-medium">No Message Selected</p>
                 <p className="text-caption">Select an inquiry from the inbox list to read it.</p>
               </div>

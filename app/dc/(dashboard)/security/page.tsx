@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { Button, Input, Card, Label } from "@/components/ui";
-import { Loader2, ShieldAlert, KeyRound, Monitor, RefreshCw, CheckCircle2, AlertCircle } from "lucide-react";
 
 export default function SecurityCenterPage() {
   const router = useRouter();
@@ -99,7 +98,7 @@ export default function SecurityCenterPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-24">
-        <Loader2 className="h-8 w-8 animate-spin text-muted" />
+        <i className="fa-solid fa-spinner h-8 w-8 animate-spin text-muted" aria-hidden="true" />
         <p className="text-caption text-muted mt-2">Loading security details...</p>
       </div>
     );
@@ -123,14 +122,14 @@ export default function SecurityCenterPage() {
 
       {successMsg && (
         <div className="border border-border p-4 rounded-sm bg-surface flex items-center space-x-3 text-small text-foreground">
-          <CheckCircle2 className="h-5 w-5 shrink-0" />
+          <i className="fa-solid fa-circle-check h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{successMsg}</span>
         </div>
       )}
 
       {errorMsg && (
         <div className="border border-border p-4 rounded-sm bg-surface flex items-center space-x-3 text-small text-foreground">
-          <AlertCircle className="h-5 w-5 shrink-0" />
+          <i className="fa-solid fa-circle-exclamation h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -139,7 +138,7 @@ export default function SecurityCenterPage() {
         {/* Update Password */}
         <Card className="space-y-6">
           <div className="flex items-center space-x-2 border-b border-border pb-2">
-            <KeyRound className="h-4 w-4 text-muted" />
+            <i className="fa-solid fa-key h-4 w-4 text-muted" aria-hidden="true" />
             <h2 className="text-h3 font-bold">Update Password</h2>
           </div>
 
@@ -173,7 +172,7 @@ export default function SecurityCenterPage() {
             <Button type="submit" disabled={isSubmitting} className="w-full">
               {isSubmitting ? (
                 <>
-                  <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                   Updating...
                 </>
               ) : (
@@ -187,7 +186,7 @@ export default function SecurityCenterPage() {
         <Card className="space-y-6 flex flex-col justify-between">
           <div className="space-y-6">
             <div className="flex items-center space-x-2 border-b border-border pb-2">
-              <Monitor className="h-4 w-4 text-muted" />
+              <i className="fa-solid fa-desktop h-4 w-4 text-muted" aria-hidden="true" />
               <h2 className="text-h3 font-bold">Active Session</h2>
             </div>
 
@@ -214,7 +213,7 @@ export default function SecurityCenterPage() {
               disabled={isSubmitting}
               className="w-full btn-primary bg-foreground text-background hover:opacity-90 flex items-center justify-center"
             >
-              <ShieldAlert className="mr-2 h-4 w-4" />
+              <i className="fa-solid fa-shield-halved mr-2 h-4 w-4" aria-hidden="true" />
               Sign Out All Devices
             </Button>
           </div>
@@ -225,7 +224,7 @@ export default function SecurityCenterPage() {
       <Card className="space-y-4">
         <div className="flex items-center justify-between border-b border-border pb-2">
           <div className="flex items-center space-x-2">
-            <RefreshCw className="h-4 w-4 text-muted" />
+            <i className="fa-solid fa-arrows-rotate h-4 w-4 text-muted" aria-hidden="true" />
             <h2 className="text-h3 font-bold">Security Audit Log</h2>
           </div>
           <span className="text-[10px] font-bold bg-surface border border-border px-2 py-0.5 rounded-sm text-muted uppercase tracking-wider">

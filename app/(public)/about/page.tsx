@@ -8,7 +8,6 @@ import {
 import { Container } from "@/components/layout/container";
 import { Badge, Card } from "@/components/ui";
 import { Markdown } from "@/components/ui/markdown";
-import { GraduationCap, Calendar, MapPin } from "lucide-react";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
@@ -109,7 +108,7 @@ export default async function AboutPage() {
                       <p className="font-anak-manja text-xl font-normal text-foreground">Dheeraj Carpenter</p>
                       <p className="text-caption font-mono text-muted">Engineering Student &amp; Developer</p>
                       <p className="text-[11px] text-muted/70 flex items-center gap-1 pt-1">
-                        <MapPin className="h-3 w-3" /> India
+                        <i className="fa-solid fa-location-dot h-3 w-3" aria-hidden="true" /> India
                       </p>
                     </div>
                   </div>
@@ -250,11 +249,11 @@ export default async function AboutPage() {
                   <AnimateIn from="up" distance={14}>
                     <div className="relative">
                       <span className="absolute -left-[38px] top-1 bg-surface p-1.5 border border-border rounded-full shadow-xs timeline-dot">
-                        <GraduationCap className="h-3.5 w-3.5 text-foreground opacity-80" />
+                        <i className="fa-solid fa-graduation-cap h-3.5 w-3.5 text-foreground opacity-80" aria-hidden="true" />
                       </span>
                       <div className="space-y-1.5">
                         <span className="text-caption font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5 font-mono">
-                          <Calendar className="h-3 w-3" />
+                          <i className="fa-solid fa-calendar h-3 w-3" aria-hidden="true" />
                           Undergraduate Degree — Present
                         </span>
                         <h3 className="text-h3 font-bold tracking-tight">
@@ -264,7 +263,7 @@ export default async function AboutPage() {
                           Engineering College
                         </p>
                         <p className="text-caption text-muted flex items-center gap-1">
-                          <MapPin className="h-3 w-3" />
+                          <i className="fa-solid fa-location-dot h-3 w-3" aria-hidden="true" />
                           India
                         </p>
                         <p className="text-small text-muted prose-readable pt-1 leading-relaxed">
@@ -280,11 +279,11 @@ export default async function AboutPage() {
                     <AnimateIn key={edu.id} from="up" distance={14} staggerIndex={index}>
                       <div className="relative">
                         <span className="absolute -left-[38px] top-1 bg-surface p-1.5 border border-border rounded-full shadow-xs timeline-dot">
-                          <GraduationCap className="h-3.5 w-3.5 text-foreground opacity-80" />
+                          <i className="fa-solid fa-graduation-cap h-3.5 w-3.5 text-foreground opacity-80" aria-hidden="true" />
                         </span>
                         <div className="space-y-1.5">
                           <span className="text-caption font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5 font-mono">
-                            <Calendar className="h-3 w-3" />
+                            <i className="fa-solid fa-calendar h-3 w-3" aria-hidden="true" />
                             {edu.start_date ? new Date(edu.start_date).toLocaleDateString("en-US", { year: "numeric", month: "short" }) : ""}
                             {" – "}
                             {edu.current
@@ -301,7 +300,7 @@ export default async function AboutPage() {
                           </p>
                           {edu.location && (
                             <p className="text-caption text-muted flex items-center gap-1">
-                              <MapPin className="h-3 w-3" />
+                              <i className="fa-solid fa-location-dot h-3 w-3" aria-hidden="true" />
                               {edu.location}
                             </p>
                           )}

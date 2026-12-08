@@ -1,16 +1,5 @@
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import {
-  CheckCircle2,
-  AlertCircle,
-  TrendingUp,
-  Globe,
-  Layers,
-  FileText,
-  Briefcase,
-  Headphones,
-  ArrowUpRight,
-} from "lucide-react";
 import Link from "next/link";
 
 interface ContentHealthProps {
@@ -50,7 +39,7 @@ export function ContentHealthWidget({
       <div className="flex items-center justify-between pb-3 border-b border-border">
         <div className="flex items-center space-x-2.5">
           <div className="p-2 rounded-lg bg-surface border border-border shadow-2xs">
-            <TrendingUp className="h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-arrow-trend-up h-4 w-4 text-foreground" aria-hidden="true" />
           </div>
           <div>
             <h2 className="text-body font-bold tracking-tight text-foreground">
@@ -102,10 +91,10 @@ export function ContentHealthWidget({
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-1.5 text-caption font-bold text-foreground">
-              <Layers className="h-3.5 w-3.5" />
+              <i className="fa-solid fa-layer-group h-3.5 w-3.5" aria-hidden="true" />
               <span>Projects</span>
             </div>
-            <ArrowUpRight className="h-3 w-3 text-muted group-hover:text-foreground transition-colors" />
+            <i className="fa-solid fa-up-right-from-square h-3 w-3 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
           </div>
           <div className="flex items-baseline justify-between text-caption">
             <span className="text-muted">Published</span>
@@ -122,10 +111,10 @@ export function ContentHealthWidget({
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-1.5 text-caption font-bold text-foreground">
-              <FileText className="h-3.5 w-3.5" />
+              <i className="fa-solid fa-file-lines h-3.5 w-3.5" aria-hidden="true" />
               <span>Articles</span>
             </div>
-            <ArrowUpRight className="h-3 w-3 text-muted group-hover:text-foreground transition-colors" />
+            <i className="fa-solid fa-up-right-from-square h-3 w-3 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
           </div>
           <div className="flex items-baseline justify-between text-caption">
             <span className="text-muted">Published</span>
@@ -142,10 +131,10 @@ export function ContentHealthWidget({
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-1.5 text-caption font-bold text-foreground">
-              <Headphones className="h-3.5 w-3.5" />
+              <i className="fa-solid fa-headphones h-3.5 w-3.5" aria-hidden="true" />
               <span>Services</span>
             </div>
-            <ArrowUpRight className="h-3 w-3 text-muted group-hover:text-foreground transition-colors" />
+            <i className="fa-solid fa-up-right-from-square h-3 w-3 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
           </div>
           <div className="flex items-baseline justify-between text-caption">
             <span className="text-muted">Active</span>
@@ -162,10 +151,10 @@ export function ContentHealthWidget({
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-1.5 text-caption font-bold text-foreground">
-              <Briefcase className="h-3.5 w-3.5" />
+              <i className="fa-solid fa-briefcase h-3.5 w-3.5" aria-hidden="true" />
               <span>Reviews</span>
             </div>
-            <ArrowUpRight className="h-3 w-3 text-muted group-hover:text-foreground transition-colors" />
+            <i className="fa-solid fa-up-right-from-square h-3 w-3 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
           </div>
           <div className="flex items-baseline justify-between text-caption">
             <span className="text-muted">Approved</span>
@@ -180,7 +169,7 @@ export function ContentHealthWidget({
       {unreadMessages > 0 ? (
         <div className="flex items-center justify-between p-3 rounded-lg bg-amber-500/10 border border-amber-500/20 text-caption text-amber-500">
           <div className="flex items-center space-x-2">
-            <AlertCircle className="h-4 w-4 shrink-0" />
+            <i className="fa-solid fa-circle-exclamation h-4 w-4 shrink-0" aria-hidden="true" />
             <span className="font-medium">
               {unreadMessages} new inquiry {unreadMessages === 1 ? "message" : "messages"} pending review.
             </span>
@@ -194,7 +183,7 @@ export function ContentHealthWidget({
         </div>
       ) : (
         <div className="flex items-center space-x-2 p-3 rounded-lg bg-surface border border-border text-caption text-muted">
-          <CheckCircle2 className="h-4 w-4 text-emerald-500 shrink-0" />
+          <i className="fa-solid fa-circle-check h-4 w-4 text-emerald-500 shrink-0" aria-hidden="true" />
           <span>All contact messages reviewed and resolved.</span>
         </div>
       )}

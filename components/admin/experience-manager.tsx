@@ -8,7 +8,6 @@ import { experienceSchema, type ExperienceValues } from "@/lib/validators";
 import { createExperience, updateExperience, deleteExperience } from "@/lib/data/actions";
 import { normalizeUrl } from "@/lib/utils";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
-import { Loader2, Edit2, Trash2, X, CheckCircle2, Calendar, Briefcase, GraduationCap, Award } from "lucide-react";
 
 interface Experience {
   id: string;
@@ -167,11 +166,11 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
   const getIcon = (type: string) => {
     switch (type) {
       case "education":
-        return GraduationCap;
+        return "fa-solid fa-graduation-cap";
       case "certification":
-        return Award;
+        return "fa-solid fa-award";
       default:
-        return Briefcase;
+        return "fa-solid fa-briefcase";
     }
   };
 
@@ -186,14 +185,14 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
             </h2>
             {editingExp && (
               <Button onClick={handleCancelEdit} variant="ghost" size="sm" className="h-8 w-8 p-0">
-                <X className="h-4 w-4" />
+                <i className="fa-solid fa-xmark h-4 w-4" aria-hidden="true" />
               </Button>
             )}
           </div>
 
           {success && (
             <div className="border border-border p-3 rounded-sm bg-surface flex items-center space-x-2 text-caption">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <i className="fa-solid fa-circle-check h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{success}</span>
             </div>
           )}
@@ -306,7 +305,7 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
             <div className="pt-2 flex gap-3">
               <Button type="submit" disabled={isSubmitting} className="flex-1">
                 {isSubmitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : editingExp ? (
                   "Update Entry"
                 ) : (
@@ -331,7 +330,7 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
           </div>
         ) : (
           experiences.map((exp) => {
-            const Icon = getIcon(exp.type);
+            const iconClass = getIcon(exp.type);
             return (
               <Card
                 key={exp.id}
@@ -342,7 +341,7 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
               >
                 <div className="flex gap-4">
                   <div className="p-2 bg-surface border border-border rounded-sm shrink-0">
-                    <Icon className="h-5 w-5 text-foreground" />
+                    <i className={`${iconClass} h-5 w-5 text-foreground`} aria-hidden="true" />
                   </div>
                   <div className="space-y-1">
                     <h3 className="text-body font-bold text-foreground leading-tight">
@@ -352,7 +351,7 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
                       {exp.organization}
                     </p>
                     <span className="text-caption text-muted flex items-center gap-2">
-                      <Calendar className="h-3 w-3" />
+                      <i className="fa-solid fa-calendar h-3 w-3" aria-hidden="true" />
                       {new Date(exp.start_date).toLocaleDateString("en-US", { year: "numeric", month: "short" })}
                       {" — "}
                       {exp.current
@@ -372,7 +371,7 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
                     disabled={isSubmitting}
                     className="h-8 w-8 p-0"
                   >
-                    <Edit2 className="h-3.5 w-3.5" />
+                    <i className="fa-solid fa-pen h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                   <Button
                     variant="ghost"
@@ -381,7 +380,7 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
                     disabled={isSubmitting}
                     className="h-8 w-8 p-0"
                   >
-                    <Trash2 className="h-3.5 w-3.5" />
+                    <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                   </Button>
                 </div>
               </Card>

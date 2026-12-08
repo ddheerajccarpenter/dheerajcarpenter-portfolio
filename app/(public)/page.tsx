@@ -10,11 +10,6 @@ import { Button, Card } from "@/components/ui";
 import { Container } from "@/components/layout/container";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
-import {
-  ArrowRight,
-  ArrowUpRight,
-  Mail,
-} from "lucide-react";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -105,7 +100,7 @@ export default async function HomePage() {
                   >
                     <Link href="/projects">
                       View Projects
-                      <ArrowRight className="h-4 w-4 ml-1.5" />
+                      <i className="fa-solid fa-arrow-right h-4 w-4 ml-1.5" aria-hidden="true" />
                     </Link>
                   </Button>
                   <Button
@@ -169,7 +164,7 @@ export default async function HomePage() {
                     className="text-xs font-mono text-muted hover:text-foreground inline-flex items-center gap-1.5 transition-colors"
                   >
                     <span>Explore full catalog ({allProjects.length})</span>
-                    <ArrowRight className="h-3.5 w-3.5" />
+                    <i className="fa-solid fa-arrow-right h-3.5 w-3.5" aria-hidden="true" />
                   </Link>
                 </AnimateIn>
               </div>
@@ -206,7 +201,7 @@ export default async function HomePage() {
                                 className="px-2 py-0.5 rounded-full bg-black/80 border border-white/20 text-[10px] font-mono text-white flex items-center gap-1"
                               >
                                 Live
-                                <ArrowUpRight className="h-3 w-3 opacity-80" />
+                                <i className="fa-solid fa-up-right-from-square h-3 w-3 opacity-80" aria-hidden="true" />
                               </a>
                             </div>
                           )}
@@ -243,7 +238,7 @@ export default async function HomePage() {
                             className="text-xs font-semibold text-foreground inline-flex items-center gap-1 hover:underline"
                           >
                             Case Study
-                            <ArrowRight className="h-3 w-3" />
+                            <i className="fa-solid fa-arrow-right h-3 w-3" aria-hidden="true" />
                           </Link>
                         </div>
                       </div>
@@ -280,7 +275,7 @@ export default async function HomePage() {
                     className="inline-flex items-center text-small font-semibold hover:underline underline-offset-4 text-foreground gap-1.5"
                   >
                     Read full background &amp; skills
-                    <ArrowRight className="h-4 w-4" />
+                    <i className="fa-solid fa-arrow-right h-4 w-4" aria-hidden="true" />
                   </Link>
                 </AnimateIn>
               </div>
@@ -305,7 +300,7 @@ export default async function HomePage() {
                 <div className="flex items-center gap-3 shrink-0">
                   <Button asChild variant="primary" size="lg" className="rounded-full px-6 text-sm font-semibold icon-nudge">
                     <Link href="/contact">
-                      <Mail className="h-4 w-4 mr-2" />
+                      <i className="fa-solid fa-envelope h-4 w-4 mr-2" aria-hidden="true" />
                       Contact Me
                     </Link>
                   </Button>

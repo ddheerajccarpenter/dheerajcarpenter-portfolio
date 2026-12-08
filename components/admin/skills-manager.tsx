@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { skillSchema, type SkillValues } from "@/lib/validators";
 import { createSkill, updateSkill, deleteSkill } from "@/lib/data/actions";
 import { Button, Input, Label, Card } from "@/components/ui";
-import { Loader2, Edit2, Trash2, X, CheckCircle2 } from "lucide-react";
 
 interface Skill {
   id: string;
@@ -142,14 +141,14 @@ export function SkillsManager({ initialSkills }: { initialSkills: Skill[] }) {
             </h2>
             {editingSkill && (
               <Button onClick={handleCancelEdit} variant="ghost" size="sm" className="h-8 w-8 p-0">
-                <X className="h-4 w-4" />
+                <i className="fa-solid fa-xmark h-4 w-4" aria-hidden="true" />
               </Button>
             )}
           </div>
 
           {success && (
             <div className="border border-border p-3 rounded-sm bg-surface flex items-center space-x-2 text-caption">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+              <i className="fa-solid fa-circle-check h-4 w-4 shrink-0" aria-hidden="true" />
               <span>{success}</span>
             </div>
           )}
@@ -199,7 +198,7 @@ export function SkillsManager({ initialSkills }: { initialSkills: Skill[] }) {
             <div className="pt-2 flex gap-3">
               <Button type="submit" disabled={isSubmitting} className="flex-1">
                 {isSubmitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : editingSkill ? (
                   "Update Skill"
                 ) : (
@@ -251,7 +250,7 @@ export function SkillsManager({ initialSkills }: { initialSkills: Skill[] }) {
                         disabled={isSubmitting}
                         className="h-8 w-8 p-0"
                       >
-                        <Edit2 className="h-3.5 w-3.5" />
+                        <i className="fa-solid fa-pen h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                       <Button
                         variant="ghost"
@@ -260,7 +259,7 @@ export function SkillsManager({ initialSkills }: { initialSkills: Skill[] }) {
                         disabled={isSubmitting}
                         className="h-8 w-8 p-0"
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                     </div>
                   </Card>

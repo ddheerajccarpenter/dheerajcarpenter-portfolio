@@ -5,7 +5,6 @@ import { getProjectBySlug } from "@/lib/data/public";
 import { Container } from "@/components/layout/container";
 import { Button } from "@/components/ui";
 import { Markdown } from "@/components/ui/markdown";
-import { ExternalLink, Github, ArrowLeft } from "lucide-react";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { ProjectJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
@@ -85,7 +84,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
               href="/projects"
               className="inline-flex items-center text-small font-medium hover:underline underline-offset-4 text-muted hover:text-foreground transition-colors gap-2"
             >
-              <ArrowLeft className="h-4 w-4" />
+              <i className="fa-solid fa-arrow-left h-4 w-4" aria-hidden="true" />
               Back to all projects
             </Link>
           </AnimateIn>
@@ -113,7 +112,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <Button asChild variant="primary" size="md">
                   <a href={project.live_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
                     Live Demo
-                    <ExternalLink className="ml-2 h-4 w-4" />
+                    <i className="fa-solid fa-up-right-from-square ml-2 h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
               )}
@@ -121,7 +120,7 @@ export default async function ProjectDetailPage({ params }: ProjectPageProps) {
                 <Button asChild variant="secondary" size="md">
                   <a href={project.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center">
                     Source Code
-                    <Github className="ml-2 h-4 w-4" />
+                    <i className="fa-brands fa-github ml-2 h-4 w-4" aria-hidden="true" />
                   </a>
                 </Button>
               )}

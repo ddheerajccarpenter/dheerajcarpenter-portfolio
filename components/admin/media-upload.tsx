@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { Upload, X, Loader2, FileIcon } from "lucide-react";
 
 interface MediaUploadProps {
   bucket: "images" | "resume";
@@ -105,7 +104,7 @@ export function MediaUpload({
             </div>
           ) : (
             <div className="flex items-center space-x-3 p-4 bg-background border border-border rounded-sm min-w-[200px]">
-              <FileIcon className="h-8 w-8 text-muted shrink-0" />
+              <i className="fa-solid fa-file h-8 w-8 text-muted shrink-0" aria-hidden="true" />
               <div className="truncate pr-4">
                 <span className="text-small font-medium text-foreground block truncate">
                   Uploaded Document
@@ -123,7 +122,7 @@ export function MediaUpload({
             className="absolute -top-2 -right-2 bg-foreground text-background border border-border rounded-full p-1 hover:opacity-85 transition-opacity"
             title="Remove media"
           >
-            <X className="h-3.5 w-3.5" />
+            <i className="fa-solid fa-xmark h-3.5 w-3.5" aria-hidden="true" />
           </button>
         </div>
       ) : (
@@ -131,12 +130,12 @@ export function MediaUpload({
           <label className="flex flex-col items-center justify-center py-8 px-4 cursor-pointer">
             {isUploading ? (
               <div className="flex flex-col items-center space-y-2">
-                <Loader2 className="h-8 w-8 animate-spin text-muted" />
+                <i className="fa-solid fa-spinner h-8 w-8 animate-spin text-muted" aria-hidden="true" />
                 <span className="text-caption text-muted">Uploading asset...</span>
               </div>
             ) : (
               <div className="flex flex-col items-center space-y-2">
-                <Upload className="h-8 w-8 text-muted" />
+                <i className="fa-solid fa-upload h-8 w-8 text-muted" aria-hidden="true" />
                 <span className="text-small font-medium text-foreground text-center">
                   Click to upload or drag & drop
                 </span>

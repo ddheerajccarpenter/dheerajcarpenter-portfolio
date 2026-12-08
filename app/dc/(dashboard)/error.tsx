@@ -5,7 +5,6 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { AlertCircle, RotateCcw, LayoutDashboard, ExternalLink } from "lucide-react";
 
 export default function AdminError({
   error,
@@ -22,7 +21,7 @@ export default function AdminError({
     <div className="max-w-2xl mx-auto py-16 px-4 space-y-6">
       <Card className="bg-surface border border-border p-8 rounded-xl shadow-xs space-y-6 text-center">
         <div className="mx-auto w-16 h-16 rounded-2xl bg-surface-raised border border-border flex items-center justify-center shadow-2xs">
-          <AlertCircle className="h-8 w-8 text-rose-500" />
+          <i className="fa-solid fa-circle-exclamation h-8 w-8 text-rose-500" aria-hidden="true" />
         </div>
 
         <div className="space-y-2">
@@ -53,19 +52,19 @@ export default function AdminError({
 
         <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
           <Button onClick={() => reset()} variant="primary" className="rounded-md">
-            <RotateCcw className="h-4 w-4 mr-2" />
+            <i className="fa-solid fa-rotate-left h-4 w-4 mr-2" aria-hidden="true" />
             Retry Operation
           </Button>
           <Button asChild variant="secondary" className="rounded-md border border-border">
             <Link href="/dc">
-              <LayoutDashboard className="h-4 w-4 mr-2" />
+              <i className="fa-solid fa-table-cells-large h-4 w-4 mr-2" aria-hidden="true" />
               Return to Dashboard
             </Link>
           </Button>
           <Button asChild variant="ghost" className="rounded-md">
             <Link href="/" target="_blank" rel="noopener noreferrer">
               <span>View Site</span>
-              <ExternalLink className="h-3 w-3 ml-1.5 opacity-70" />
+              <i className="fa-solid fa-up-right-from-square h-3 w-3 ml-1.5 opacity-70" aria-hidden="true" />
             </Link>
           </Button>
         </div>

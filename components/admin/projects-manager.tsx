@@ -9,7 +9,6 @@ import { createProject, updateProject, deleteProject } from "@/lib/data/actions"
 import { normalizeUrl } from "@/lib/utils";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
 import { MediaUpload } from "./media-upload";
-import { Loader2, Edit2, Trash2, X, CheckCircle2, Star, EyeOff } from "lucide-react";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
 
@@ -218,7 +217,7 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
             </h2>
             {editingProj && (
               <Button onClick={handleCancelEdit} variant="ghost" size="sm" className="h-8 w-8 p-0">
-                <X className="h-4 w-4" />
+                <i className="fa-solid fa-xmark h-4 w-4" aria-hidden="true" />
               </Button>
             )}
           </div>
@@ -318,7 +317,7 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
                         onClick={() => handleRemoveFromGallery(idx)}
                         className="absolute top-1 right-1 bg-foreground text-background border border-border rounded-full p-0.5 hover:opacity-85"
                       >
-                        <X className="h-2.5 w-2.5" />
+                        <i className="fa-solid fa-xmark h-2.5 w-2.5" aria-hidden="true" />
                       </button>
                     </div>
                   ))}
@@ -366,7 +365,7 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
             <div className="pt-2 flex gap-3">
               <Button type="submit" disabled={isSubmitting} className="flex-1">
                 {isSubmitting ? (
-                  <Loader2 className="h-4 w-4 animate-spin" />
+                  <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                 ) : editingProj ? (
                   "Update Project"
                 ) : (
@@ -419,12 +418,12 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
                       <div className="flex gap-1 shrink-0">
                         {proj.featured && (
                           <span title="Featured">
-                            <Star className="h-3.5 w-3.5 fill-foreground text-foreground" />
+                            <i className="fa-solid fa-star h-3.5 w-3.5 text-foreground" aria-hidden="true" />
                           </span>
                         )}
                         {!proj.published && (
                           <span title="Unpublished">
-                            <EyeOff className="h-3.5 w-3.5 text-muted" />
+                            <i className="fa-solid fa-eye-slash h-3.5 w-3.5 text-muted" aria-hidden="true" />
                           </span>
                         )}
                       </div>
@@ -449,7 +448,7 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
                       className="h-8 w-8 p-0"
                       title="Edit project"
                     >
-                      <Edit2 className="h-3.5 w-3.5" />
+                      <i className="fa-solid fa-pen h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
                     <Button
                       variant="ghost"
@@ -459,7 +458,7 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
                       className="h-8 w-8 p-0"
                       title="Delete project"
                     >
-                      <Trash2 className="h-3.5 w-3.5" />
+                      <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                     </Button>
                   </div>
                 </div>

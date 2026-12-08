@@ -6,7 +6,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { AnimateIn } from "@/components/ui/animate-in";
-import { AlertTriangle, RotateCcw, Home, LifeBuoy } from "lucide-react";
 
 export default function Error({
   error,
@@ -26,7 +25,7 @@ export default function Error({
         <AnimateIn variant="iso" duration={0.4} viewport={false}>
           <div className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
             <div className="absolute inset-0 rounded-3xl bg-surface border border-border flex items-center justify-center shadow-sm">
-              <AlertTriangle className="h-12 w-12 text-amber-500" />
+              <i className="fa-solid fa-triangle-exclamation h-12 w-12 text-amber-500" aria-hidden="true" />
             </div>
             <div className="absolute -top-2 -right-2">
               <Badge variant="pill" className="text-[11px] font-mono px-2.5 py-0.5 border border-border bg-foreground text-background font-bold shadow-xs">
@@ -70,18 +69,18 @@ export default function Error({
               size="lg"
               className="rounded-full px-6"
             >
-              <RotateCcw className="h-4 w-4 mr-2" />
+              <i className="fa-solid fa-rotate-left h-4 w-4 mr-2" aria-hidden="true" />
               Try Again
             </Button>
             <Button asChild variant="secondary" size="lg" className="rounded-full px-6 border border-border">
               <Link href="/">
-                <Home className="h-4 w-4 mr-2" />
+                <i className="fa-solid fa-house h-4 w-4 mr-2" aria-hidden="true" />
                 Return Home
               </Link>
             </Button>
             <Button asChild variant="ghost" size="lg" className="rounded-full px-5">
               <Link href="/contact">
-                <LifeBuoy className="h-4 w-4 mr-1.5" />
+                <i className="fa-solid fa-life-ring h-4 w-4 mr-1.5" aria-hidden="true" />
                 Report Problem
               </Link>
             </Button>

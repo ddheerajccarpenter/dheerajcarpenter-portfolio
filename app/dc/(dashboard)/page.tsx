@@ -6,17 +6,6 @@ import { QuickActionsToolbar } from "@/components/admin/quick-actions-toolbar";
 import { DashboardScratchpad } from "@/components/admin/dashboard-scratchpad";
 import { ContentHealthWidget } from "@/components/admin/content-health-widget";
 import { AnimateIn } from "@/components/ui/animate-in";
-import {
-  Plus,
-  ShieldCheck,
-  StickyNote,
-  ExternalLink,
-  Layers,
-  FileText,
-  Briefcase,
-  Mail,
-  Zap,
-} from "lucide-react";
 
 export const revalidate = 0; // Dynamic rendering for admin dashboard
 
@@ -89,7 +78,7 @@ export default async function AdminDashboardPage() {
                 </span>
               </div>
               <div className="p-3 bg-surface-raised border border-border rounded-xl shadow-2xs group-hover:scale-105 transition-transform">
-                <i className="fi fi-br-folder text-xl text-foreground leading-none" aria-hidden="true" />
+                <i className="fa-solid fa-folder text-xl text-foreground leading-none" aria-hidden="true" />
               </div>
             </Card>
           </Link>
@@ -110,7 +99,7 @@ export default async function AdminDashboardPage() {
                 </span>
               </div>
               <div className="p-3 bg-surface-raised border border-border rounded-xl shadow-2xs group-hover:scale-105 transition-transform">
-                <i className="fi fi-br-edit text-xl text-foreground leading-none" aria-hidden="true" />
+                <i className="fa-solid fa-pen-to-square text-xl text-foreground leading-none" aria-hidden="true" />
               </div>
             </Card>
           </Link>
@@ -131,7 +120,7 @@ export default async function AdminDashboardPage() {
                 </span>
               </div>
               <div className="p-3 bg-surface-raised border border-border rounded-xl shadow-2xs group-hover:scale-105 transition-transform">
-                <i className="fi fi-br-cube text-xl text-foreground leading-none" aria-hidden="true" />
+                <i className="fa-solid fa-cube text-xl text-foreground leading-none" aria-hidden="true" />
               </div>
             </Card>
           </Link>
@@ -152,7 +141,7 @@ export default async function AdminDashboardPage() {
                 </span>
               </div>
               <div className="p-3 bg-surface-raised border border-border rounded-xl shadow-2xs group-hover:scale-105 transition-transform">
-                <i className="fi fi-br-envelope text-xl text-foreground leading-none" aria-hidden="true" />
+                <i className="fa-solid fa-envelope text-xl text-foreground leading-none" aria-hidden="true" />
               </div>
             </Card>
           </Link>
@@ -213,37 +202,37 @@ export default async function AdminDashboardPage() {
           <Card className="bg-surface border border-border shadow-2xs space-y-2.5 p-5">
             <Button asChild className="w-full justify-start animate-btn-scale" variant="primary">
               <Link href="/dc/posts">
-                <Plus className="mr-2.5 h-4 w-4" />
+                <i className="fa-solid fa-plus mr-2.5 h-4 w-4" aria-hidden="true" />
                 Write New Article
               </Link>
             </Button>
             <Button asChild className="w-full justify-start animate-btn-scale" variant="secondary">
               <Link href="/dc/projects">
-                <Plus className="mr-2.5 h-4 w-4" />
+                <i className="fa-solid fa-plus mr-2.5 h-4 w-4" aria-hidden="true" />
                 Publish Project Case Study
               </Link>
             </Button>
             <Button asChild className="w-full justify-start animate-btn-scale" variant="secondary">
               <Link href="/dc/services">
-                <Plus className="mr-2.5 h-4 w-4" />
+                <i className="fa-solid fa-plus mr-2.5 h-4 w-4" aria-hidden="true" />
                 Add Service Offering
               </Link>
             </Button>
             <Button asChild className="w-full justify-start animate-btn-scale" variant="secondary">
               <Link href="/dc/testimonials">
-                <Plus className="mr-2.5 h-4 w-4" />
+                <i className="fa-solid fa-plus mr-2.5 h-4 w-4" aria-hidden="true" />
                 Add Client Testimonial
               </Link>
             </Button>
             <Button asChild className="w-full justify-start animate-btn-scale" variant="secondary">
               <Link href="/dc/notifications">
-                <Zap className="mr-2.5 h-4 w-4" />
+                <i className="fa-solid fa-bolt mr-2.5 h-4 w-4" aria-hidden="true" />
                 Broadcast Notification Banner
               </Link>
             </Button>
             <Button asChild className="w-full justify-start animate-btn-scale" variant="ghost">
               <Link href="/dc/audit-logs">
-                <ShieldCheck className="mr-2.5 h-4 w-4" />
+                <i className="fa-solid fa-shield-halved mr-2.5 h-4 w-4" aria-hidden="true" />
                 Review System Audit Logs
               </Link>
             </Button>

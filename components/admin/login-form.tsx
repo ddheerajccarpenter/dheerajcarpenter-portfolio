@@ -7,7 +7,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { createClient } from "@/lib/supabase/client";
 import { loginFormSchema, type LoginFormValues } from "@/lib/validators";
 import { Button, Input, Label } from "@/components/ui";
-import { Loader2, AlertCircle } from "lucide-react";
 
 export function LoginForm() {
   const router = useRouter();
@@ -59,7 +58,7 @@ export function LoginForm() {
     <form onSubmit={handleSubmit(onSubmit)} className="space-y-6">
       {errorMsg && (
         <div className="border border-border p-4 rounded-xl bg-surface flex items-start space-x-3 text-small text-foreground animate-alert-scale">
-          <AlertCircle className="h-5 w-5 shrink-0" />
+          <i className="fa-solid fa-circle-exclamation h-5 w-5 shrink-0" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -105,7 +104,7 @@ export function LoginForm() {
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
             Signing in...
           </>
         ) : (

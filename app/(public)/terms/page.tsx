@@ -2,7 +2,6 @@ import { Container } from "@/components/layout/container";
 import { Card } from "@/components/ui";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { FileText, ShieldCheck, Scale, AlertCircle, Mail } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -39,7 +38,7 @@ export default function TermsPage() {
       <Container className="space-y-4">
         <AnimateIn from="up" distance={16} duration={0.4} viewport={false}>
           <div className="flex items-center gap-2 text-muted mono-eyebrow mb-2">
-            <Scale className="h-3.5 w-3.5 text-foreground/70" />
+            <i className="fa-solid fa-scale-balanced h-3.5 w-3.5 text-foreground/70" aria-hidden="true" />
             <span>Legal Agreement</span>
           </div>
           <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -83,7 +82,7 @@ export default function TermsPage() {
               </p>
               <Card className="p-4 bg-surface/50 border-border text-small text-muted space-y-1">
                 <p className="font-semibold text-foreground flex items-center gap-1.5">
-                  <ShieldCheck className="h-4 w-4 text-emerald-500" />
+                  <i className="fa-solid fa-shield-halved h-4 w-4 text-emerald-500" aria-hidden="true" />
                   Open Source Code Snippets
                 </p>
                 <p>
@@ -146,7 +145,7 @@ export default function TermsPage() {
               </h2>
               <Card className="p-4 bg-surface/30 border-border text-small text-muted space-y-2">
                 <div className="flex items-center gap-2 text-foreground font-semibold">
-                  <AlertCircle className="h-4 w-4 text-amber-500" />
+                  <i className="fa-solid fa-circle-exclamation h-4 w-4 text-amber-500" aria-hidden="true" />
                   <span>As-Is Provision</span>
                 </div>
                 <p>
@@ -171,7 +170,7 @@ export default function TermsPage() {
                   href="/contact"
                   className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-foreground text-background text-small font-semibold hover:opacity-90 transition-opacity"
                 >
-                  <Mail className="h-4 w-4" />
+                  <i className="fa-solid fa-envelope h-4 w-4" aria-hidden="true" />
                   Contact Form
                 </Link>
                 <a

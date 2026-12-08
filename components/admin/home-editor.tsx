@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { homeContentSchema, type HomeContentValues } from "@/lib/validators";
 import { updateHomeContent } from "@/lib/data/actions";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
-import { Loader2, CheckCircle2, AlertCircle } from "lucide-react";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
 
@@ -119,7 +118,7 @@ export function HomeEditor({ initialData }: { initialData: HomeContentValues }) 
       <Button type="submit" disabled={isSubmitting} className="w-full md:w-auto px-10">
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
             Saving changes...
           </>
         ) : (

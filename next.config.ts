@@ -28,7 +28,6 @@ const nextConfig: NextConfig = {
 
   experimental: {
     optimizePackageImports: [
-      "lucide-react",
       "motion",
       "framer-motion",
       "@supabase/supabase-js",

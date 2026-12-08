@@ -5,17 +5,6 @@ import { purgeAllCache, testDatabaseHealth, exportDatabaseContent } from "@/lib/
 import { useAdminToast } from "@/components/admin/admin-toast";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import {
-  RotateCcw,
-  Activity,
-  Download,
-  CheckCircle2,
-  AlertTriangle,
-  Loader2,
-  Sparkles,
-  Database,
-  ExternalLink,
-} from "lucide-react";
 import Link from "next/link";
 
 export function QuickActionsToolbar() {
@@ -115,7 +104,7 @@ export function QuickActionsToolbar() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-border">
         <div className="flex items-center space-x-2.5">
           <div className="p-2 rounded-lg bg-surface border border-border shadow-2xs">
-            <Sparkles className="h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-wand-magic-sparkles h-4 w-4 text-foreground" aria-hidden="true" />
           </div>
           <div>
             <h2 className="text-body font-bold tracking-tight text-foreground">
@@ -155,9 +144,9 @@ export function QuickActionsToolbar() {
           className="w-full justify-start text-small h-11 animate-btn-scale"
         >
           {isPurging ? (
-            <Loader2 className="mr-2.5 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2.5 h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <RotateCcw className="mr-2.5 h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-rotate-left mr-2.5 h-4 w-4 text-foreground" aria-hidden="true" />
           )}
           <span>{isPurging ? "Purging Edge..." : "Purge All Cache"}</span>
         </Button>
@@ -170,9 +159,9 @@ export function QuickActionsToolbar() {
           className="w-full justify-start text-small h-11 animate-btn-scale"
         >
           {isTestingDb ? (
-            <Loader2 className="mr-2.5 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2.5 h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <Activity className="mr-2.5 h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-wave-square mr-2.5 h-4 w-4 text-foreground" aria-hidden="true" />
           )}
           <span>{isTestingDb ? "Pinging DB..." : "Ping Database"}</span>
         </Button>
@@ -185,9 +174,9 @@ export function QuickActionsToolbar() {
           className="w-full justify-start text-small h-11 animate-btn-scale"
         >
           {isExporting ? (
-            <Loader2 className="mr-2.5 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2.5 h-4 w-4 animate-spin" aria-hidden="true" />
           ) : (
-            <Download className="mr-2.5 h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-download mr-2.5 h-4 w-4 text-foreground" aria-hidden="true" />
           )}
           <span>{isExporting ? "Exporting..." : "Export Full Backup"}</span>
         </Button>
@@ -199,7 +188,7 @@ export function QuickActionsToolbar() {
           className="w-full justify-start text-small h-11 animate-btn-scale"
         >
           <Link href="/" target="_blank" rel="noopener noreferrer">
-            <ExternalLink className="mr-2.5 h-4 w-4 text-foreground" />
+            <i className="fa-solid fa-up-right-from-square mr-2.5 h-4 w-4 text-foreground" aria-hidden="true" />
             <span>Open Live Site</span>
           </Link>
         </Button>

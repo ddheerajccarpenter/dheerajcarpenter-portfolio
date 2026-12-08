@@ -9,7 +9,6 @@ import { PublicNotificationBanner } from "./public-notification-banner";
 import { ScrollTexture } from "@/components/ui/scroll-texture";
 import { AnakManjaHighlighter } from "@/components/ui/anak-manja-highlighter";
 import { CopyEmailBadge } from "@/components/ui/copy-email-badge";
-import { Github } from "lucide-react";
 
 export async function PublicShell({ children }: { children: React.ReactNode }) {
   const { settings, notification: activeNotif, social_links: socialLinks } = await getPublicBootstrapData();
@@ -54,7 +53,7 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
                   aria-label="GitHub Profile"
                   className="h-9 w-9 rounded-xl border border-border bg-surface/80 hover:bg-surface-raised flex items-center justify-center text-muted hover:text-foreground transition-all duration-150 hidden md:flex"
                 >
-                  <Github className="h-4 w-4" />
+                  <i className="fa-brands fa-github h-4 w-4" aria-hidden="true" />
                 </a>
               )}
               <ThemeToggle />
@@ -116,7 +115,7 @@ export async function PublicShell({ children }: { children: React.ReactNode }) {
                     className="inline-flex items-center gap-1.5 text-caption text-muted hover:text-foreground transition-colors"
                     aria-label="GitHub profile"
                   >
-                    <Github className="h-3.5 w-3.5" aria-hidden="true" />
+                    <i className="fa-brands fa-github h-3.5 w-3.5" aria-hidden="true" />
                     <span className="underline underline-offset-4">GitHub</span>
                   </a>
                 )}

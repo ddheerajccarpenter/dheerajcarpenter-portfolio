@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { Check, Copy, Mail, ExternalLink } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface CopyEmailBadgeProps {
@@ -67,9 +66,9 @@ export function CopyEmailBadge({
           <span className="underline underline-offset-4">{email}</span>
           <span className="p-1 rounded-md border border-border bg-surface group-hover:bg-surface-raised transition-colors">
             {copied ? (
-              <Check className="h-3 w-3 text-emerald-500 animate-in zoom-in-50 duration-150" />
+              <i className="fa-solid fa-check h-3 w-3 text-emerald-500 animate-in zoom-in-50 duration-150" aria-hidden="true" />
             ) : (
-              <Copy className="h-3 w-3 text-muted group-hover:text-foreground transition-colors" />
+              <i className="fa-solid fa-copy h-3 w-3 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
             )}
           </span>
         </button>
@@ -109,7 +108,7 @@ export function CopyEmailBadge({
               transition={{ type: "spring", stiffness: 450, damping: 20 }}
               className="inline-flex items-center gap-1.5"
             >
-              <Check className="h-3.5 w-3.5 text-emerald-500" />
+              <i className="fa-solid fa-check h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
               <span>Copied to clipboard!</span>
             </motion.span>
           ) : (
@@ -121,7 +120,7 @@ export function CopyEmailBadge({
               transition={{ duration: 0.15 }}
               className="inline-flex items-center gap-2"
             >
-              <Copy className="h-3.5 w-3.5 text-muted group-hover:text-foreground transition-colors" />
+              <i className="fa-solid fa-copy h-3.5 w-3.5 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
               <span>{email}</span>
             </motion.span>
           )}
@@ -135,7 +134,7 @@ export function CopyEmailBadge({
         title="Open in email client"
         className="p-1.5 rounded-lg text-muted hover:text-foreground hover:bg-surface-raised transition-all duration-150 cursor-pointer active:scale-95"
       >
-        <Mail className="h-3.5 w-3.5" />
+        <i className="fa-solid fa-envelope h-3.5 w-3.5" aria-hidden="true" />
       </a>
       <span aria-live="polite" className="sr-only">
         {copied ? "Copied email address to clipboard" : ""}

@@ -5,7 +5,6 @@ import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
-import { CheckCircle2, ArrowRight } from "lucide-react";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -161,7 +160,7 @@ export default async function PublicServicesPage() {
                         <ul className="space-y-1.5 pt-1">
                           {service.deliverables.map((item, i) => (
                             <li key={i} className="flex items-center gap-2 text-small text-foreground/90">
-                              <CheckCircle2 className="h-4 w-4 text-foreground/60 shrink-0" />
+                              <i className="fa-solid fa-circle-check h-4 w-4 text-foreground/60 shrink-0" aria-hidden="true" />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -174,7 +173,7 @@ export default async function PublicServicesPage() {
                     <Button asChild variant="secondary" size="sm" className="w-full justify-center">
                       <Link href="/contact" className="gap-2">
                         <span>Discuss a Project</span>
-                        <ArrowRight className="h-4 w-4" />
+                        <i className="fa-solid fa-arrow-right h-4 w-4" aria-hidden="true" />
                       </Link>
                     </Button>
                   </div>

@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { Button, Input, Label, Card } from "@/components/ui";
-import { Loader2, CheckCircle2, ShieldAlert } from "lucide-react";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
 
@@ -106,7 +105,7 @@ export function AccountManager({ initialUser }: AccountManagerProps) {
           <Button type="submit" disabled={isSubmittingProfile || !name.trim()}>
             {isSubmittingProfile ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                 Saving...
               </>
             ) : (
@@ -120,7 +119,7 @@ export function AccountManager({ initialUser }: AccountManagerProps) {
       <Card className="space-y-4">
         <div className="flex items-center justify-between border-b border-border pb-2">
           <h2 className="text-h3 font-bold tracking-tight">Security & Credentials</h2>
-          <ShieldAlert className="h-4 w-4 text-muted" />
+          <i className="fa-solid fa-shield-halved h-4 w-4 text-muted" aria-hidden="true" />
         </div>
 
         <form onSubmit={handleUpdatePassword} className="space-y-4">
@@ -151,7 +150,7 @@ export function AccountManager({ initialUser }: AccountManagerProps) {
           <Button type="submit" disabled={isSubmittingPass || !password}>
             {isSubmittingPass ? (
               <>
-                <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+                <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
                 Changing...
               </>
             ) : (

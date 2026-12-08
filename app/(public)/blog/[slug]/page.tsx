@@ -5,7 +5,6 @@ import { getPostBySlug } from "@/lib/data/public";
 import { Container } from "@/components/layout/container";
 import { Badge } from "@/components/ui";
 import { Markdown } from "@/components/ui/markdown";
-import { ArrowLeft, Calendar, Clock } from "lucide-react";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { ArticleJsonLd, BreadcrumbJsonLd } from "@/components/seo/json-ld";
 
@@ -86,7 +85,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
             href="/blog"
             className="inline-flex items-center text-small font-medium hover:underline underline-offset-4 text-muted hover:text-foreground transition-colors gap-2"
           >
-            <ArrowLeft className="h-4 w-4" />
+            <i className="fa-solid fa-arrow-left h-4 w-4" aria-hidden="true" />
             Back to all articles
           </Link>
         </AnimateIn>
@@ -97,7 +96,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
         <div className="space-y-4">
           <div className="flex flex-wrap items-center gap-3 text-caption font-semibold text-muted font-mono">
             <span className="flex items-center gap-1.5">
-              <Calendar className="h-3.5 w-3.5 text-muted" />
+              <i className="fa-solid fa-calendar h-3.5 w-3.5 text-muted" aria-hidden="true" />
               {post.published_at
                 ? new Date(post.published_at).toLocaleDateString("en-US", {
                     year: "numeric",
@@ -111,7 +110,7 @@ export default async function BlogPostDetailPage({ params }: BlogPostPageProps) 
             </span>
             <span>•</span>
             <span className="flex items-center gap-1.5">
-              <Clock className="h-3.5 w-3.5 text-muted" />
+              <i className="fa-solid fa-clock h-3.5 w-3.5 text-muted" aria-hidden="true" />
               {post.reading_time_minutes || 4} min read
             </span>
           </div>

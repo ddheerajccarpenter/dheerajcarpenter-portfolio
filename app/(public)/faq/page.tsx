@@ -3,7 +3,6 @@ import { AnimateIn } from "@/components/ui/animate-in";
 import { FaqAccordion } from "@/components/public/faq-accordion";
 import { FAQ_ITEMS } from "@/lib/data/faq";
 import { BreadcrumbJsonLd, FaqJsonLd } from "@/components/seo/json-ld";
-import { HelpCircle, Mail, ArrowRight } from "lucide-react";
 import Link from "next/link";
 import type { Metadata } from "next";
 
@@ -44,7 +43,7 @@ export default function FaqPage() {
         <Container className="space-y-4">
           <AnimateIn from="up" distance={16} duration={0.4} viewport={false}>
             <div className="flex items-center gap-2 text-muted mono-eyebrow mb-2">
-              <HelpCircle className="h-3.5 w-3.5 text-foreground/70" />
+              <i className="fa-solid fa-circle-question h-3.5 w-3.5 text-foreground/70" aria-hidden="true" />
               <span>Common Inquiries</span>
             </div>
             <h1 className="text-4xl sm:text-5xl font-bold tracking-tight text-foreground">
@@ -74,9 +73,9 @@ export default function FaqPage() {
                 href="/contact"
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-foreground text-background text-small font-semibold hover:opacity-90 transition-opacity shrink-0"
               >
-                <Mail className="h-4 w-4" />
+                <i className="fa-solid fa-envelope h-4 w-4" aria-hidden="true" />
                 Get in Touch
-                <ArrowRight className="h-3.5 w-3.5" />
+                <i className="fa-solid fa-arrow-right h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
           </div>

@@ -2,7 +2,6 @@
 
 import { createContext, useContext, useState, useCallback, ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
-import { CheckCircle2, XCircle, X } from "lucide-react";
 
 export type ToastType = "success" | "error";
 
@@ -89,11 +88,11 @@ export function AdminToastProvider({ children }: { children: ReactNode }) {
               <div className="flex items-center gap-2.5 min-w-0">
                 {toast.type === "success" ? (
                   <div className="h-6 w-6 rounded-full bg-emerald-500/15 border border-emerald-500/30 flex items-center justify-center shrink-0">
-                    <CheckCircle2 className="h-3.5 w-3.5 text-emerald-500" />
+                    <i className="fa-solid fa-circle-check h-3.5 w-3.5 text-emerald-500" aria-hidden="true" />
                   </div>
                 ) : (
                   <div className="h-6 w-6 rounded-full bg-red-500/15 border border-red-500/30 flex items-center justify-center shrink-0">
-                    <XCircle className="h-3.5 w-3.5 text-red-500" />
+                    <i className="fa-solid fa-circle-xmark h-3.5 w-3.5 text-red-500" aria-hidden="true" />
                   </div>
                 )}
                 <div className="min-w-0 flex-1">
@@ -113,7 +112,7 @@ export function AdminToastProvider({ children }: { children: ReactNode }) {
                 className="text-muted hover:text-foreground p-0.5 rounded-md transition-colors shrink-0"
                 aria-label="Dismiss notification"
               >
-                <X className="h-3.5 w-3.5" />
+                <i className="fa-solid fa-xmark h-3.5 w-3.5" aria-hidden="true" />
               </button>
             </motion.div>
           ))}

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { LoginForm } from "@/components/admin/login-form";
-import { ArrowLeft } from "lucide-react";
 
 export default function LoginPage() {
   return (
@@ -12,7 +11,7 @@ export default function LoginPage() {
             href="/"
             className="inline-flex items-center text-small font-medium text-muted hover:text-foreground transition-colors underline underline-offset-4"
           >
-            <ArrowLeft className="mr-2 h-4 w-4" />
+            <i className="fa-solid fa-arrow-left mr-2 h-4 w-4" aria-hidden="true" />
             Back to website
           </Link>
         </div>

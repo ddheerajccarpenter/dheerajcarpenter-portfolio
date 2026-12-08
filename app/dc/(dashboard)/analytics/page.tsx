@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { Card } from "@/components/ui";
-import { BarChart3, TrendingUp, Users, Clock, ArrowUpRight, ArrowDownRight, Laptop, Globe2 } from "lucide-react";
 
 // Types for data structures
 interface StatCard {
@@ -10,7 +9,7 @@ interface StatCard {
   value: string;
   change: string;
   isPositive: boolean;
-  icon: React.ComponentType<{ className?: string }>;
+  icon: string;
 }
 
 interface AnalyticsData {
@@ -28,10 +27,10 @@ const getMockAnalytics = (filter: string): AnalyticsData => {
     case "today":
       return {
         stats: [
-          { label: "Total Visitors", value: "142", change: "+12.4%", isPositive: true, icon: Users },
-          { label: "Page Views", value: "489", change: "+8.2%", isPositive: true, icon: BarChart3 },
-          { label: "Bounce Rate", value: "41.2%", change: "-2.1%", isPositive: true, icon: TrendingUp },
-          { label: "Avg. Session Time", value: "2m 14s", change: "+14s", isPositive: true, icon: Clock },
+          { label: "Total Visitors", value: "142", change: "+12.4%", isPositive: true, icon: "fa-solid fa-users" },
+          { label: "Page Views", value: "489", change: "+8.2%", isPositive: true, icon: "fa-solid fa-chart-column" },
+          { label: "Bounce Rate", value: "41.2%", change: "-2.1%", isPositive: true, icon: "fa-solid fa-arrow-trend-up" },
+          { label: "Avg. Session Time", value: "2m 14s", change: "+14s", isPositive: true, icon: "fa-solid fa-clock" },
         ],
         chartData: [
           { label: "9 AM", value: 12 },
@@ -69,10 +68,10 @@ const getMockAnalytics = (filter: string): AnalyticsData => {
     case "30days":
       return {
         stats: [
-          { label: "Total Visitors", value: "3,842", change: "+18.9%", isPositive: true, icon: Users },
-          { label: "Page Views", value: "12,940", change: "+14.2%", isPositive: true, icon: BarChart3 },
-          { label: "Bounce Rate", value: "43.5%", change: "+0.8%", isPositive: false, icon: TrendingUp },
-          { label: "Avg. Session Time", value: "2m 35s", change: "+18s", isPositive: true, icon: Clock },
+          { label: "Total Visitors", value: "3,842", change: "+18.9%", isPositive: true, icon: "fa-solid fa-users" },
+          { label: "Page Views", value: "12,940", change: "+14.2%", isPositive: true, icon: "fa-solid fa-chart-column" },
+          { label: "Bounce Rate", value: "43.5%", change: "+0.8%", isPositive: false, icon: "fa-solid fa-arrow-trend-up" },
+          { label: "Avg. Session Time", value: "2m 35s", change: "+18s", isPositive: true, icon: "fa-solid fa-clock" },
         ],
         chartData: [
           { label: "Week 1", value: 2400 },
@@ -107,10 +106,10 @@ const getMockAnalytics = (filter: string): AnalyticsData => {
     case "90days":
       return {
         stats: [
-          { label: "Total Visitors", value: "11,492", change: "+24.2%", isPositive: true, icon: Users },
-          { label: "Page Views", value: "39,120", change: "+20.5%", isPositive: true, icon: BarChart3 },
-          { label: "Bounce Rate", value: "42.8%", change: "-1.4%", isPositive: true, icon: TrendingUp },
-          { label: "Avg. Session Time", value: "2m 41s", change: "+22s", isPositive: true, icon: Clock },
+          { label: "Total Visitors", value: "11,492", change: "+24.2%", isPositive: true, icon: "fa-solid fa-users" },
+          { label: "Page Views", value: "39,120", change: "+20.5%", isPositive: true, icon: "fa-solid fa-chart-column" },
+          { label: "Bounce Rate", value: "42.8%", change: "-1.4%", isPositive: true, icon: "fa-solid fa-arrow-trend-up" },
+          { label: "Avg. Session Time", value: "2m 41s", change: "+22s", isPositive: true, icon: "fa-solid fa-clock" },
         ],
         chartData: [
           { label: "Month 1", value: 11200 },
@@ -144,10 +143,10 @@ const getMockAnalytics = (filter: string): AnalyticsData => {
     case "year":
       return {
         stats: [
-          { label: "Total Visitors", value: "48,209", change: "+32.1%", isPositive: true, icon: Users },
-          { label: "Page Views", value: "164,908", change: "+29.4%", isPositive: true, icon: BarChart3 },
-          { label: "Bounce Rate", value: "41.9%", change: "-2.8%", isPositive: true, icon: TrendingUp },
-          { label: "Avg. Session Time", value: "2m 48s", change: "+31s", isPositive: true, icon: Clock },
+          { label: "Total Visitors", value: "48,209", change: "+32.1%", isPositive: true, icon: "fa-solid fa-users" },
+          { label: "Page Views", value: "164,908", change: "+29.4%", isPositive: true, icon: "fa-solid fa-chart-column" },
+          { label: "Bounce Rate", value: "41.9%", change: "-2.8%", isPositive: true, icon: "fa-solid fa-arrow-trend-up" },
+          { label: "Avg. Session Time", value: "2m 48s", change: "+31s", isPositive: true, icon: "fa-solid fa-clock" },
         ],
         chartData: [
           { label: "Jan-Mar", value: 35000 },
@@ -183,10 +182,10 @@ const getMockAnalytics = (filter: string): AnalyticsData => {
     default:
       return {
         stats: [
-          { label: "Total Visitors", value: "984", change: "+15.2%", isPositive: true, icon: Users },
-          { label: "Page Views", value: "3,142", change: "+11.8%", isPositive: true, icon: BarChart3 },
-          { label: "Bounce Rate", value: "42.1%", change: "-1.5%", isPositive: true, icon: TrendingUp },
-          { label: "Avg. Session Time", value: "2m 28s", change: "+12s", isPositive: true, icon: Clock },
+          { label: "Total Visitors", value: "984", change: "+15.2%", isPositive: true, icon: "fa-solid fa-users" },
+          { label: "Page Views", value: "3,142", change: "+11.8%", isPositive: true, icon: "fa-solid fa-chart-column" },
+          { label: "Bounce Rate", value: "42.1%", change: "-1.5%", isPositive: true, icon: "fa-solid fa-arrow-trend-up" },
+          { label: "Avg. Session Time", value: "2m 28s", change: "+12s", isPositive: true, icon: "fa-solid fa-clock" },
         ],
         chartData: [
           { label: "Mon", value: 240 },
@@ -285,12 +284,11 @@ export default function AnalyticsDashboardPage() {
       {/* Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         {data.stats.map((stat, i) => {
-          const Icon = stat.icon;
           return (
             <Card key={i} className="p-6 space-y-2">
               <div className="flex justify-between items-center text-muted">
                 <span className="text-[10px] font-bold uppercase tracking-wider">{stat.label}</span>
-                <Icon className="h-4 w-4 shrink-0" />
+                <i className={`${stat.icon} h-4 w-4 shrink-0`} aria-hidden="true" />
               </div>
               <div className="flex items-baseline space-x-2">
                 <span className="text-h2 font-black tracking-tight">{stat.value}</span>
@@ -300,9 +298,9 @@ export default function AnalyticsDashboardPage() {
                   }`}
                 >
                   {stat.isPositive ? (
-                    <ArrowUpRight className="h-3 w-3 mr-0.5 shrink-0" />
+                    <i className="fa-solid fa-arrow-trend-up h-3 w-3 mr-0.5 shrink-0" aria-hidden="true" />
                   ) : (
-                    <ArrowDownRight className="h-3 w-3 mr-0.5 shrink-0" />
+                    <i className="fa-solid fa-arrow-trend-down h-3 w-3 mr-0.5 shrink-0" aria-hidden="true" />
                   )}
                   {stat.change}
                 </span>
@@ -448,7 +446,7 @@ export default function AnalyticsDashboardPage() {
         {/* Device Breakdown */}
         <Card className="p-6 space-y-4">
           <div className="flex items-center space-x-2">
-            <Laptop className="h-4 w-4 text-muted" />
+            <i className="fa-solid fa-laptop h-4 w-4 text-muted" aria-hidden="true" />
             <h2 className="text-small font-bold uppercase tracking-wider text-muted">
               Device Types
             </h2>
@@ -475,7 +473,7 @@ export default function AnalyticsDashboardPage() {
         {/* Geographic Breakdown */}
         <Card className="p-6 space-y-4">
           <div className="flex items-center space-x-2">
-            <Globe2 className="h-4 w-4 text-muted" />
+            <i className="fa-solid fa-earth-americas h-4 w-4 text-muted" aria-hidden="true" />
             <h2 className="text-small font-bold uppercase tracking-wider text-muted">
               Geographic Breakdown
             </h2>

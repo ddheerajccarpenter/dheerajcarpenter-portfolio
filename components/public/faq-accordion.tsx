@@ -2,15 +2,14 @@
 
 import { useState } from "react";
 import { Card } from "@/components/ui";
-import { ChevronDown, Sparkles, Code2, GraduationCap, Mail } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 import { FAQ_ITEMS } from "@/lib/data/faq";
 
 const CATEGORIES = [
-  { id: "all", label: "All Questions", icon: Sparkles },
-  { id: "background", label: "Background & Studies", icon: GraduationCap },
-  { id: "tech", label: "Tech & Stack", icon: Code2 },
-  { id: "contact", label: "Contact", icon: Mail },
+  { id: "all", label: "All Questions", icon: "fa-solid fa-wand-magic-sparkles" },
+  { id: "background", label: "Background & Studies", icon: "fa-solid fa-graduation-cap" },
+  { id: "tech", label: "Tech & Stack", icon: "fa-solid fa-code" },
+  { id: "contact", label: "Contact", icon: "fa-solid fa-envelope" },
 ] as const;
 
 export function FaqAccordion() {
@@ -36,7 +35,6 @@ export function FaqAccordion() {
       {/* Category Pills */}
       <div className="relative isolate flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none select-none">
         {CATEGORIES.map((cat) => {
-          const Icon = cat.icon;
           const isActive = activeCategory === cat.id;
           return (
             <button
@@ -56,7 +54,7 @@ export function FaqAccordion() {
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
-              <Icon className="h-3.5 w-3.5 relative z-10" />
+              <i className={`${cat.icon} h-3.5 w-3.5 relative z-10`} aria-hidden="true" />
               <span className="relative z-10">{cat.label}</span>
             </button>
           );
@@ -88,7 +86,7 @@ export function FaqAccordion() {
                     isOpen ? "rotate-180 text-foreground" : ""
                   }`}
                 >
-                  <ChevronDown className="h-4 w-4" />
+                  <i className="fa-solid fa-chevron-down h-4 w-4" aria-hidden="true" />
                 </span>
               </button>
 

@@ -4,7 +4,6 @@ import { useState } from "react";
 import { updateResumeInSettings } from "@/lib/data/actions";
 import { Card, Button } from "@/components/ui";
 import { MediaUpload } from "./media-upload";
-import { CheckCircle2, FileText, Download } from "lucide-react";
 
 interface ResumeUploaderProps {
   initialUrl: string | null;
@@ -64,7 +63,7 @@ export function ResumeUploader({
                   Active Document
                 </span>
                 <span className="text-body font-semibold text-foreground flex items-center">
-                  <FileText className="mr-2 h-4 w-4 shrink-0" />
+                  <i className="fa-solid fa-file-lines mr-2 h-4 w-4 shrink-0" aria-hidden="true" />
                   {resumeFilename || "Resume.pdf"}
                 </span>
                 {updatedAt && (
@@ -76,7 +75,7 @@ export function ResumeUploader({
 
               <Button asChild variant="secondary" size="sm">
                 <a href={resumeUrl} download={resumeFilename || "Resume.pdf"} target="_blank" rel="noopener noreferrer">
-                  <Download className="mr-2 h-3.5 w-3.5" />
+                  <i className="fa-solid fa-download mr-2 h-3.5 w-3.5" aria-hidden="true" />
                   Download
                 </a>
               </Button>

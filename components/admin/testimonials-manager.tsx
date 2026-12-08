@@ -8,7 +8,6 @@ import {
   deleteTestimonial,
 } from "@/lib/data/actions";
 import { Button, Input, Textarea, Card, Badge } from "@/components/ui";
-import { Plus, Trash2, Edit2, Star, Quote } from "lucide-react";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
 
@@ -139,7 +138,7 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
           }
           className="shrink-0 inline-flex items-center"
         >
-          <Plus className="mr-2 h-4 w-4" />
+          <i className="fa-solid fa-plus mr-2 h-4 w-4" aria-hidden="true" />
           Add Testimonial
         </Button>
       </div>
@@ -260,7 +259,7 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
       {/* Grid of Testimonials */}
       {items.length === 0 ? (
         <div className="p-12 text-center border border-dashed border-border rounded-sm text-muted">
-          <Quote className="mx-auto h-8 w-8 mb-3 opacity-50" />
+          <i className="fa-solid fa-quote-left mx-auto h-8 w-8 mb-3 opacity-50" aria-hidden="true" />
           <p className="text-body font-medium">No testimonials added yet.</p>
           <p className="text-small text-muted mt-1">Click &quot;Add Testimonial&quot; above to create your first recommendation.</p>
         </div>
@@ -278,8 +277,9 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
                     className="p-1 text-muted hover:text-foreground transition-colors"
                     title={item.featured ? "Featured on Home" : "Click to feature"}
                   >
-                    <Star
-                      className={`h-4 w-4 ${item.featured ? "fill-foreground text-foreground" : "text-muted"}`}
+                    <i
+                      className={`fa-solid fa-star h-4 w-4 ${item.featured ? "text-foreground" : "text-muted opacity-40"}`}
+                      aria-hidden="true"
                     />
                   </button>
                 </div>
@@ -310,10 +310,10 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
 
                 <div className="flex items-center space-x-2">
                   <Button variant="ghost" size="sm" onClick={() => setEditingItem(item)}>
-                    <Edit2 className="h-4 w-4" />
+                    <i className="fa-solid fa-pen h-4 w-4" aria-hidden="true" />
                   </Button>
                   <Button variant="ghost" size="sm" onClick={() => handleDelete(item.id)}>
-                    <Trash2 className="h-4 w-4 text-red-500" />
+                    <i className="fa-solid fa-trash h-4 w-4 text-red-500" aria-hidden="true" />
                   </Button>
                 </div>
               </div>

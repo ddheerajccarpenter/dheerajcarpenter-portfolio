@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { markSubmissionRead, deleteSubmission } from "@/lib/data/actions";
 import { Button } from "@/components/ui";
-import { MailOpen, Trash2, Loader2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 interface Submission {
@@ -113,9 +112,9 @@ export function SubmissionsTable({ submissions }: { submissions: Submission[] })
                       title="Mark as read"
                     >
                       {isLoading ? (
-                        <Loader2 className="h-4 w-4 animate-spin" />
+                        <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                       ) : (
-                        <MailOpen className="h-4 w-4 text-foreground" />
+                        <i className="fa-solid fa-envelope-open h-4 w-4 text-foreground" aria-hidden="true" />
                       )}
                     </Button>
                   )}
@@ -127,9 +126,9 @@ export function SubmissionsTable({ submissions }: { submissions: Submission[] })
                     title="Delete"
                   >
                     {isLoading ? (
-                      <Loader2 className="h-4 w-4 animate-spin" />
+                      <i className="fa-solid fa-spinner h-4 w-4 animate-spin" aria-hidden="true" />
                     ) : (
-                      <Trash2 className="h-4 w-4 text-foreground" />
+                      <i className="fa-solid fa-trash h-4 w-4 text-foreground" aria-hidden="true" />
                     )}
                   </Button>
                 </td>

@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { siteSettingsSchema, type SiteSettingsValues } from "@/lib/validators";
 import { updateSiteSettings } from "@/lib/data/actions";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
-import { Loader2, CheckCircle2, AlertCircle, Zap, Feather, Sparkles, Waves, Compass } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 import { useAdminToast } from "@/components/admin/admin-toast";
@@ -275,7 +274,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
           >
             <div className="flex items-center justify-between w-full">
               <div className="flex items-center gap-1.5">
-                <Zap className="h-4 w-4 shrink-0" />
+                <i className="fa-solid fa-bolt h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="text-small font-bold">1. Cinematic</span>
               </div>
               {animStyle === "new" && (
@@ -303,7 +302,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
           >
             <div className="flex items-center justify-between w-full">
               <div className="flex items-center gap-1.5">
-                <Sparkles className="h-4 w-4 shrink-0" />
+                <i className="fa-solid fa-wand-magic-sparkles h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="text-small font-bold">2. Minimalist</span>
               </div>
               {animStyle === "minimal" && (
@@ -331,7 +330,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
           >
             <div className="flex items-center justify-between w-full">
               <div className="flex items-center gap-1.5">
-                <Waves className="h-4 w-4 shrink-0" />
+                <i className="fa-solid fa-water h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="text-small font-bold">3. Organic Fluid</span>
               </div>
               {animStyle === "fluid" && (
@@ -359,7 +358,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
           >
             <div className="flex items-center justify-between w-full">
               <div className="flex items-center gap-1.5">
-                <Compass className="h-4 w-4 shrink-0" />
+                <i className="fa-solid fa-compass h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="text-small font-bold">4. Magnetic</span>
               </div>
               {animStyle === "magnetic" && (
@@ -387,7 +386,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
           >
             <div className="flex items-center justify-between w-full">
               <div className="flex items-center gap-1.5">
-                <Feather className="h-4 w-4 shrink-0" />
+                <i className="fa-solid fa-feather h-4 w-4 shrink-0" aria-hidden="true" />
                 <span className="text-small font-bold">5. Classic Snappy</span>
               </div>
               {animStyle === "classic" && (
@@ -403,7 +402,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
         </div>
 
         <div className="flex items-center space-x-2 text-caption text-emerald-600 dark:text-emerald-400 font-semibold pt-1">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <i className="fa-solid fa-circle-check h-4 w-4 shrink-0" aria-hidden="true" />
           <span>Supabase database schema active & synced for global themes.</span>
         </div>
       </Card>
@@ -411,7 +410,7 @@ export function SettingsEditor({ initialData }: { initialData: SiteSettingsValue
       <Button type="submit" disabled={isSubmitting} className="w-full">
         {isSubmitting ? (
           <>
-            <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+            <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
             Saving changes...
           </>
         ) : (

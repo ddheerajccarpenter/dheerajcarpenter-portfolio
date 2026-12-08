@@ -6,7 +6,6 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { contactFormSchema, type ContactFormValues } from "@/lib/validators";
 import { submitContactForm } from "@/app/(public)/contact/actions";
 import { Button, Input, Textarea, Label } from "@/components/ui";
-import { Loader2, CheckCircle2, AlertCircle, Send } from "lucide-react";
 
 export function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -49,7 +48,7 @@ export function ContactForm() {
   if (success) {
     return (
       <div className="border border-border p-8 text-center space-y-4 rounded-2xl bg-surface animate-alert-scale">
-        <CheckCircle2 className="h-10 w-10 mx-auto text-foreground animate-check-pop" />
+        <i className="fa-solid fa-circle-check h-10 w-10 mx-auto text-foreground animate-check-pop" aria-hidden="true" />
         <h3 className="text-h3 font-bold">Message Sent</h3>
         <p className="text-small text-muted max-w-[36ch] mx-auto leading-relaxed">
           Thank you. Your submission was received and I will get back to you promptly.
@@ -79,7 +78,7 @@ export function ContactForm() {
 
       {errorMsg && (
         <div className="border border-border-strong p-4 rounded-xl bg-surface-overlay flex items-start space-x-3 text-small text-foreground animate-alert-scale">
-          <AlertCircle className="h-5 w-5 shrink-0 text-muted" />
+          <i className="fa-solid fa-circle-exclamation h-5 w-5 shrink-0 text-muted" aria-hidden="true" />
           <span>{errorMsg}</span>
         </div>
       )}
@@ -166,13 +165,13 @@ export function ContactForm() {
         <Button type="submit" disabled={isSubmitting} className="w-full justify-center animate-arrow-slide">
           {isSubmitting ? (
             <>
-              <Loader2 className="mr-2 h-4 w-4 animate-spin" />
+              <i className="fa-solid fa-spinner mr-2 h-4 w-4 animate-spin" aria-hidden="true" />
               Sending...
             </>
           ) : (
             <>
               Send Message
-              <Send className="ml-2 h-4 w-4 arrow-icon" />
+              <i className="fa-solid fa-paper-plane ml-2 h-4 w-4 arrow-icon" aria-hidden="true" />
             </>
           )}
         </Button>

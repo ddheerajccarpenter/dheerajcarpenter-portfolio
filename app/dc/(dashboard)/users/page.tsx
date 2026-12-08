@@ -4,7 +4,6 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { updateProfileRole, deleteProfile } from "@/lib/data/actions";
 import { Button, Card, Label } from "@/components/ui";
-import { Loader2, Users, Shield, Trash2, CheckCircle2, UserX } from "lucide-react";
 import type { Profile } from "@/types/database";
 
 export default function UserManagementPage() {
@@ -113,7 +112,7 @@ export default function UserManagementPage() {
   if (loading) {
     return (
       <div className="flex flex-col items-center justify-center py-24">
-        <Loader2 className="h-8 w-8 animate-spin text-muted" />
+        <i className="fa-solid fa-spinner h-8 w-8 animate-spin text-muted" aria-hidden="true" />
         <p className="text-caption text-muted mt-2">Verifying credentials and loading profiles...</p>
       </div>
     );
@@ -122,7 +121,7 @@ export default function UserManagementPage() {
   if (currentUser?.role !== "super_admin" && currentUser?.role !== "admin") {
     return (
       <div className="border border-border border-dashed p-12 text-center text-muted rounded-sm max-w-[600px] mx-auto mt-12">
-        <UserX className="h-10 w-10 mx-auto mb-3 text-muted" />
+        <i className="fa-solid fa-user-xmark h-10 w-10 mx-auto mb-3 text-muted" aria-hidden="true" />
         <h3 className="text-body font-bold text-foreground">Access Restricted</h3>
         <p className="text-caption mt-1">
           Only users with the role <span className="font-semibold text-foreground">Admin</span> can manage administrative profiles.
@@ -142,7 +141,7 @@ export default function UserManagementPage() {
 
       {success && (
         <div className="border border-border p-3 rounded-sm bg-surface flex items-center space-x-2 text-caption max-w-[600px]">
-          <CheckCircle2 className="h-4 w-4 shrink-0" />
+          <i className="fa-solid fa-circle-check h-4 w-4 shrink-0" aria-hidden="true" />
           <span>{success}</span>
         </div>
       )}
@@ -180,7 +179,7 @@ export default function UserManagementPage() {
                     <td className="p-4">
                       {isUpdating ? (
                         <div className="flex items-center space-x-2">
-                          <Loader2 className="h-4 w-4 animate-spin text-muted" />
+                          <i className="fa-solid fa-spinner h-4 w-4 animate-spin text-muted" aria-hidden="true" />
                           <span className="text-caption text-muted">Updating...</span>
                         </div>
                       ) : (
@@ -214,7 +213,7 @@ export default function UserManagementPage() {
                         className="h-8 p-2"
                         title={isSelf ? "Cannot delete yourself" : "Delete Profile"}
                       >
-                        <Trash2 className="h-3.5 w-3.5" />
+                        <i className="fa-solid fa-trash h-3.5 w-3.5" aria-hidden="true" />
                       </Button>
                     </td>
                   </tr>

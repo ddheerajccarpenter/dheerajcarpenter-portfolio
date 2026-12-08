@@ -3,7 +3,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Card } from "@/components/ui/card";
 import { AnimateIn } from "@/components/ui/animate-in";
-import { ShieldAlert, LogIn, Home, ArrowLeft } from "lucide-react";
 
 export const metadata = {
   title: "403 — Access Restricted",
@@ -18,7 +17,7 @@ export default function ForbiddenPage() {
         <AnimateIn variant="iso" duration={0.4} viewport={false}>
           <div className="relative mx-auto w-24 h-24 sm:w-28 sm:h-28 flex items-center justify-center">
             <div className="absolute inset-0 rounded-3xl bg-surface border border-border flex items-center justify-center shadow-sm">
-              <ShieldAlert className="h-12 w-12 text-rose-500" />
+              <i className="fa-solid fa-shield-halved h-12 w-12 text-rose-500" aria-hidden="true" />
             </div>
             <div className="absolute -top-2 -right-2">
               <Badge variant="pill" className="text-[11px] font-mono px-2.5 py-0.5 border border-border bg-foreground text-background font-bold shadow-xs">
@@ -48,13 +47,13 @@ export default function ForbiddenPage() {
           <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
             <Button asChild variant="primary" size="lg" className="rounded-full px-6">
               <Link href="/dc/login">
-                <LogIn className="h-4 w-4 mr-2" />
+                <i className="fa-solid fa-right-to-bracket h-4 w-4 mr-2" aria-hidden="true" />
                 Log In to CMS
               </Link>
             </Button>
             <Button asChild variant="secondary" size="lg" className="rounded-full px-6 border border-border">
               <Link href="/">
-                <Home className="h-4 w-4 mr-2" />
+                <i className="fa-solid fa-house h-4 w-4 mr-2" aria-hidden="true" />
                 Return to Portfolio
               </Link>
             </Button>

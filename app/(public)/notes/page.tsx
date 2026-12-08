@@ -4,7 +4,6 @@ import { Card, Badge } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
-import { CheckCircle2, Pin } from "lucide-react";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
@@ -57,7 +56,7 @@ export default async function PublicNotesPage() {
           {notes.length === 0 ? (
             <AnimateIn variant="fade-rise" distance={14}>
               <div className="border border-border p-12 sm:p-16 text-center text-muted rounded-2xl bg-surface/40 space-y-3">
-                <Pin className="mx-auto h-10 w-10 text-foreground/50" />
+                <i className="fa-solid fa-thumbtack mx-auto h-10 w-10 text-foreground/50" aria-hidden="true" />
                 <h3 className="text-lg font-bold text-foreground">Scratchpad in Progress</h3>
                 <p className="text-small text-muted max-w-md mx-auto leading-relaxed">
                   Development snippets, technical logs, and ideas will be shared here. Check back soon.
@@ -91,7 +90,7 @@ export default async function PublicNotesPage() {
                         </h3>
                         {note.pinned && (
                           <span className="notion-tag text-[10px] shrink-0">
-                            <Pin className="h-2.5 w-2.5" />
+                            <i className="fa-solid fa-thumbtack h-2.5 w-2.5" aria-hidden="true" />
                             Pinned
                           </span>
                         )}
@@ -112,7 +111,7 @@ export default async function PublicNotesPage() {
                       </span>
                       {note.completed && (
                         <span className="text-foreground font-semibold flex items-center gap-1">
-                          <CheckCircle2 className="h-3.5 w-3.5 text-foreground opacity-80" />
+                          <i className="fa-solid fa-circle-check h-3.5 w-3.5 text-foreground opacity-80" aria-hidden="true" />
                           Completed
                         </span>
                       )}
