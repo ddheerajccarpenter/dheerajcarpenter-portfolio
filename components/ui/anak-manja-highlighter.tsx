@@ -64,7 +64,7 @@ export function AnakManjaHighlighter() {
         parts.forEach((part) => {
           if (/^dheeraj\s+carpenter$/i.test(part)) {
             const span = document.createElement("span");
-            span.className = "font-anak-manja text-foreground inline-block";
+            span.className = "font-anak-manja text-foreground inline";
             span.textContent = part;
             fragment.appendChild(span);
           } else if (part.length > 0) {

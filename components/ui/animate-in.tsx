@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "motion/react";
-import { useRef, type ReactNode } from "react";
+import { type ReactNode } from "react";
 
 type Direction = "up" | "down" | "left" | "right" | "none";
 type AnimateInVariant =
@@ -34,20 +34,13 @@ interface AnimateInProps {
 }
 
 /**
- * High-performance, minimal entrance animation.
+ * High-performance, SSR-safe entrance animation.
  *
  * Core principles:
  * - Only opacity + single-axis translate (strictly GPU compositor, 0 paint/layout cost).
- * - Snappy Apple-style durations (0.24s–0.32s) so scrolls feel instant and responsive.
- * - Minimal perceptual blur via 8% opacity trailing lag — zero shader/filter cost.
- * - Mobile-safe: distances clamped tightly (8–10px) to prevent disorienting fly-ins.
- * - Zero state/useEffect on mount: synchronous matchMedia check cached per instance.
+ * - Deterministic initial values between SSR and client to prevent hydration mismatches.
+ * - Uses `amount: "some"` for small thresholds so tall sections never remain stuck invisible.
  */
-function isMobileViewport(): boolean {
-  if (typeof window === "undefined") return false;
-  return window.matchMedia("(max-width: 767px)").matches;
-}
-
 // Smooth ease — not too snappy, not too slow
 const DEFAULT_EASE: [number, number, number, number] = [0.22, 1, 0.36, 1];
 
@@ -66,33 +59,26 @@ export function AnimateIn({
   variant = "default",
   initialScale = 3.0,
 }: AnimateInProps) {
-  // Read once synchronously on render — zero re-renders, SSR safe
-  const mobile = useRef(isMobileViewport()).current;
-
-  // Stagger: comfortable and readable (28ms mobile, 55ms desktop)
-  const stagger = mobile ? 0.028 : 0.055;
+  const stagger = 0.045;
   const totalDelay = delay + staggerIndex * stagger;
 
-  // Duration: smooth (0.36s on mobile, 0.42s on desktop)
-  const d = mobile ? Math.min(duration, 0.36) : duration;
-
-  // Distance: grounded and legible (max 12px on mobile, max 20px on desktop)
-  const dist = mobile ? Math.min(distance || 12, 12) : (distance || 18);
-
-  // Subtle opacity trail: finishes 8% after translate for zero-cost motion blur
+  const d = Math.min(duration, 0.42);
+  const dist = Math.min(distance || 14, 20);
   const opacityDuration = d * 1.08;
+  const resolvedViewportAmount: "some" | number =
+    viewportAmount <= 0.15 ? "some" : viewportAmount;
 
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const Component = (motion as any)[as];
 
   // ── Scale-Zoom ─────────────────────────────────────────────────────────────
   if (variant === "scale-zoom") {
-    const scale = mobile ? Math.min(initialScale, 1.8) : initialScale;
+    const scale = Math.min(initialScale, 1.8);
     return (
       <Component
         initial={{ scale, opacity: 1 }}
         {...(viewport
-          ? { whileInView: { scale: 1 }, viewport: { once: true, amount: viewportAmount } }
+          ? { whileInView: { scale: 1 }, viewport: { once: true, amount: resolvedViewportAmount } }
           : { animate: { scale: 1 } })}
         transition={{ scale: { delay: totalDelay, duration: d * 3.5, ease } }}
         className={className}
@@ -103,31 +89,14 @@ export function AnimateIn({
     );
   }
 
-  // ── Slide-Left: desktop=x slide, mobile=gentle y rise ─────────────────────
+  // ── Slide-Left ────────────────────────────────────────────────────────────
   if (variant === "slide-left") {
-    if (mobile) {
-      return (
-        <Component
-          initial={{ opacity: 0, y: 8 }}
-          {...(viewport
-            ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: viewportAmount } }
-            : { animate: { opacity: 1, y: 0 } })}
-          transition={{
-            y: { duration: d, delay: totalDelay, ease },
-            opacity: { duration: opacityDuration, delay: totalDelay, ease },
-          }}
-          className={className}
-        >
-          {children}
-        </Component>
-      );
-    }
-    const dx = distance || 24;
+    const dx = Math.min(distance || 18, 24);
     return (
       <Component
         initial={{ opacity: 0, x: dx }}
         {...(viewport
-          ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true, amount: viewportAmount } }
+          ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true, amount: resolvedViewportAmount } }
           : { animate: { opacity: 1, x: 0 } })}
         transition={{
           x: { duration: d, delay: totalDelay, ease },
@@ -140,31 +109,14 @@ export function AnimateIn({
     );
   }
 
-  // ── Slide-Right: desktop=x slide, mobile=gentle y rise ────────────────────
+  // ── Slide-Right ───────────────────────────────────────────────────────────
   if (variant === "slide-right") {
-    if (mobile) {
-      return (
-        <Component
-          initial={{ opacity: 0, y: 8 }}
-          {...(viewport
-            ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: viewportAmount } }
-            : { animate: { opacity: 1, y: 0 } })}
-          transition={{
-            y: { duration: d, delay: totalDelay, ease },
-            opacity: { duration: opacityDuration, delay: totalDelay, ease },
-          }}
-          className={className}
-        >
-          {children}
-        </Component>
-      );
-    }
-    const dx = distance || 24;
+    const dx = Math.min(distance || 18, 24);
     return (
       <Component
         initial={{ opacity: 0, x: -dx }}
         {...(viewport
-          ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true, amount: viewportAmount } }
+          ? { whileInView: { opacity: 1, x: 0 }, viewport: { once: true, amount: resolvedViewportAmount } }
           : { animate: { opacity: 1, x: 0 } })}
         transition={{
           x: { duration: d, delay: totalDelay, ease },
@@ -179,12 +131,12 @@ export function AnimateIn({
 
   // ── Fade-Rise: opacity + gentle Y rise ───────────────────────────────────
   if (variant === "fade-rise") {
-    const dy = mobile ? Math.min(distance || 14, 10) : (distance || 18);
+    const dy = Math.min(distance || 14, 18);
     return (
       <Component
         initial={{ opacity: 0, y: dy }}
         {...(viewport
-          ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: viewportAmount } }
+          ? { whileInView: { opacity: 1, y: 0 }, viewport: { once: true, amount: resolvedViewportAmount } }
           : { animate: { opacity: 1, y: 0 } })}
         transition={{
           y: { duration: d, delay: totalDelay, ease },
@@ -205,7 +157,7 @@ export function AnimateIn({
         {...(viewport
           ? {
               whileInView: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 },
-              viewport: { once: true, amount: viewportAmount },
+              viewport: { once: true, amount: resolvedViewportAmount },
             }
           : { animate: { clipPath: "inset(0% 0% 0% 0%)", opacity: 1 } })}
         transition={{
@@ -226,7 +178,7 @@ export function AnimateIn({
       <Component
         initial={{ opacity: 0 }}
         {...(viewport
-          ? { whileInView: { opacity: 1 }, viewport: { once: true, amount: viewportAmount } }
+          ? { whileInView: { opacity: 1 }, viewport: { once: true, amount: resolvedViewportAmount } }
           : { animate: { opacity: 1 } })}
         transition={{ duration: d, delay: totalDelay, ease }}
         className={className}
@@ -238,14 +190,13 @@ export function AnimateIn({
 
   // ── Isometric Entrance (simplified to clean elevation) ───────────────────
   if (variant === "iso") {
-    const dy = mobile ? 8 : 14;
     return (
       <Component
-        initial={{ opacity: 0, y: dy }}
+        initial={{ opacity: 0, y: 12 }}
         {...(viewport
           ? {
               whileInView: { opacity: 1, y: 0 },
-              viewport: { once: true, amount: viewportAmount },
+              viewport: { once: true, amount: resolvedViewportAmount },
             }
           : { animate: { opacity: 1, y: 0 } })}
         transition={{
@@ -268,7 +219,7 @@ export function AnimateIn({
         {...(viewport
           ? {
               whileInView: { opacity: 1, y: 0 },
-              viewport: { once: true, amount: viewportAmount },
+              viewport: { once: true, amount: resolvedViewportAmount },
             }
           : { animate: { opacity: 1, y: 0 } })}
         transition={{
@@ -291,7 +242,7 @@ export function AnimateIn({
         {...(viewport
           ? {
               whileInView: { opacity: 1, scale: 1 },
-              viewport: { once: true, amount: viewportAmount },
+              viewport: { once: true, amount: resolvedViewportAmount },
             }
           : { animate: { opacity: 1, scale: 1 } })}
         transition={{
@@ -308,14 +259,14 @@ export function AnimateIn({
 
   // ── Jitter Slide: snappy slide with subtle spring overshoot ──────────────
   if (variant === "jitter-slide") {
-    const dy = distance || 20;
+    const dy = Math.min(distance || 16, 20);
     return (
       <Component
         initial={{ opacity: 0, y: dy, scale: 0.98 }}
         {...(viewport
           ? {
               whileInView: { opacity: 1, y: 0, scale: 1 },
-              viewport: { once: true, amount: viewportAmount },
+              viewport: { once: true, amount: resolvedViewportAmount },
             }
           : { animate: { opacity: 1, y: 0, scale: 1 } })}
         transition={{
@@ -347,7 +298,7 @@ export function AnimateIn({
       {...(viewport
         ? {
             whileInView: { opacity: 1, x: 0, y: 0 },
-            viewport: { once: true, amount: viewportAmount },
+            viewport: { once: true, amount: resolvedViewportAmount },
           }
         : { animate: { opacity: 1, x: 0, y: 0 } })}
       transition={isAxisMove

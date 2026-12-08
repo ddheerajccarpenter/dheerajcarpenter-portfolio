@@ -294,7 +294,7 @@ export function MobileNav() {
                 key={item.href}
                 href={item.href}
                 className={cn(
-                  "flex flex-col items-center justify-center h-full py-1 transition-colors select-none relative active:scale-90 transition-transform duration-100",
+                  "flex flex-col items-center justify-center h-full py-1 select-none relative active:scale-90 transition-[color,transform] duration-100",
                   isActive
                     ? "text-foreground font-semibold"
                     : "text-muted hover:text-foreground"
@@ -322,7 +322,7 @@ export function MobileNav() {
           <button
             onClick={() => setMoreOpen(!moreOpen)}
             className={cn(
-              "flex flex-col items-center justify-center h-full py-1 transition-colors select-none cursor-pointer active:scale-90 transition-transform duration-100",
+              "flex flex-col items-center justify-center h-full py-1 select-none cursor-pointer active:scale-90 transition-[color,transform] duration-100",
               isMoreActive || moreOpen
                 ? "text-foreground font-semibold"
                 : "text-muted hover:text-foreground"

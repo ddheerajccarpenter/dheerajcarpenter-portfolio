@@ -263,7 +263,7 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
                         {item.active ? "Active" : "Draft"}
                       </button>
                     </div>
-                    <p className="text-body-sm font-medium text-muted">{item.tagline}</p>
+                    <p className="text-small font-medium text-muted">{item.tagline}</p>
                   </div>
                 </div>
 

@@ -303,7 +303,7 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
                     </div>
                   )}
                   <div>
-                    <p className="text-body-sm font-bold">{item.author_name}</p>
+                    <p className="text-small font-bold">{item.author_name}</p>
                     <p className="text-caption text-muted">{item.company || item.author_role}</p>
                   </div>
                 </div>

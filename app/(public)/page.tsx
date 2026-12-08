@@ -187,9 +187,9 @@ export default async function HomePage() {
                     viewport
                     viewportAmount={0.05}
                   >
-                    <Card className="flex flex-col h-full geist-card !p-0 overflow-hidden group">
+                    <Card className="flex flex-col h-full !p-0 group">
                       {project.cover_url ? (
-                        <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/70 bg-surface-overlay image-pan-hover">
+                        <div className="relative aspect-[16/10] w-full overflow-hidden rounded-t-[15px] border-b border-border/70 bg-surface-overlay image-pan-hover">
                           <img
                             src={project.cover_url}
                             alt={project.title}
@@ -212,7 +212,7 @@ export default async function HomePage() {
                           )}
                         </div>
                       ) : (
-                        <div className="relative aspect-[16/10] w-full bg-surface-overlay border-b border-border/70 flex items-center justify-center text-caption text-muted font-mono">
+                        <div className="relative aspect-[16/10] w-full rounded-t-[15px] bg-surface-overlay border-b border-border/70 flex items-center justify-center text-caption text-muted font-mono">
                           Project
                         </div>
                       )}

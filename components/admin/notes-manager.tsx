@@ -280,7 +280,7 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
                   </button>
                 </div>
 
-                <p className="text-body-sm text-muted whitespace-pre-line leading-relaxed">
+                <p className="text-small text-muted whitespace-pre-line leading-relaxed">
                   {note.content}
                 </p>
               </div>

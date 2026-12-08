@@ -113,7 +113,7 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
                     {log.module}
                   </Badge>
                 </div>
-                <p className="text-body-sm text-muted">{log.details}</p>
+                <p className="text-small text-muted">{log.details}</p>
               </div>
 
               <div className="flex items-center gap-4 text-caption text-muted shrink-0">

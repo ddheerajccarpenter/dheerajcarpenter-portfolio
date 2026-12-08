@@ -144,16 +144,18 @@ export default async function AboutPage() {
         <section id="skills" className="border-t border-border/80 pt-20" aria-labelledby="skills-title">
           <Container>
             <div className="grid grid-cols-1 md:grid-cols-12 gap-10 items-start">
-              <AnimateIn variant="slide-right" distance={24} duration={0.4} className="md:col-span-4" viewport>
-                <div className="space-y-1 md:sticky md:top-28">
-                  <p className="mono-eyebrow text-muted">
-                    Skills &amp; Tools
-                  </p>
-                  <h2 id="skills-title" className="text-h2 font-bold tracking-tight">
-                    Technologies
-                  </h2>
-                </div>
-              </AnimateIn>
+              <div className="md:col-span-4 md:sticky md:top-28">
+                <AnimateIn variant="slide-right" distance={20} duration={0.4} viewport>
+                  <div className="space-y-1">
+                    <p className="mono-eyebrow text-muted">
+                      Skills &amp; Tools
+                    </p>
+                    <h2 id="skills-title" className="text-h2 font-bold tracking-tight">
+                      Technologies
+                    </h2>
+                  </div>
+                </AnimateIn>
+              </div>
               <div className="md:col-span-8 space-y-10">
                 {Object.keys(skillsByCategory).length === 0 ? (
                   <div className="border border-dashed border-border p-8 text-center text-muted rounded-2xl bg-surface/30">
@@ -247,7 +249,7 @@ export default async function AboutPage() {
                 <div className="space-y-8 border-l border-border/80 pl-6 relative">
                   <AnimateIn from="up" distance={14}>
                     <div className="relative">
-                      <span className="absolute -left-[33px] top-1 bg-surface p-1.5 border border-border rounded-full shadow-xs timeline-dot">
+                      <span className="absolute -left-[38px] top-1 bg-surface p-1.5 border border-border rounded-full shadow-xs timeline-dot">
                         <GraduationCap className="h-3.5 w-3.5 text-foreground opacity-80" />
                       </span>
                       <div className="space-y-1.5">
@@ -277,7 +279,7 @@ export default async function AboutPage() {
                   {education.map((edu, index) => (
                     <AnimateIn key={edu.id} from="up" distance={14} staggerIndex={index}>
                       <div className="relative">
-                        <span className="absolute -left-[33px] top-1 bg-surface p-1.5 border border-border rounded-full shadow-xs timeline-dot">
+                        <span className="absolute -left-[38px] top-1 bg-surface p-1.5 border border-border rounded-full shadow-xs timeline-dot">
                           <GraduationCap className="h-3.5 w-3.5 text-foreground opacity-80" />
                         </span>
                         <div className="space-y-1.5">

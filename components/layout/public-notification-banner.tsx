@@ -42,7 +42,7 @@ export function PublicNotificationBanner({ notification }: PublicNotificationBan
     }
   };
 
-  if (!notification || !notification.active || !visible) return null;
+  if (!notification || !notification.active) return null;
 
   const iconMap = {
     info: <Bell className="h-4 w-4 text-foreground shrink-0" />,

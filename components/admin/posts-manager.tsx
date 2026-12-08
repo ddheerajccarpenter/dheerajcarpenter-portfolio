@@ -286,7 +286,7 @@ export function PostsManager({ initialPosts }: PostsManagerProps) {
                   )}
                 </div>
 
-                <p className="text-body-sm text-muted line-clamp-2">{post.excerpt || post.content}</p>
+                <p className="text-small text-muted line-clamp-2">{post.excerpt || post.content}</p>
 
                 <div className="flex flex-wrap items-center gap-4 text-caption text-muted pt-1">
                   <span className="flex items-center">

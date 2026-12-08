@@ -4,36 +4,47 @@ import { useEffect } from "react";
 
 /**
  * Inertial scroll reactive texture driver.
- * Updates `--texture-y` CSS property on window scroll via requestAnimationFrame.
- * Combined with `transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)` in globals.css,
- * the texture glides smoothly with exactly a 0.3-second delay behind scroll action.
+ * Smoothly interpolates `--texture-y` via requestAnimationFrame and wraps
+ * modulo 256px (matching the 256x256 repeating tile) so the overlay never
+ * runs out of bleed or cuts off on long pages.
  */
 export function ScrollTexture() {
   useEffect(() => {
-    // Skip active inertial parallax on mobile devices to prevent GPU scroll lag
     if (typeof window === "undefined" || window.innerWidth < 768) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let rafId: number | null = null;
-    let lastScrollY = -1;
+    let currentY = -(window.scrollY || window.pageYOffset || 0) * 0.12;
+    let targetY = currentY;
 
-    const onScroll = () => {
-      if (rafId !== null) return;
-      rafId = window.requestAnimationFrame(() => {
-        const scrollY = window.scrollY || window.pageYOffset || 0;
-        if (scrollY !== lastScrollY) {
-          lastScrollY = scrollY;
-          // Subtly parallax shift the grain texture along Y
-          // Clamped or continuous modulo to avoid extreme displacement
-          const offset = -(scrollY * 0.12);
-          document.documentElement.style.setProperty("--texture-y", `${offset}px`);
-        }
-        rafId = null;
-      });
+    const applyOffset = (y: number) => {
+      const wrapped = ((y % 256) + 256) % 256;
+      document.documentElement.style.setProperty("--texture-y", `${wrapped.toFixed(2)}px`);
     };
 
+    const tick = () => {
+      const diff = targetY - currentY;
+      if (Math.abs(diff) < 0.05) {
+        currentY = targetY;
+        applyOffset(currentY);
+        rafId = null;
+        return;
+      }
+      currentY += diff * 0.14;
+      applyOffset(currentY);
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const onScroll = () => {
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      targetY = -(scrollY * 0.12);
+      if (rafId === null) {
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    applyOffset(currentY);
     window.addEventListener("scroll", onScroll, { passive: true });
-    // Run once on mount to establish position
-    onScroll();
 
     return () => {
       window.removeEventListener("scroll", onScroll);

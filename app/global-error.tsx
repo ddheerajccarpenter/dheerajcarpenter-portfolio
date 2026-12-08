@@ -146,6 +146,7 @@ export default function GlobalError({
             <button className="btn-primary" onClick={() => reset()}>
               Reload Component
             </button>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
             <a className="btn-secondary" href="/">
               Return Home
             </a>

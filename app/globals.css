@@ -162,17 +162,15 @@
   body::before {
     content: "";
     position: fixed;
-    inset: -120px;
+    inset: -256px;
     z-index: 9999;
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 0 0 -0.8'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23grain)'/%3E%3C/svg%3E");
     background-repeat: repeat;
     background-size: 256px 256px;
     opacity: 0.10;
-    contain: strict;
+    contain: layout style paint;
     transform: translate3d(0, var(--texture-y, 0px), 0);
-    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
-    will-change: transform;
     backface-visibility: hidden;
   }
 
@@ -218,7 +216,6 @@
   :focus-visible {
     outline: 2px solid var(--focus-ring);
     outline-offset: 2px;
-    border-radius: 4px;
   }
 
   ::selection {
@@ -365,6 +362,7 @@
 @utility notion-tag {
   display: inline-flex;
   align-items: center;
+  gap: 0.25rem;
   font-family: var(--font-mono);
   font-size: 0.75rem;
   line-height: 1rem;
@@ -510,7 +508,6 @@
   color: var(--background) !important;
   font-weight: 600;
   position: relative;
-  overflow: hidden;
 
   /* Pre-render hover shadow as opacity layer — GPU composited */
   &::after {
@@ -1449,6 +1446,7 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
   --accent-border: rgba(16, 185, 129, 0.3);
   --focus-ring: #10b981;
 }
+.dark [data-ui-design="obsidian"],
 .dark[data-ui-design="obsidian"],
 [data-ui-design="obsidian"].dark,
 [data-ui-design="obsidian"] .dark {
@@ -1476,6 +1474,7 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
   --accent: #d97706;
   --focus-ring: #d97706;
 }
+.dark [data-ui-design="nordic"],
 .dark[data-ui-design="nordic"],
 [data-ui-design="nordic"].dark,
 [data-ui-design="nordic"] .dark {
@@ -1497,6 +1496,7 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
   --accent: #ec4899;
   --focus-ring: #ec4899;
 }
+.dark [data-ui-design="tokyo"],
 .dark[data-ui-design="tokyo"],
 [data-ui-design="tokyo"].dark,
 [data-ui-design="tokyo"] .dark {
@@ -1521,6 +1521,7 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
   --accent: #000000;
   --focus-ring: #000000;
 }
+.dark [data-ui-design="monolith"],
 .dark[data-ui-design="monolith"],
 [data-ui-design="monolith"].dark,
 [data-ui-design="monolith"] .dark {
@@ -1540,6 +1541,7 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
   --accent: #d97706;
   --focus-ring: #d97706;
 }
+.dark [data-ui-design="aurora"],
 .dark[data-ui-design="aurora"],
 [data-ui-design="aurora"].dark,
 [data-ui-design="aurora"] .dark {

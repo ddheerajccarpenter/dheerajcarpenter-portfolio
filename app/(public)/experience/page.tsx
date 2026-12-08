@@ -115,7 +115,7 @@ export default async function ExperiencePage() {
                 <AnimateIn key={exp.id} variant="fade-rise" distance={16} duration={0.35} staggerIndex={index} viewport viewportAmount={0.05}>
                   <div className="relative group">
                     {/* Timeline Node */}
-                    <span className="absolute -left-[37px] sm:-left-[45px] top-1.5 bg-background p-1.5 sm:p-2 border border-border rounded-full shadow-xs transition-colors duration-200 group-hover:border-foreground/40">
+                    <span className="absolute -left-[38px] sm:-left-[48px] top-1.5 bg-background p-1.5 sm:p-2 border border-border rounded-full shadow-xs transition-colors duration-200 group-hover:border-foreground/40">
                       <Icon className="h-3.5 w-3.5 text-foreground/80" />
                     </span>
 

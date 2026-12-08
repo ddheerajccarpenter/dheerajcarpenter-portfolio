@@ -34,7 +34,7 @@ export function FaqAccordion() {
   return (
     <div className="space-y-8">
       {/* Category Pills */}
-      <div className="relative flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none select-none">
+      <div className="relative isolate flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none select-none">
         {CATEGORIES.map((cat) => {
           const Icon = cat.icon;
           const isActive = activeCategory === cat.id;
@@ -52,12 +52,12 @@ export function FaqAccordion() {
               {isActive && (
                 <motion.span
                   layoutId="faqCategoryPill"
-                  className="absolute inset-0 bg-foreground rounded-full -z-10 shadow-xs"
+                  className="absolute inset-0 bg-foreground rounded-full z-0 shadow-xs"
                   transition={{ type: "spring", stiffness: 400, damping: 30 }}
                 />
               )}
-              <Icon className="h-3.5 w-3.5" />
-              <span>{cat.label}</span>
+              <Icon className="h-3.5 w-3.5 relative z-10" />
+              <span className="relative z-10">{cat.label}</span>
             </button>
           );
         })}

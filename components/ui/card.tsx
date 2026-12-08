@@ -10,16 +10,16 @@ interface CardProps extends HTMLAttributes<HTMLDivElement> {
 const variantClasses: Record<CardVariant, string> = {
   /** Base tactile card with 1px hairline border and subtle surface layer */
   default:
-    "tactile-card rounded-2xl p-6 md:p-7 relative overflow-hidden",
+    "tactile-card rounded-2xl p-6 md:p-7 relative",
   /** Elevated card with stronger presence for featured elements */
   lifted:
-    "tactile-card rounded-2xl p-6 md:p-7 relative overflow-hidden shadow-md hover:shadow-xl",
+    "tactile-card rounded-2xl p-6 md:p-7 relative shadow-md hover:shadow-xl",
   /** Flat inset panel for structured content sections */
   flat:
     "tactile-panel rounded-2xl p-6 md:p-7 relative",
   /** Frosted translucent surface */
   glass:
-    "frosted-surface rounded-2xl p-6 md:p-7 relative overflow-hidden",
+    "frosted-surface rounded-2xl p-6 md:p-7 relative",
 };
 
 /**
