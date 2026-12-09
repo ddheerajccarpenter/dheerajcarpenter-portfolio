@@ -8,12 +8,14 @@ import {
   deleteAdminNote,
 } from "@/lib/data/actions";
 import { Button, Input, Textarea, Card } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface NotesManagerProps {
   initialNotes: AdminNote[];
 }
 
 export function NotesManager({ initialNotes }: NotesManagerProps) {
+  const toast = useAdminToast();
   const [notes, setNotes] = useState<AdminNote[]>(initialNotes);
   const [editingNote, setEditingNote] = useState<Partial<AdminNote> | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -48,16 +50,23 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
 
     try {
       if (editingNote.id) {
+        const previous = notes;
         setNotes((prev) =>
           prev.map((n) => (n.id === editingNote.id ? ({ ...n, ...editingNote } as AdminNote) : n))
         );
-        await updateAdminNote(editingNote.id, {
-          title: editingNote.title,
-          content: editingNote.content,
-          pinned: Boolean(editingNote.pinned),
-          completed: Boolean(editingNote.completed),
-          image_url: editingNote.image_url || null,
-        });
+        try {
+          await updateAdminNote(editingNote.id, {
+            title: editingNote.title,
+            content: editingNote.content,
+            pinned: Boolean(editingNote.pinned),
+            completed: Boolean(editingNote.completed),
+            image_url: editingNote.image_url || null,
+          });
+          toast.success("Note updated", editingNote.title);
+        } catch (updateErr) {
+          setNotes(previous);
+          throw updateErr;
+        }
       } else {
         const created = await createAdminNote({
           title: editingNote.title,
@@ -69,9 +78,11 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
         if (created) {
           setNotes((prev) => [created as AdminNote, ...prev]);
         }
+        toast.success("Note saved", editingNote.title);
       }
     } catch (err) {
-      console.error("Error saving note:", err);
+      const error = err as Error;
+      toast.error("Failed to save note", error.message);
     } finally {
       setEditingNote(null);
       setLoading(false);
@@ -80,13 +91,20 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this note?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Note",
+      message: "Are you sure you want to delete this note?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setLoading(true);
     try {
       await deleteAdminNote(id);
       setNotes((prev) => prev.filter((n) => n.id !== id));
+      toast.success("Note deleted");
     } catch (err) {
-      console.error(err);
+      const error = err as Error;
+      toast.error("Failed to delete note", error.message);
     } finally {
       setLoading(false);
     }
@@ -98,7 +116,9 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
     try {
       await updateAdminNote(note.id, { pinned: nextVal });
     } catch (err) {
-      console.error(err);
+      setNotes((prev) => prev.map((n) => (n.id === note.id ? { ...n, pinned: !nextVal } : n)));
+      const error = err as Error;
+      toast.error("Failed to update note", error.message);
     }
   };
 
@@ -108,7 +128,9 @@ export function NotesManager({ initialNotes }: NotesManagerProps) {
     try {
       await updateAdminNote(note.id, { completed: nextVal });
     } catch (err) {
-      console.error(err);
+      setNotes((prev) => prev.map((n) => (n.id === note.id ? { ...n, completed: !nextVal } : n)));
+      const error = err as Error;
+      toast.error("Failed to update note", error.message);
     }
   };
 

@@ -123,7 +123,12 @@ export function PostsManager({ initialPosts }: PostsManagerProps) {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this blog post?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Blog Post",
+      message: "Are you sure you want to delete this blog post?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setLoading(true);
     try {
       await deleteBlogPost(id);

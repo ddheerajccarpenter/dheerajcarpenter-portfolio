@@ -4,25 +4,19 @@ import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { ProjectsView } from "@/components/public/projects-view";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Projects & Builds — Dheeraj Carpenter",
-  description:
-    "Explore web applications, interactive software tools, creative builds, and open-source experiments built by Dheeraj Carpenter.",
-  alternates: {
-    canonical: "/projects",
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("projects", {
     title: "Projects & Builds — Dheeraj Carpenter",
     description:
       "Explore web applications, interactive software tools, creative builds, and open-source experiments built by Dheeraj Carpenter.",
-    url: "/projects",
-    type: "website",
-  },
-};
+    canonical: "/projects",
+  });
+}
 
 export default async function ProjectsPage() {
   const projects = await getPublishedProjects();

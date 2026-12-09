@@ -1,6 +1,6 @@
 "use client";
 
-import { createContext, useContext, useState, useCallback, ReactNode } from "react";
+import { createContext, useContext, useState, useCallback, useRef, ReactNode } from "react";
 import { motion, AnimatePresence } from "motion/react";
 
 export type ToastType = "success" | "error";
@@ -20,17 +20,27 @@ export interface ToastParams {
   type?: ToastType;
 }
 
+export interface ConfirmOptions {
+  title?: string;
+  message: string;
+  confirmLabel?: string;
+  destructive?: boolean;
+}
+
 interface ToastContextType {
   showToast: (params: { type: ToastType; title: string; message?: string }) => void;
   toast: (params: ToastParams) => void;
   success: (title: string, message?: string) => void;
   error: (title: string, message?: string) => void;
+  confirm: (options: string | ConfirmOptions) => Promise<boolean>;
 }
 
 const ToastContext = createContext<ToastContextType | undefined>(undefined);
 
 export function AdminToastProvider({ children }: { children: ReactNode }) {
   const [toasts, setToasts] = useState<ToastItem[]>([]);
+  const [confirmState, setConfirmState] = useState<ConfirmOptions | null>(null);
+  const confirmResolver = useRef<((value: boolean) => void) | null>(null);
 
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
@@ -66,9 +76,77 @@ export function AdminToastProvider({ children }: { children: ReactNode }) {
     [showToast]
   );
 
+  const confirm = useCallback((options: string | ConfirmOptions): Promise<boolean> => {
+    const normalized: ConfirmOptions =
+      typeof options === "string" ? { message: options } : options;
+    return new Promise<boolean>((resolve) => {
+      if (confirmResolver.current) {
+        confirmResolver.current(false);
+      }
+      confirmResolver.current = resolve;
+      setConfirmState(normalized);
+    });
+  }, []);
+
+  const handleConfirmResult = useCallback((result: boolean) => {
+    confirmResolver.current?.(result);
+    confirmResolver.current = null;
+    setConfirmState(null);
+  }, []);
+
   return (
-    <ToastContext.Provider value={{ showToast, toast, success, error }}>
+    <ToastContext.Provider value={{ showToast, toast, success, error, confirm }}>
       {children}
+
+      {/* Accessible Confirmation Modal */}
+      <AnimatePresence>
+        {confirmState && (
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="admin-confirm-title"
+            className="fixed inset-0 z-[10000] flex items-center justify-center bg-black/60 backdrop-blur-xs p-4"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96, y: 6 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              exit={{ opacity: 0, scale: 0.96, y: 6 }}
+              transition={{ duration: 0.16 }}
+              className="w-full max-w-md rounded-2xl border border-border bg-background p-6 shadow-2xl space-y-4"
+            >
+              <div className="space-y-1.5">
+                <h2 id="admin-confirm-title" className="text-h3 font-bold text-foreground">
+                  {confirmState.title || "Confirm Action"}
+                </h2>
+                <p className="text-small text-muted leading-relaxed">
+                  {confirmState.message}
+                </p>
+              </div>
+              <div className="flex items-center justify-end gap-2 pt-2">
+                <button
+                  type="button"
+                  onClick={() => handleConfirmResult(false)}
+                  className="px-4 py-2 text-small font-medium rounded-lg border border-border bg-surface hover:bg-surface-overlay text-foreground transition-colors"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="button"
+                  autoFocus
+                  onClick={() => handleConfirmResult(true)}
+                  className={`px-4 py-2 text-small font-semibold rounded-lg transition-colors ${
+                    confirmState.destructive !== false
+                      ? "bg-red-600 text-white hover:bg-red-700"
+                      : "bg-foreground text-background hover:opacity-90"
+                  }`}
+                >
+                  {confirmState.confirmLabel || "Confirm"}
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
       {/* Top Right Toast Notification Container */}
       <div
@@ -131,6 +209,7 @@ export function useAdminToast() {
       toast: () => {},
       success: () => {},
       error: () => {},
+      confirm: async () => false,
     };
   }
   return context;

@@ -76,7 +76,12 @@ export function NotificationsManager({ initialNotifications }: NotificationsMana
   };
 
   const handleDelete = async (id: string, notifTitle: string) => {
-    if (!confirm(`Are you sure you want to delete "${notifTitle}"?`)) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Notification",
+      message: `Are you sure you want to delete "${notifTitle}"?`,
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
 
     try {
       await deletePublicNotification(id);

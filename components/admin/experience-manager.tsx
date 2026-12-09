@@ -8,6 +8,7 @@ import { experienceSchema, type ExperienceValues } from "@/lib/validators";
 import { createExperience, updateExperience, deleteExperience } from "@/lib/data/actions";
 import { normalizeUrl } from "@/lib/utils";
 import { Button, Input, Textarea, Label, Card } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface Experience {
   id: string;
@@ -26,6 +27,7 @@ interface Experience {
 
 export function ExperienceManager({ initialExperience }: { initialExperience: Experience[] }) {
   const router = useRouter();
+  const toast = useAdminToast();
   const [experiences, setExperiences] = useState<Experience[]>(initialExperience);
   const [editingExp, setEditingExp] = useState<Experience | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -147,7 +149,12 @@ export function ExperienceManager({ initialExperience }: { initialExperience: Ex
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this experience entry?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Experience Entry",
+      message: "Are you sure you want to delete this experience entry?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setIsSubmitting(true);
     try {
       await deleteExperience(id);

@@ -66,7 +66,7 @@ export function CopyEmailBadge({
           <span className="underline underline-offset-4">{email}</span>
           <span className="p-1 rounded-md border border-border bg-surface group-hover:bg-surface-raised transition-colors">
             {copied ? (
-              <i className="fa-solid fa-check h-3 w-3 text-emerald-500 animate-in zoom-in-50 duration-150" aria-hidden="true" />
+              <i className="fa-solid fa-check h-3 w-3 text-emerald-500 animate-check-pop" aria-hidden="true" />
             ) : (
               <i className="fa-solid fa-copy h-3 w-3 text-muted group-hover:text-foreground transition-colors" aria-hidden="true" />
             )}

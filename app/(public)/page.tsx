@@ -10,18 +10,19 @@ import { Button, Card } from "@/components/ui";
 import { Container } from "@/components/layout/container";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Dheeraj Carpenter | Engineering Student & Full-Stack Developer",
-  description:
-    "Official portfolio of Dheeraj Carpenter — engineering student passionate about software engineering, modern web applications, video editing, and creative design based in India.",
-  alternates: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("home", {
+    title: "Dheeraj Carpenter | Engineering Student & Full-Stack Developer",
+    description:
+      "Official portfolio of Dheeraj Carpenter — engineering student passionate about software engineering, modern web applications, video editing, and creative design based in India.",
     canonical: "/",
-  },
-};
+  });
+}
 
 export default async function HomePage() {
   const [

@@ -33,6 +33,7 @@ export function GlobalSearch() {
     { id: "security", title: "Security settings & passwords", category: "pages", href: "/dc/security" },
     { id: "backups", title: "Backup & Export Center", category: "pages", href: "/dc/backups" },
     { id: "users", title: "User Accounts Manager", category: "pages", href: "/dc/users" },
+    { id: "account", title: "Admin Account Settings", category: "pages", href: "/dc/account" },
   ];
 
   // Hotkey listener: Ctrl+K or Cmd+K

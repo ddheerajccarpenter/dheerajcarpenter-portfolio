@@ -1,6 +1,5 @@
 import { redirect } from "next/navigation";
 import { cache } from "react";
-import { unstable_cache } from "next/cache";
 import { createClient } from "@/lib/supabase/server";
 
 /**
@@ -39,8 +38,10 @@ export const getSession = cache(async (): Promise<SessionUser | null> => {
   return { id: user.id, email: user.email ?? "" };
 });
 
+const ADMIN_ROLES = new Set<UserRole>(["super_admin", "admin"]);
+
 /**
- * Return the session only if the user has an admin role.
+ * Return the session only if the user has a verified admin or super_admin role.
  * Cached per-request to avoid redundant network roundtrips.
  */
 export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
@@ -52,42 +53,26 @@ export const getAdminSession = cache(async (): Promise<AdminSession | null> => {
 
     if (!user) return null;
 
-    try {
-      const { data: profile } = await supabase
-        .from("profiles")
-        .select("role, name")
-        .eq("id", user.id)
-        .maybeSingle();
+    const { data: profile, error: profileError } = await supabase
+      .from("profiles")
+      .select("role, name")
+      .eq("id", user.id)
+      .maybeSingle();
 
-      if (profile) {
-        return {
-          id: user.id,
-          email: user.email ?? "",
-          role: (profile.role as UserRole) || "admin",
-          name: profile.name || user.email?.split("@")[0] || "Admin",
-        };
-      }
-
-      // If profile does not exist yet, attempt auto-creation
-      await supabase.from("profiles").upsert(
-        {
-          id: user.id,
-          email: user.email ?? "",
-          name: user.email?.split("@")[0] || "Admin",
-          role: "admin",
-        },
-        { onConflict: "id" }
-      );
-    } catch (profileErr) {
-      console.warn("Profile fetch/creation warning:", profileErr);
+    if (profileError || !profile) {
+      return null;
     }
 
-    // Default admin session for authenticated user
+    const role = profile.role as UserRole;
+    if (!ADMIN_ROLES.has(role)) {
+      return null;
+    }
+
     return {
       id: user.id,
       email: user.email ?? "",
-      role: "admin",
-      name: user.email?.split("@")[0] || "Admin User",
+      role,
+      name: profile.name || user.email?.split("@")[0] || "Admin",
     };
   } catch (err) {
     console.error("Error in getAdminSession:", err);

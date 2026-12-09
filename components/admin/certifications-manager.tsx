@@ -8,6 +8,7 @@ import { certificationSchema, type CertificationValues } from "@/lib/validators"
 import { createCertification, updateCertification, deleteCertification } from "@/lib/data/actions";
 import { Button, Input, Label, Card, Badge } from "@/components/ui";
 import { MediaUpload } from "./media-upload";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface Certification {
   id: string;
@@ -22,6 +23,7 @@ interface Certification {
 
 export function CertificationsManager({ initialCertifications }: { initialCertifications: Certification[] }) {
   const router = useRouter();
+  const toast = useAdminToast();
   const [certifications, setCertifications] = useState<Certification[]>(initialCertifications);
   const [editingCert, setEditingCert] = useState<Certification | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -126,7 +128,12 @@ export function CertificationsManager({ initialCertifications }: { initialCertif
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this certification?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Certification",
+      message: "Are you sure you want to delete this certification?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setIsSubmitting(true);
     try {
       await deleteCertification(id);

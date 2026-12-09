@@ -5,25 +5,19 @@ import { Button, CopyEmailBadge } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Contact & Connect — Dheeraj Carpenter",
-  description:
-    "Get in touch with Dheeraj Carpenter for software development, project inquiries, engineering collaborations, or freelance opportunities.",
-  alternates: {
-    canonical: "/contact",
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("contact", {
     title: "Contact & Connect — Dheeraj Carpenter",
     description:
       "Get in touch with Dheeraj Carpenter for software development, project inquiries, engineering collaborations, or freelance opportunities.",
-    url: "/contact",
-    type: "website",
-  },
-};
+    canonical: "/contact",
+  });
+}
 
 const PLATFORM_ICONS: Record<string, string> = {
   github: "fa-brands fa-github",

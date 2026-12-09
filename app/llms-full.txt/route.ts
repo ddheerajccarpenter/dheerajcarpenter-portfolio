@@ -4,19 +4,28 @@ import {
   getPublishedPosts,
   getSkills,
   getAboutContent,
+  getSettings,
+  getSocialLinks,
 } from "@/lib/data/public";
+import { FAQ_ITEMS } from "@/lib/data/faq";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dheerajcarpenter.vercel.app";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const [projects, posts, skills, about] = await Promise.all([
+  const [projects, posts, skills, about, settings, socialLinks] = await Promise.all([
     getPublishedProjects().catch(() => []),
     getPublishedPosts().catch(() => []),
     getSkills().catch(() => []),
     getAboutContent().catch(() => null),
+    getSettings().catch(() => null),
+    getSocialLinks().catch(() => []),
   ]);
+  const githubLink =
+    socialLinks.find((l) => l.platform === "github")?.url ||
+    "https://github.com/ddheerajccarpenter";
+  const email = settings?.contact_email || "dheerajcarpenter@gmail.com";
 
   const skillsByCategory = skills.reduce<Record<string, string[]>>((acc, s) => {
     const cat = s.category || "General";
@@ -35,8 +44,8 @@ export async function GET() {
 - **Location**: India
 - **Nationality**: Indian
 - **Primary Website**: ${SITE_URL}
-- **Official GitHub**: https://github.com/ddheerajccarpenter
-- **Contact Email**: dheerajcarpenter@gmail.com
+- **Official GitHub**: ${githubLink}
+- **Contact Email**: ${email}
 - **Core Competencies**: TypeScript, Next.js (App Router, Server Actions), React 19, Tailwind CSS, PostgreSQL, Supabase, Node.js, REST APIs, Git, UI/UX Design, Video Editing.
 
 ## Biography & Background
@@ -90,20 +99,7 @@ ${post.excerpt ? `- **Excerpt**: ${post.excerpt}` : ""}
 
 ## Frequently Asked Questions (FAQ)
 
-### What are you studying and what are your main interests?
-I am an engineering student with a deep passion for technology, coding, video editing, and creative design. I enjoy building modern, fast web applications and exploring new technologies while continuously improving my technical skills.
-
-### What is your primary technology stack?
-My primary development stack includes TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, and Supabase. For creative work, interface design, and multimedia, I use Figma and standard digital editing tools.
-
-### What kind of projects do you enjoy building?
-I build full-stack web applications, interactive web tools, and clean content platforms. I focus on clean architecture, responsive layouts, accessibility, and high performance.
-
-### Are you open to internships or collaborative projects?
-Yes! I am always eager to collaborate on exciting projects, contribute to open-source software, and explore engineering internships or developer opportunities.
-
-### How can I get in touch with you?
-The easiest way is through the Contact page (${SITE_URL}/contact) or by emailing me directly at dheerajcarpenter@gmail.com. You can also find my work and repositories on GitHub (https://github.com/ddheerajccarpenter).
+${FAQ_ITEMS.map((item) => `### ${item.question}\n${item.answer}`).join("\n\n")}
 `;
 
   return new NextResponse(content, {

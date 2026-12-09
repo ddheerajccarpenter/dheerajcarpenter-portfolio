@@ -4,9 +4,11 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { updateProfileRole, deleteProfile } from "@/lib/data/actions";
 import { Button, Card, Label } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 import type { Profile } from "@/types/database";
 
 export default function UserManagementPage() {
+  const toast = useAdminToast();
   const [currentUser, setCurrentUser] = useState<{ id: string; role: string } | null>(null);
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -79,7 +81,7 @@ export default function UserManagementPage() {
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       const error = err as Error;
-      alert(`Failed to update role: ${error.message}`);
+      toast.error("Failed to update role", error.message);
     } finally {
       setUpdatingId(null);
     }
@@ -87,11 +89,16 @@ export default function UserManagementPage() {
 
   const handleDeleteProfile = async (profileId: string, profileEmail: string) => {
     if (profileId === currentUser?.id) {
-      alert("Security Violation: You cannot delete your own Administrator account.");
+      toast.error("Action blocked", "You cannot delete your own Administrator account.");
       return;
     }
 
-    if (!confirm(`Are you sure you want to remove the user "${profileEmail}"? This will delete their CMS profile access.`)) {
+    const confirmed = await toast.confirm({
+      title: "Remove User Profile",
+      message: `Are you sure you want to remove the user "${profileEmail}"? This will delete their CMS profile access.`,
+      confirmLabel: "Remove",
+    });
+    if (!confirmed) {
       return;
     }
 
@@ -103,7 +110,7 @@ export default function UserManagementPage() {
       setTimeout(() => setSuccess(null), 3000);
     } catch (err) {
       const error = err as Error;
-      alert(`Failed to delete profile: ${error.message}`);
+      toast.error("Failed to delete profile", error.message);
     } finally {
       setUpdatingId(null);
     }

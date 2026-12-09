@@ -52,6 +52,9 @@ export const ADMIN_NAV = [
   { href: "/dc/settings", label: "Settings" },
   { href: "/dc/analytics", label: "Analytics" },
   { href: "/dc/users", label: "Users" },
+  { href: "/dc/security", label: "Security" },
+  { href: "/dc/backups", label: "Backups" },
+  { href: "/dc/account", label: "Account" },
 ] as const;
 
 /** Recognised social platforms — drives icon selection and URL validation. */

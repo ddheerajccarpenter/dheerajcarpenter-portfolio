@@ -4,25 +4,19 @@ import { Card, Badge } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Skills & Technical Stack — Dheeraj Carpenter",
-  description:
-    "Comprehensive overview of Dheeraj Carpenter's technical skills, programming languages, web frameworks, and creative software proficiencies.",
-  alternates: {
-    canonical: "/skills",
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("skills", {
     title: "Skills & Technical Stack — Dheeraj Carpenter",
     description:
       "Comprehensive overview of Dheeraj Carpenter's technical skills, programming languages, web frameworks, and creative software proficiencies.",
-    url: "/skills",
-    type: "website",
-  },
-};
+    canonical: "/skills",
+  });
+}
 
 export default async function PublicSkillsPage() {
   const skillsData = await getSkills();

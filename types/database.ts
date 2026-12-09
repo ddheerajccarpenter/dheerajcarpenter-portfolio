@@ -203,7 +203,7 @@ export interface BlogPost {
 export interface AuditLog {
   id: string;
   action: string;
-  module: "projects" | "content" | "settings" | "security" | "messages" | "testimonials" | "services" | "posts" | "notes";
+  module: "projects" | "content" | "settings" | "security" | "messages" | "testimonials" | "services" | "posts" | "notes" | "skills";
   details: string;
   user_email: string;
   created_at: string;

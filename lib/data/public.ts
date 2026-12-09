@@ -243,28 +243,30 @@ export const getSocialLinks = unstable_cache(
   { tags: [CACHE_TAGS.SOCIAL], revalidate: 3600 }
 );
 
-export async function getSeoMetadata(pageKey: string): Promise<SeoMetadata | null> {
-  return unstable_cache(
-    async (): Promise<SeoMetadata | null> => {
-      try {
-        const { data, error } = await publicClient
-          .from("seo_metadata")
-          .select("*")
-          .eq("page_key", pageKey)
-          .maybeSingle();
-        if (error) {
-          console.error("Error fetching seo metadata:", error.message);
-          return null;
-        }
-        return data;
-      } catch (err) {
-        console.error("Error in getSeoMetadata:", err);
+const fetchSeoMetadataByKey = unstable_cache(
+  async (pageKey: string): Promise<SeoMetadata | null> => {
+    try {
+      const { data, error } = await publicClient
+        .from("seo_metadata")
+        .select("*")
+        .eq("page_key", pageKey)
+        .maybeSingle();
+      if (error) {
+        console.error("Error fetching seo metadata:", error.message);
         return null;
       }
-    },
-    [`public-seo-${pageKey}`],
-    { tags: [CACHE_TAGS.SEO], revalidate: 3600 }
-  )();
+      return data;
+    } catch (err) {
+      console.error("Error in getSeoMetadata:", err);
+      return null;
+    }
+  },
+  ["public-seo-metadata"],
+  { tags: [CACHE_TAGS.SEO], revalidate: 3600 }
+);
+
+export async function getSeoMetadata(pageKey: string): Promise<SeoMetadata | null> {
+  return fetchSeoMetadataByKey(pageKey);
 }
 
 export const getPublishedCertifications = unstable_cache(
@@ -459,16 +461,46 @@ export const getPublicBootstrapData = unstable_cache(
       // Graceful fallback to parallel queries if RPC not deployed yet
     }
 
-    const [settings, notification, social_links] = await Promise.all([
-      getSettings(),
-      getActivePublicNotification(),
-      getSocialLinks(),
+    const [settingsRes, notificationRes, socialRes] = await Promise.all([
+      publicClient.from("site_settings").select("*").eq("id", 1).maybeSingle(),
+      publicClient
+        .from("public_notifications")
+        .select("*")
+        .eq("active", true)
+        .order("created_at", { ascending: false })
+        .limit(1)
+        .maybeSingle(),
+      publicClient.from("social_links").select("*").order("order", { ascending: true }),
     ]);
 
-    return { settings, notification, social_links };
+    return {
+      settings: settingsRes.data ?? null,
+      notification: notificationRes.data ?? null,
+      social_links: socialRes.data ?? [],
+    };
   },
   ["public-bootstrap-data"],
   { tags: [CACHE_TAGS.SETTINGS, CACHE_TAGS.NOTIFICATIONS, CACHE_TAGS.SOCIAL], revalidate: 3600 }
+);
+
+export const getPublicNotes = unstable_cache(
+  async (): Promise<AdminNote[]> => {
+    try {
+      const { data, error } = await publicClient
+        .from("admin_notes")
+        .select("*")
+        .order("pinned", { ascending: false })
+        .order("updated_at", { ascending: false });
+      if (error) {
+        return [];
+      }
+      return data ?? [];
+    } catch {
+      return [];
+    }
+  },
+  ["public-notes"],
+  { tags: [CACHE_TAGS.NOTES], revalidate: 3600 }
 );
 
 /* ─── Uncached Admin Data Operations (Direct Server Client) ────────────────── */
@@ -616,7 +648,7 @@ export async function getAllPublicNotifications(): Promise<PublicNotification[]>
 
 export interface AdminDashboardData {
   projects: { id: string; title: string; published: boolean; slug: string; cover_url?: string | null; live_url?: string | null }[];
-  experiences: { id: string; role: string; company: string; published: boolean }[];
+  experiences: { id: string; role: string; organization: string; published: boolean }[];
   submissions: { id: string; name: string; email: string; subject: string; message: string; is_read: boolean; created_at: string }[];
   posts: { id: string; title: string; published: boolean; slug: string; cover_url?: string | null; created_at: string }[];
   services: { id: string; title: string; active?: boolean }[];
@@ -642,7 +674,7 @@ export async function getAdminDashboardSummary(): Promise<AdminDashboardData> {
         .order("order", { ascending: true }),
       supabase
         .from("experience")
-        .select("id, role, company, published")
+        .select("id, role, organization, published")
         .order("order", { ascending: true }),
       supabase
         .from("contact_submissions")

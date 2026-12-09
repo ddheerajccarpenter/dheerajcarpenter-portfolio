@@ -26,6 +26,9 @@ const NAV_FA_CLASSES: Record<string, string> = {
   "/dc/settings": "fa-solid fa-gear",
   "/dc/analytics": "fa-solid fa-chart-column",
   "/dc/users": "fa-solid fa-users",
+  "/dc/security": "fa-solid fa-lock",
+  "/dc/backups": "fa-solid fa-database",
+  "/dc/account": "fa-solid fa-user-gear",
 };
 
 /** Categorised navigation sections for clear administrative hierarchy */
@@ -52,6 +55,9 @@ const NAV_SECTIONS = [
       "/dc/settings",
       "/dc/analytics",
       "/dc/users",
+      "/dc/security",
+      "/dc/backups",
+      "/dc/account",
     ],
   },
 ];

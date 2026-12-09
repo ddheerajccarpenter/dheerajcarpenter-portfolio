@@ -7,6 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { skillSchema, type SkillValues } from "@/lib/validators";
 import { createSkill, updateSkill, deleteSkill } from "@/lib/data/actions";
 import { Button, Input, Label, Card } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface Skill {
   id: string;
@@ -18,6 +19,7 @@ interface Skill {
 
 export function SkillsManager({ initialSkills }: { initialSkills: Skill[] }) {
   const router = useRouter();
+  const toast = useAdminToast();
   const [skills, setSkills] = useState<Skill[]>(initialSkills);
   const [editingSkill, setEditingSkill] = useState<Skill | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -106,7 +108,12 @@ export function SkillsManager({ initialSkills }: { initialSkills: Skill[] }) {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this skill?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Skill",
+      message: "Are you sure you want to delete this skill?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setIsSubmitting(true);
     try {
       await deleteSkill(id);

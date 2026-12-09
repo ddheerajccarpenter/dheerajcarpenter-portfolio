@@ -4,10 +4,13 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { useRouter } from "next/navigation";
 import { Button, Input, Card, Label } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 export default function SecurityCenterPage() {
   const router = useRouter();
+  const toast = useAdminToast();
   const [currentUser, setCurrentUser] = useState<{ id: string; email: string; lastSignIn: string } | null>(null);
+  const [securityLogs, setSecurityLogs] = useState<Array<{ id: string; action: string; details: string; user_email: string; created_at: string }>>([]);
   const [loading, setLoading] = useState(true);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [successMsg, setSuccessMsg] = useState<string | null>(null);
@@ -21,7 +24,15 @@ export default function SecurityCenterPage() {
     setLoading(true);
     try {
       const supabase = createClient();
-      const { data: { user } } = await supabase.auth.getUser();
+      const [{ data: { user } }, { data: logs }] = await Promise.all([
+        supabase.auth.getUser(),
+        supabase
+          .from("audit_logs")
+          .select("id, action, details, user_email, created_at")
+          .eq("module", "security")
+          .order("created_at", { ascending: false })
+          .limit(20),
+      ]);
       if (user) {
         setCurrentUser({
           id: user.id,
@@ -29,6 +40,7 @@ export default function SecurityCenterPage() {
           lastSignIn: user.last_sign_in_at || new Date().toISOString(),
         });
       }
+      setSecurityLogs(logs || []);
     } catch (err) {
       console.error(err);
     } finally {
@@ -73,23 +85,25 @@ export default function SecurityCenterPage() {
   };
 
   const handleForceLogoutAll = async () => {
-    if (
-      !confirm(
-        "Are you sure you want to invalidate all active login sessions? You will be signed out of this browser as well."
-      )
-    ) {
+    const confirmed = await toast.confirm({
+      title: "Sign Out All Sessions",
+      message: "Are you sure you want to invalidate all active login sessions? You will be signed out of this browser as well.",
+      confirmLabel: "Sign Out All",
+    });
+    if (!confirmed) {
       return;
     }
 
     setIsSubmitting(true);
     try {
       const supabase = createClient();
-      const { error } = await supabase.auth.signOut();
+      const { error } = await supabase.auth.signOut({ scope: "global" });
       if (error) throw error;
       router.push("/dc/login");
       router.refresh();
     } catch (err) {
-      alert("Failed to sign out all sessions");
+      const error = err as Error;
+      toast.error("Failed to sign out all sessions", error.message);
     } finally {
       setIsSubmitting(false);
     }
@@ -103,13 +117,6 @@ export default function SecurityCenterPage() {
       </div>
     );
   }
-
-  // Static mock logs for premium feel
-  const mockSecurityLogs = [
-    { event: "Successful Login", device: "Chrome (Windows)", ip: "103.45.191.12", time: "Just now" },
-    { event: "Successful Login", device: "Safari (iOS)", ip: "103.45.191.12", time: "1 day ago" },
-    { event: "Failed Login Attempt", device: "Firefox (Linux)", ip: "192.168.1.1", time: "3 days ago" },
-  ];
 
   return (
     <div className="space-y-6 max-w-[800px]">
@@ -237,22 +244,30 @@ export default function SecurityCenterPage() {
             <thead>
               <tr className="border-b border-border text-muted font-bold text-[10px] uppercase tracking-wider">
                 <th className="pb-3">Event</th>
-                <th className="pb-3">Device / OS</th>
-                <th className="pb-3">IP Address</th>
+                <th className="pb-3">Details</th>
+                <th className="pb-3">Actor</th>
                 <th className="pb-3 text-right">Time</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {mockSecurityLogs.map((log, i) => (
-                <tr key={i} className="hover:bg-surface/30 transition-colors">
-                  <td className={`py-3 font-semibold ${log.event.startsWith("Failed") ? "text-foreground underline decoration-wavy decoration-border" : "text-foreground"}`}>
-                    {log.event}
+              {securityLogs.length === 0 ? (
+                <tr>
+                  <td colSpan={4} className="py-6 text-center text-caption text-muted">
+                    No security audit events recorded yet.
                   </td>
-                  <td className="py-3 text-muted">{log.device}</td>
-                  <td className="py-3 text-muted font-mono text-caption">{log.ip}</td>
-                  <td className="py-3 text-right text-muted">{log.time}</td>
                 </tr>
-              ))}
+              ) : (
+                securityLogs.map((log) => (
+                  <tr key={log.id} className="hover:bg-surface/30 transition-colors">
+                    <td className="py-3 font-semibold text-foreground">{log.action}</td>
+                    <td className="py-3 text-muted">{log.details}</td>
+                    <td className="py-3 text-muted font-mono text-caption">{log.user_email}</td>
+                    <td className="py-3 text-right text-muted">
+                      {new Date(log.created_at).toLocaleString()}
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

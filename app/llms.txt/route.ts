@@ -1,17 +1,25 @@
 import { NextResponse } from "next/server";
-import { getPublishedProjects } from "@/lib/data/public";
+import { getPublishedProjects, getSettings, getSocialLinks } from "@/lib/data/public";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dheerajcarpenter.vercel.app";
 
 export const revalidate = 3600;
 
 export async function GET() {
-  const projects = await getPublishedProjects().catch(() => []);
+  const [projects, settings, socialLinks] = await Promise.all([
+    getPublishedProjects().catch(() => []),
+    getSettings().catch(() => null),
+    getSocialLinks().catch(() => []),
+  ]);
   const topProjects = projects.slice(0, 5);
+  const githubLink =
+    socialLinks.find((l) => l.platform === "github")?.url ||
+    "https://github.com/ddheerajccarpenter";
+  const email = settings?.contact_email || "dheerajcarpenter@gmail.com";
 
-  const content = `# Dheeraj Carpenter
+  const content = `# ${settings?.site_title || "Dheeraj Carpenter"}
 
-> Software engineer and creator specializing in TypeScript, Next.js, React, and modern full-stack web applications.
+> ${settings?.site_description || "Software engineer and creator specializing in TypeScript, Next.js, React, and modern full-stack web applications."}
 
 ## Summary
 - **Name**: Dheeraj Carpenter
@@ -20,8 +28,8 @@ export async function GET() {
 - **Core Stack**: TypeScript, Next.js, React, Tailwind CSS, PostgreSQL, Supabase, Node.js
 - **Focus Areas**: Full-stack web engineering, responsive user interfaces, clean software architecture, video editing, and creative design.
 - **Website**: ${SITE_URL}
-- **GitHub**: https://github.com/ddheerajccarpenter
-- **Email**: dheerajcarpenter@gmail.com
+- **GitHub**: ${githubLink}
+- **Email**: ${email}
 
 ## Selected Projects
 ${

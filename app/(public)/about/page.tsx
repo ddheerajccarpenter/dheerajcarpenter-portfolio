@@ -3,7 +3,6 @@ import {
   getSkills,
   getPublishedExperience,
   getFeaturedTestimonials,
-  getActiveServices,
 } from "@/lib/data/public";
 import { Container } from "@/components/layout/container";
 import { Badge, Card } from "@/components/ui";
@@ -11,25 +10,24 @@ import { Markdown } from "@/components/ui/markdown";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
+import { formatMonthYear } from "@/lib/utils";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "About Me — Dheeraj Carpenter | Engineering Student & Full-Stack Developer",
-  description:
-    "Learn about Dheeraj Carpenter, an engineering student passionate about software development, web engineering, video editing, and creative design based in India.",
-  alternates: {
-    canonical: "/about",
-  },
-  openGraph: {
-    title: "About Dheeraj Carpenter — Engineering Student & Full-Stack Developer",
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("about", {
+    title: "About Me — Dheeraj Carpenter | Engineering Student & Full-Stack Developer",
     description:
+      "Learn about Dheeraj Carpenter, an engineering student passionate about software development, web engineering, video editing, and creative design based in India.",
+    canonical: "/about",
+    openGraphTitle: "About Dheeraj Carpenter — Engineering Student & Full-Stack Developer",
+    openGraphDescription:
       "Learn about Dheeraj Carpenter, an engineering student passionate about software development, web engineering, video editing, and creative design.",
-    url: "/about",
-    type: "profile",
-  },
-};
+    openGraphType: "profile",
+  });
+}
 
 export default async function AboutPage() {
   const [aboutContent, skills, experience, testimonials] = await Promise.all([
@@ -37,7 +35,6 @@ export default async function AboutPage() {
     getSkills(),
     getPublishedExperience(),
     getFeaturedTestimonials(),
-    getActiveServices(),
   ]);
 
   const headline = aboutContent?.headline || "About Me";
@@ -284,13 +281,11 @@ export default async function AboutPage() {
                         <div className="space-y-1.5">
                           <span className="text-caption font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5 font-mono">
                             <i className="fa-solid fa-calendar h-3 w-3" aria-hidden="true" />
-                            {edu.start_date ? new Date(edu.start_date).toLocaleDateString("en-US", { year: "numeric", month: "short" }) : ""}
+                            {formatMonthYear(edu.start_date)}
                             {" – "}
                             {edu.current
                               ? "Present"
-                              : edu.end_date
-                              ? new Date(edu.end_date).toLocaleDateString("en-US", { year: "numeric", month: "short" })
-                              : ""}
+                              : formatMonthYear(edu.end_date)}
                           </span>
                           <h3 className="text-h3 font-bold tracking-tight">
                             {edu.role}

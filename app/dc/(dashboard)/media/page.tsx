@@ -4,6 +4,7 @@ import { useState, useEffect, useRef } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { deleteStorageFile } from "@/lib/data/actions";
 import { Button, Input, Card, Label } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface StorageFile {
   name: string;
@@ -16,6 +17,7 @@ interface StorageFile {
 }
 
 export default function MediaLibraryPage() {
+  const toast = useAdminToast();
   const [bucket, setBucket] = useState<"images" | "resume">("images");
   const [files, setFiles] = useState<StorageFile[]>([]);
   const [loading, setLoading] = useState(true);
@@ -64,13 +66,19 @@ export default function MediaLibraryPage() {
   };
 
   const handleDelete = async (fileName: string) => {
-    if (!confirm(`Are you sure you want to delete "${fileName}"? This cannot be undone.`)) return;
+    const confirmed = await toast.confirm({
+      title: "Delete File",
+      message: `Are you sure you want to delete "${fileName}"? This cannot be undone.`,
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     try {
       await deleteStorageFile(bucket, fileName);
       setFiles(files.filter((f) => f.name !== fileName));
+      toast.success("File deleted", fileName);
     } catch (err) {
       const error = err as Error;
-      alert(`Failed to delete file: ${error.message}`);
+      toast.error("Failed to delete file", error.message);
     }
   };
 
@@ -80,7 +88,7 @@ export default function MediaLibraryPage() {
 
     // Limit to 5MB
     if (selectedFile.size > 5 * 1024 * 1024) {
-      alert("File size exceeds 5MB limit.");
+      toast.error("File too large", "File size exceeds 5MB limit.");
       return;
     }
 

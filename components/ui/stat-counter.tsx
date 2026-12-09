@@ -41,14 +41,15 @@ export function StatCounter({
   }, []);
 
   useEffect(() => {
-    if (!isInView || hasStarted) return;
-    setHasStarted(true);
+    if (!isInView) return;
 
-    // Respect reduced motion: jump to final value immediately
-    if (reducedMotion.current) {
+    // Respect reduced motion or subsequent dynamic updates: jump cleanly
+    if (reducedMotion.current || hasStarted) {
       setDisplayed(value);
       return;
     }
+
+    setHasStarted(true);
 
     const delayMs = delay * 1000;
     const startTime = performance.now() + delayMs;

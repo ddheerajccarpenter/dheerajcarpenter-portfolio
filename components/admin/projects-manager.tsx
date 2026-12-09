@@ -172,7 +172,12 @@ export function ProjectsManager({ initialProjects }: { initialProjects: Project[
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this project?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Project",
+      message: "Are you sure you want to delete this project?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setIsSubmitting(true);
     try {
       await deleteProject(id);

@@ -4,25 +4,21 @@ import { Badge } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
+import { formatMonthYear } from "@/lib/utils";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Experience & Education — Dheeraj Carpenter",
-  description:
-    "Engineering education, developer roles, milestones, and technical background of Dheeraj Carpenter.",
-  alternates: {
-    canonical: "/experience",
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("experience", {
     title: "Experience & Education — Dheeraj Carpenter",
     description:
       "Engineering education, developer roles, milestones, and technical background of Dheeraj Carpenter.",
-    url: "/experience",
-    type: "profile",
-  },
-};
+    canonical: "/experience",
+    openGraphType: "profile",
+  });
+}
 
 const TYPE_ICONS = {
   work: "fa-solid fa-briefcase",
@@ -122,13 +118,11 @@ export default async function ExperiencePage() {
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <span className="text-caption font-semibold uppercase tracking-wider text-muted font-mono flex items-center gap-1.5">
                           <i className="fa-solid fa-calendar h-3 w-3" aria-hidden="true" />
-                          {exp.start_date ? new Date(exp.start_date).toLocaleDateString("en-US", { year: "numeric", month: "short" }) : ""}
+                          {formatMonthYear(exp.start_date)}
                           {" — "}
                           {exp.current
                             ? "Present"
-                            : exp.end_date
-                            ? new Date(exp.end_date).toLocaleDateString("en-US", { year: "numeric", month: "short" })
-                            : ""}
+                            : formatMonthYear(exp.end_date)}
                         </span>
                         <Badge variant="pill" className="text-caption font-mono uppercase">
                           {typeLabel}

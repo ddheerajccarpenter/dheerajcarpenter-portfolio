@@ -109,7 +109,10 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const { settings } = await getPublicBootstrapData();
+  const { settings, social_links } = await getPublicBootstrapData();
+  const sameAs = social_links
+    .map((l) => l.url)
+    .filter((u) => /^https?:\/\//i.test(u));
   const defaultTheme = (settings?.default_theme as "system" | "light" | "dark") || "system";
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
   let supabaseOrigin: string | null = null;
@@ -129,8 +132,11 @@ export default async function RootLayout({
     >
       <head>
         {/* Entity Schemas for Google Knowledge Graph, Perplexity, Gemini, ChatGPT Search */}
-        <PersonJsonLd />
-        <WebSiteJsonLd />
+        <PersonJsonLd sameAs={sameAs} />
+        <WebSiteJsonLd
+          name={settings?.site_title}
+          description={settings?.site_description}
+        />
 
         {/* DNS prefetch & Preconnect for high-speed Supabase data & assets */}
         {supabaseOrigin && (

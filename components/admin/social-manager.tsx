@@ -8,6 +8,7 @@ import { socialLinkSchema, type SocialLinkValues } from "@/lib/validators";
 import { createSocialLink, updateSocialLink, deleteSocialLink } from "@/lib/data/actions";
 import { normalizeUrl } from "@/lib/utils";
 import { Button, Input, Label, Card, Badge } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface SocialLink {
   id: string;
@@ -19,6 +20,7 @@ interface SocialLink {
 
 export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) {
   const router = useRouter();
+  const toast = useAdminToast();
   const [links, setLinks] = useState<SocialLink[]>(initialLinks);
   const [editingLink, setEditingLink] = useState<SocialLink | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -101,7 +103,12 @@ export function SocialManager({ initialLinks }: { initialLinks: SocialLink[] }) 
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this social link?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Social Link",
+      message: "Are you sure you want to delete this social link?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setIsSubmitting(true);
     try {
       await deleteSocialLink(id);

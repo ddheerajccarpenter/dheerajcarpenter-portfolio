@@ -49,18 +49,24 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
 
     try {
       if (editingItem.id) {
+        const previous = items;
         setItems((prev) =>
           prev.map((i) => (i.id === editingItem.id ? ({ ...i, ...editingItem } as Testimonial) : i))
         );
-        await updateTestimonial(editingItem.id, {
-          quote: editingItem.quote,
-          author_name: editingItem.author_name,
-          author_role: editingItem.author_role,
-          company: editingItem.company || null,
-          avatar_url: editingItem.avatar_url || null,
-          featured: Boolean(editingItem.featured),
-          order: Number(editingItem.order ?? 0),
-        });
+        try {
+          await updateTestimonial(editingItem.id, {
+            quote: editingItem.quote,
+            author_name: editingItem.author_name,
+            author_role: editingItem.author_role,
+            company: editingItem.company || null,
+            avatar_url: editingItem.avatar_url || null,
+            featured: Boolean(editingItem.featured),
+            order: Number(editingItem.order ?? 0),
+          });
+        } catch (updateErr) {
+          setItems(previous);
+          throw updateErr;
+        }
         toast.success("Testimonial updated", editingItem.author_name);
       } else {
         const created = await createTestimonial({
@@ -88,7 +94,12 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this testimonial?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Testimonial",
+      message: "Are you sure you want to delete this testimonial?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setLoading(true);
     try {
       await deleteTestimonial(id);
@@ -109,6 +120,7 @@ export function TestimonialsManager({ initialTestimonials }: TestimonialsManager
       await updateTestimonial(item.id, { featured: nextVal });
       toast.success(nextVal ? "Featured recommendation" : "Removed from featured", item.author_name);
     } catch (err) {
+      setItems((prev) => prev.map((i) => (i.id === item.id ? { ...i, featured: !nextVal } : i)));
       const error = err as Error;
       toast.error("Failed to update status", error.message);
     }

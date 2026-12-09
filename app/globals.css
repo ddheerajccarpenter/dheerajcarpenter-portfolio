@@ -10,14 +10,7 @@
   font-display: swap;
 }
 
-/* ── Global scrollbar hide ── */
-* {
-  scrollbar-width: none;          /* Firefox */
-  -ms-overflow-style: none;       /* IE / Edge */
-}
-*::-webkit-scrollbar {
-  display: none;                  /* Chrome / Safari / WebKit */
-}
+/* ── Accessible subtle scrollbars (use .no-scrollbar where hidden bars are desired) ── */
 
 /*
  * Design tokens — Timeless Minimalist Studio Aesthetic
@@ -150,10 +143,6 @@
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;
     overflow-x: clip;
-    user-select: none;
-    -webkit-user-select: none;
-    -moz-user-select: none;
-    -ms-user-select: none;
   }
 
   /* ── Subtle fabric/linen grain texture overlay (10% visible with 0.3s inertial scroll lag) ── */
@@ -163,7 +152,7 @@
     content: "";
     position: fixed;
     inset: -256px;
-    z-index: 9999;
+    z-index: 30;
     pointer-events: none;
     background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='256' height='256'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='matrix' values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  2 0 0 0 -0.8'/%3E%3C/filter%3E%3Crect width='256' height='256' filter='url(%23grain)'/%3E%3C/svg%3E");
     background-repeat: repeat;
@@ -934,7 +923,7 @@
   100% { opacity: 1; transform: scale(1); }
 }
 
-/* Page content reveal animation */
+/* Page content reveal & modal/card entrance animations */
 @utility animate-page-reveal {
   animation: pageReveal 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -946,6 +935,32 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@utility animate-fade-in {
+  animation: fadeInSimple 240ms ease-out forwards;
+}
+@keyframes fadeInSimple {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@utility animate-scale-in {
+  animation: alertScaleIn 260ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@utility animate-dialog-enter {
+  animation: dialogEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+@keyframes dialogEnter {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
   }
 }
 
@@ -1074,6 +1089,9 @@ html[data-theme-transition="fast"] ::view-transition-new(root) {
   .animate-clip-reveal-h,
   .animate-shimmer,
   .animate-page-reveal,
+  .animate-fade-in,
+  .animate-scale-in,
+  .animate-dialog-enter,
   .animate-drawer-up {
     animation: none !important;
     opacity: 1 !important;

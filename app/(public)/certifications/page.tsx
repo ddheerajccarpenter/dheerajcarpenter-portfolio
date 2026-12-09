@@ -4,25 +4,20 @@ import { Card, Button } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Certifications & Credentials — Dheeraj Carpenter",
-  description:
-    "Technical certifications, verified course completions, and software credentials earned by Dheeraj Carpenter.",
-  alternates: {
-    canonical: "/certifications",
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("certifications", {
     title: "Certifications & Credentials — Dheeraj Carpenter",
     description:
       "Technical certifications, verified course completions, and software credentials earned by Dheeraj Carpenter.",
-    url: "/certifications",
-    type: "profile",
-  },
-};
+    canonical: "/certifications",
+    openGraphType: "profile",
+  });
+}
 
 export default async function PublicCertificationsPage() {
   const certifications = await getPublishedCertifications();

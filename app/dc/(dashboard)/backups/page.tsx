@@ -1,13 +1,46 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { exportDatabaseContent } from "@/lib/data/actions";
+import { createClient } from "@/lib/supabase/client";
 import { Button, Card } from "@/components/ui";
+
+interface ExportRecord {
+  type: string;
+  name: string;
+  size: string;
+  status: string;
+  date: string;
+}
 
 export default function BackupCenterPage() {
   const [isExporting, setIsExporting] = useState(false);
   const [success, setSuccess] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [exportHistory, setExportHistory] = useState<ExportRecord[]>([]);
+  const [bucketStatus, setBucketStatus] = useState<{ images: string; resume: string }>({
+    images: "CHECKING",
+    resume: "CHECKING",
+  });
+
+  useEffect(() => {
+    const checkBuckets = async () => {
+      try {
+        const supabase = createClient();
+        const [imgRes, resRes] = await Promise.all([
+          supabase.storage.from("images").list("", { limit: 1 }),
+          supabase.storage.from("resume").list("", { limit: 1 }),
+        ]);
+        setBucketStatus({
+          images: imgRes.error ? "UNAVAILABLE" : "ONLINE",
+          resume: resRes.error ? "UNAVAILABLE" : "ONLINE",
+        });
+      } catch {
+        setBucketStatus({ images: "UNAVAILABLE", resume: "UNAVAILABLE" });
+      }
+    };
+    checkBuckets();
+  }, []);
 
   const handleExport = async () => {
     setIsExporting(true);
@@ -16,20 +49,30 @@ export default function BackupCenterPage() {
 
     try {
       const data = await exportDatabaseContent();
+      const jsonText = JSON.stringify(data, null, 2);
+      const blob = new Blob([jsonText], { type: "application/json;charset=utf-8" });
+      const blobUrl = URL.createObjectURL(blob);
+      const fileName = `dheerajcarpenter_backup_${new Date().toISOString().slice(0, 10)}.json`;
 
-      // Convert to JSON and trigger client-side download
-      const jsonString = `data:text/json;charset=utf-8,${encodeURIComponent(
-        JSON.stringify(data, null, 2)
-      )}`;
       const downloadAnchor = document.createElement("a");
-      downloadAnchor.setAttribute("href", jsonString);
-      
-      const dateString = new Date().toISOString().slice(0, 10);
-      downloadAnchor.setAttribute("download", `dheerajcarpenter_backup_${dateString}.json`);
-      
+      downloadAnchor.setAttribute("href", blobUrl);
+      downloadAnchor.setAttribute("download", fileName);
       document.body.appendChild(downloadAnchor);
       downloadAnchor.click();
       downloadAnchor.remove();
+      URL.revokeObjectURL(blobUrl);
+
+      const sizeKb = `${Math.max(1, Math.round(blob.size / 1024))} KB`;
+      setExportHistory((prev) => [
+        {
+          type: "Manual JSON Export",
+          name: fileName,
+          size: sizeKb,
+          status: "Completed",
+          date: new Date().toLocaleTimeString(),
+        },
+        ...prev,
+      ]);
 
       setSuccess("Database contents exported and downloaded successfully.");
       setTimeout(() => setSuccess(null), 4000);
@@ -41,13 +84,6 @@ export default function BackupCenterPage() {
       setIsExporting(false);
     }
   };
-
-  // Mock list of previous backups for UI completion
-  const mockBackups = [
-    { type: "Manual Export", name: "dheerajcarpenter_backup_2026-06-20.json", size: "84 KB", status: "Completed", date: "1 day ago" },
-    { type: "System Auto-Backup", name: "auto_db_snapshot_prod_week24.sql", size: "128 KB", status: "Completed", date: "5 days ago" },
-    { type: "Storage Archive", name: "images_bucket_backup_2026-06-15.tar.gz", size: "14.2 MB", status: "Completed", date: "6 days ago" },
-  ];
 
   return (
     <div className="space-y-6 max-w-[800px]">
@@ -84,7 +120,7 @@ export default function BackupCenterPage() {
               Export all CMS tables (site settings, home/about sections, projects, experience, skills, certifications, social links, and SEO metadata) as a type-safe JSON document.
             </p>
             <div className="text-[11px] text-muted space-y-1 pt-1">
-              <p>• Tables included: <span className="text-foreground font-semibold">9 tables</span></p>
+              <p>• Tables included: <span className="text-foreground font-semibold">13 tables</span></p>
               <p>• Output Format: <span className="text-foreground font-semibold">JSON UTF-8</span></p>
               <p>• Backup Status: <span className="text-foreground font-semibold">Ready</span></p>
             </div>
@@ -118,11 +154,11 @@ export default function BackupCenterPage() {
             <div className="text-[11px] text-muted space-y-2 pt-1">
               <div className="flex justify-between items-center">
                 <span>images/ (Images & media)</span>
-                <span className="text-[9px] font-bold bg-foreground text-background px-1.5 py-0.2 rounded-sm">ONLINE</span>
+                <span className="text-[9px] font-bold bg-foreground text-background px-1.5 py-0.2 rounded-sm">{bucketStatus.images}</span>
               </div>
               <div className="flex justify-between items-center">
                 <span>resume/ (Documents & PDFs)</span>
-                <span className="text-[9px] font-bold bg-foreground text-background px-1.5 py-0.2 rounded-sm">ONLINE</span>
+                <span className="text-[9px] font-bold bg-foreground text-background px-1.5 py-0.2 rounded-sm">{bucketStatus.resume}</span>
               </div>
             </div>
           </div>
@@ -152,15 +188,23 @@ export default function BackupCenterPage() {
               </tr>
             </thead>
             <tbody className="divide-y divide-border">
-              {mockBackups.map((bk, i) => (
-                <tr key={i} className="hover:bg-surface/30 transition-colors">
-                  <td className="py-3 font-semibold text-foreground">{bk.type}</td>
-                  <td className="py-3 text-muted font-mono text-caption">{bk.name}</td>
-                  <td className="py-3 text-muted">{bk.size}</td>
-                  <td className="py-3 text-foreground font-semibold">{bk.status}</td>
-                  <td className="py-3 text-right text-muted">{bk.date}</td>
+              {exportHistory.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="py-6 text-center text-caption text-muted">
+                    No exports triggered in this session yet. Click &quot;Export Database&quot; above to download a snapshot.
+                  </td>
                 </tr>
-              ))}
+              ) : (
+                exportHistory.map((bk, i) => (
+                  <tr key={i} className="hover:bg-surface/30 transition-colors">
+                    <td className="py-3 font-semibold text-foreground">{bk.type}</td>
+                    <td className="py-3 text-muted font-mono text-caption">{bk.name}</td>
+                    <td className="py-3 text-muted">{bk.size}</td>
+                    <td className="py-3 text-foreground font-semibold">{bk.status}</td>
+                    <td className="py-3 text-right text-muted">{bk.date}</td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>

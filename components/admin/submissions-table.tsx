@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { markSubmissionRead, deleteSubmission } from "@/lib/data/actions";
 import { Button } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 import { cn } from "@/lib/utils";
 
 interface Submission {
@@ -18,6 +19,7 @@ interface Submission {
 
 export function SubmissionsTable({ submissions }: { submissions: Submission[] }) {
   const router = useRouter();
+  const toast = useAdminToast();
   const [items, setItems] = useState<Submission[]>(submissions);
   const [loadingId, setLoadingId] = useState<string | null>(null);
 
@@ -30,25 +32,32 @@ export function SubmissionsTable({ submissions }: { submissions: Submission[] })
     try {
       await markSubmissionRead(id);
       setItems((prev) => prev.map((s) => (s.id === id ? { ...s, is_read: true } : s)));
+      toast.success("Marked as read");
       router.refresh();
     } catch (err) {
-      console.error(err);
-      alert("Failed to mark as read");
+      const error = err as Error;
+      toast.error("Failed to mark as read", error.message);
     } finally {
       setLoadingId(null);
     }
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this submission?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Submission",
+      message: "Are you sure you want to delete this submission?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setLoadingId(id);
     try {
       await deleteSubmission(id);
       setItems((prev) => prev.filter((s) => s.id !== id));
+      toast.success("Submission deleted");
       router.refresh();
     } catch (err) {
-      console.error(err);
-      alert("Failed to delete submission");
+      const error = err as Error;
+      toast.error("Failed to delete submission", error.message);
     } finally {
       setLoadingId(null);
     }

@@ -1,4 +1,4 @@
-import { getAdminNotes } from "@/lib/data/public";
+import { getPublicNotes } from "@/lib/data/public";
 import { Container } from "@/components/layout/container";
 import { Card, Badge } from "@/components/ui";
 import { SkeletonWrapper } from "@/components/ui/skeleton-wrapper";
@@ -25,7 +25,7 @@ export const metadata: Metadata = {
 };
 
 export default async function PublicNotesPage() {
-  const notes = await getAdminNotes();
+  const notes = await getPublicNotes();
 
   return (
     <SkeletonWrapper pageType="projects">

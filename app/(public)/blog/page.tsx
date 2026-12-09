@@ -4,25 +4,21 @@ import { Container } from "@/components/layout/container";
 import { Card, Badge } from "@/components/ui";
 import { AnimateIn } from "@/components/ui/animate-in";
 import { BreadcrumbJsonLd } from "@/components/seo/json-ld";
+import { buildPageMetadata } from "@/lib/seo";
 import type { Metadata } from "next";
 
 export const revalidate = 3600;
 
-export const metadata: Metadata = {
-  title: "Articles & Engineering Insights — Dheeraj Carpenter",
-  description:
-    "Technical articles, tutorials, engineering write-ups, and guides on full-stack web development, TypeScript, and design by Dheeraj Carpenter.",
-  alternates: {
-    canonical: "/blog",
-  },
-  openGraph: {
+export async function generateMetadata(): Promise<Metadata> {
+  return buildPageMetadata("blog", {
     title: "Articles & Engineering Insights — Dheeraj Carpenter",
     description:
+      "Technical articles, tutorials, engineering write-ups, and guides on full-stack web development, TypeScript, and design by Dheeraj Carpenter.",
+    canonical: "/blog",
+    openGraphDescription:
       "Technical articles, tutorials, engineering write-ups, and guides on full-stack web development, TypeScript, and design.",
-    url: "/blog",
-    type: "website",
-  },
-};
+  });
+}
 
 export default async function BlogPage() {
   const posts = await getPublishedPosts();

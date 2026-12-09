@@ -4,12 +4,14 @@ import { useState } from "react";
 import type { AuditLog } from "@/types/database";
 import { clearAuditLogs } from "@/lib/data/actions";
 import { Button, Input, Card, Badge } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface AuditLogsViewProps {
   initialLogs: AuditLog[];
 }
 
 export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
+  const toast = useAdminToast();
   const [logs, setLogs] = useState<AuditLog[]>(initialLogs);
   const [searchQuery, setSearchQuery] = useState("");
   const [moduleFilter, setModuleFilter] = useState<string>("all");
@@ -27,13 +29,20 @@ export function AuditLogsView({ initialLogs }: AuditLogsViewProps) {
   });
 
   const handleClear = async () => {
-    if (!confirm("Are you sure you want to clear all audit logs?")) return;
+    const confirmed = await toast.confirm({
+      title: "Clear Audit Logs",
+      message: "Are you sure you want to clear all audit logs?",
+      confirmLabel: "Clear All",
+    });
+    if (!confirmed) return;
     setLoading(true);
     try {
       await clearAuditLogs();
       setLogs([]);
+      toast.success("Audit logs cleared");
     } catch (err) {
-      console.error(err);
+      const error = err as Error;
+      toast.error("Failed to clear audit logs", error.message);
     } finally {
       setLoading(false);
     }

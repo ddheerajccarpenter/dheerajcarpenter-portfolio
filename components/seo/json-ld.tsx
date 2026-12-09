@@ -2,11 +2,23 @@ import type { Project, BlogPost } from "@/types/database";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://dheerajcarpenter.vercel.app";
 
+function safeJsonLd(data: unknown): string {
+  return JSON.stringify(data).replace(/</g, "\\u003c");
+}
+
 /**
  * PersonJsonLd — Core Entity Schema for Dheeraj Carpenter.
  * Establishes authority for Google Knowledge Graph, Perplexity, ChatGPT Search, and Gemini.
  */
-export function PersonJsonLd() {
+export function PersonJsonLd({ sameAs }: { sameAs?: string[] } = {}) {
+  const defaultSameAs = [
+    "https://github.com/ddheerajccarpenter",
+    "https://linkedin.com/in/dheerajcarpenter",
+    "https://twitter.com/dheerajcarpenter",
+  ];
+  const resolvedSameAs =
+    sameAs && sameAs.length > 0 ? sameAs : defaultSameAs;
+
   const schema = {
     "@context": "https://schema.org",
     "@type": "Person",
@@ -18,11 +30,7 @@ export function PersonJsonLd() {
     jobTitle: "Software Engineer",
     description:
       "Dheeraj Carpenter is a software engineer and engineering student specializing in TypeScript, Next.js, React, and modern full-stack web applications.",
-    sameAs: [
-      "https://github.com/ddheerajccarpenter",
-      "https://linkedin.com/in/dheerajcarpenter",
-      "https://twitter.com/dheerajcarpenter",
-    ],
+    sameAs: resolvedSameAs,
     knowsAbout: [
       "TypeScript",
       "JavaScript",
@@ -53,7 +61,7 @@ export function PersonJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }
@@ -61,14 +69,18 @@ export function PersonJsonLd() {
 /**
  * WebSiteJsonLd — WebSite schema for search indexing and sitelinks.
  */
-export function WebSiteJsonLd() {
+export function WebSiteJsonLd({
+  name,
+  description,
+}: { name?: string; description?: string } = {}) {
   const schema = {
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${SITE_URL}/#website`,
     url: SITE_URL,
-    name: "Dheeraj Carpenter",
+    name: name || "Dheeraj Carpenter",
     description:
+      description ||
       "Official portfolio, projects, articles, and technical notes of Dheeraj Carpenter.",
     publisher: {
       "@id": `${SITE_URL}/#person`,
@@ -79,7 +91,7 @@ export function WebSiteJsonLd() {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }
@@ -115,7 +127,7 @@ export function ProjectJsonLd({ project }: { project: Project }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }
@@ -152,7 +164,7 @@ export function ArticleJsonLd({ post }: { post: BlogPost }) {
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }
@@ -181,7 +193,7 @@ export function FaqJsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }
@@ -208,7 +220,7 @@ export function BreadcrumbJsonLd({
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
+      dangerouslySetInnerHTML={{ __html: safeJsonLd(schema) }}
     />
   );
 }

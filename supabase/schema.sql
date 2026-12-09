@@ -349,8 +349,8 @@ DROP POLICY IF EXISTS "Profiles: admin delete" ON public.profiles;
 DROP POLICY IF EXISTS "Profiles full access" ON public.profiles;
 
 CREATE POLICY "Profiles: read own or admin"   ON public.profiles FOR SELECT USING (id = auth.uid() OR public.is_admin());
-CREATE POLICY "Profiles: update own or admin" ON public.profiles FOR UPDATE USING (id = auth.uid() OR public.is_admin()) WITH CHECK (id = auth.uid() OR public.is_admin());
-CREATE POLICY "Profiles: admin insert"         ON public.profiles FOR INSERT WITH CHECK (public.is_admin() OR auth.uid() = id);
+CREATE POLICY "Profiles: update own or admin" ON public.profiles FOR UPDATE USING (id = auth.uid() OR public.is_admin()) WITH CHECK (public.is_admin() OR (id = auth.uid() AND role = (SELECT p.role FROM public.profiles p WHERE p.id = auth.uid())));
+CREATE POLICY "Profiles: admin insert"         ON public.profiles FOR INSERT WITH CHECK (public.is_admin());
 CREATE POLICY "Profiles: admin delete"         ON public.profiles FOR DELETE USING (public.is_admin());
 
 -- 2. Public Content Tables (Public SELECT, Admin-only write)
@@ -435,7 +435,7 @@ CREATE INDEX IF NOT EXISTS idx_projects_slug ON public.projects(slug);
 CREATE INDEX IF NOT EXISTS idx_projects_published_order ON public.projects("order" ASC) WHERE published = true;
 CREATE INDEX IF NOT EXISTS idx_projects_featured ON public.projects("order" ASC) WHERE featured = true AND published = true;
 CREATE INDEX IF NOT EXISTS idx_blog_posts_slug ON public.blog_posts(slug);
-CREATE INDEX IF NOT EXISTS idx_blog_posts_published_order ON public.blog_posts("order" ASC, published_at DESC) WHERE published = true;
+CREATE INDEX IF NOT EXISTS idx_blog_posts_published_order ON public.blog_posts(featured DESC, published_at DESC) WHERE published = true;
 CREATE INDEX IF NOT EXISTS idx_experience_published_order ON public.experience("order" ASC, start_date DESC) WHERE published = true;
 CREATE INDEX IF NOT EXISTS idx_certifications_published_order ON public.certifications("order" ASC) WHERE published = true;
 CREATE INDEX IF NOT EXISTS idx_skills_order ON public.skills("order" ASC);

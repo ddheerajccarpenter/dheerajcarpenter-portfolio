@@ -249,9 +249,14 @@ export default function AnalyticsDashboardPage() {
     <div className="space-y-6">
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
         <div>
-          <h1 className="text-h1 font-bold tracking-tight">Analytics</h1>
+          <div className="flex items-center gap-2.5">
+            <h1 className="text-h1 font-bold tracking-tight">Analytics</h1>
+            <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded border border-border bg-surface text-muted">
+              Sample Preview
+            </span>
+          </div>
           <p className="text-small text-muted">
-            Monitor real-time audience metrics, page views, and traffic trends.
+            Preview layout using sample traffic figures. Live visitor data is tracked via Google Analytics (`G-6NR7FKV3Y1`).
           </p>
         </div>
 

@@ -1,6 +1,5 @@
 import { ImageResponse } from "next/og";
 
-export const runtime = "edge";
 export const alt = "Dheeraj Carpenter — Software Engineer & Developer";
 export const size = {
   width: 1200,

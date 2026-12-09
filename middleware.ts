@@ -19,7 +19,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const { user, response } = await updateSession(request);
+  const { user, supabase, response } = await updateSession(request);
   const isLoginRoute = pathname === "/dc/login";
 
   if (!isLoginRoute && !user) {
@@ -29,12 +29,30 @@ export async function middleware(request: NextRequest) {
     return NextResponse.redirect(loginUrl);
   }
 
-  // Authenticated users visiting login are sent to the dashboard.
-  if (isLoginRoute && user) {
-    const dashboardUrl = request.nextUrl.clone();
-    dashboardUrl.pathname = "/dc";
-    dashboardUrl.search = "";
-    return NextResponse.redirect(dashboardUrl);
+  if (user && supabase) {
+    const { data: profile } = await supabase
+      .from("profiles")
+      .select("role")
+      .eq("id", user.id)
+      .maybeSingle();
+
+    const isAdmin =
+      profile?.role === "super_admin" || profile?.role === "admin";
+
+    if (!isLoginRoute && !isAdmin) {
+      const unauthorizedUrl = request.nextUrl.clone();
+      unauthorizedUrl.pathname = "/unauthorized";
+      unauthorizedUrl.search = "";
+      return NextResponse.redirect(unauthorizedUrl);
+    }
+
+    // Verified admin users visiting login are sent to the dashboard.
+    if (isLoginRoute && isAdmin) {
+      const dashboardUrl = request.nextUrl.clone();
+      dashboardUrl.pathname = "/dc";
+      dashboardUrl.search = "";
+      return NextResponse.redirect(dashboardUrl);
+    }
   }
 
   return response;

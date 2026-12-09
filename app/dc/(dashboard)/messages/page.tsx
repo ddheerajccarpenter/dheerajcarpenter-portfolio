@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import { createClient } from "@/lib/supabase/client";
 import { markSubmissionRead, deleteSubmission } from "@/lib/data/actions";
 import { Button, Input, Card } from "@/components/ui";
+import { useAdminToast } from "@/components/admin/admin-toast";
 
 interface Submission {
   id: string;
@@ -16,6 +17,7 @@ interface Submission {
 }
 
 export default function MessagesPage() {
+  const toast = useAdminToast();
   const [messages, setMessages] = useState<Submission[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedId, setSelectedId] = useState<string | null>(null);
@@ -61,14 +63,21 @@ export default function MessagesPage() {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this message?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Message",
+      message: "Are you sure you want to delete this message?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setMutatingId(id);
     try {
       await deleteSubmission(id);
       setMessages((prev) => prev.filter((m) => m.id !== id));
       if (selectedId === id) setSelectedId(null);
+      toast.success("Message deleted");
     } catch (err) {
-      alert("Failed to delete message");
+      const error = err as Error;
+      toast.error("Failed to delete message", error.message);
     } finally {
       setMutatingId(null);
     }

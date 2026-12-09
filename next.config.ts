@@ -8,11 +8,11 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
 
   eslint: {
-    ignoreDuringBuilds: true,
+    ignoreDuringBuilds: false,
   },
 
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
 
   images: {
@@ -29,7 +29,6 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: [
       "motion",
-      "framer-motion",
       "@supabase/supabase-js",
     ],
   },

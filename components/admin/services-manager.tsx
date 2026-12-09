@@ -93,7 +93,12 @@ export function ServicesManager({ initialServices }: ServicesManagerProps) {
   };
 
   const handleDelete = async (id: string) => {
-    if (!confirm("Are you sure you want to delete this service offering?")) return;
+    const confirmed = await toast.confirm({
+      title: "Delete Service",
+      message: "Are you sure you want to delete this service offering?",
+      confirmLabel: "Delete",
+    });
+    if (!confirmed) return;
     setLoading(true);
     try {
       await deleteServiceOffering(id);

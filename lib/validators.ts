@@ -173,3 +173,73 @@ export const certificationSchema = z.object({
   order: z.number().default(0),
 });
 export type CertificationValues = z.infer<typeof certificationSchema>;
+
+const optionalMediaUrlSchema = z
+  .union([z.string(), z.null(), z.undefined()])
+  .transform((val) => {
+    if (!val) return null;
+    const trimmed = val.trim();
+    if (!trimmed) return null;
+    if (/^data:image\/(png|jpe?g|gif|webp|avif|svg\+xml);base64,/i.test(trimmed)) {
+      return trimmed;
+    }
+    return normalizeUrlOrNull(trimmed);
+  });
+
+/** Testimonial editor. */
+export const testimonialSchema = z.object({
+  quote: z.string().min(1, "Quote is required"),
+  author_name: z.string().min(1, "Author name is required"),
+  author_role: z.string().min(1, "Author role is required"),
+  company: z.string().nullable().optional().default(null),
+  avatar_url: optionalMediaUrlSchema.optional().default(null),
+  featured: z.boolean().default(true),
+  order: z.number().default(0),
+});
+
+/** Service offering editor. */
+export const serviceOfferingSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  tagline: z.string().default(""),
+  description: z.string().default(""),
+  deliverables: z.array(z.string()).default([]),
+  price_range: z.string().nullable().optional().default(null),
+  icon: z.string().nullable().optional().default(null),
+  active: z.boolean().default(true),
+  order: z.number().default(0),
+});
+
+/** Blog post editor. */
+export const blogPostSchema = z.object({
+  slug: z.string().min(1, "Slug is required").regex(/^[a-z0-9-]+$/, "Slug must be lowercase, letters, numbers, hyphens"),
+  title: z.string().min(1, "Title is required"),
+  excerpt: z.string().default(""),
+  content: z.string().min(1, "Content is required"),
+  cover_url: optionalMediaUrlSchema.optional().default(null),
+  tags: z.array(z.string()).default([]),
+  reading_time_minutes: z.number().int().min(1).default(5),
+  published: z.boolean().default(false),
+  featured: z.boolean().default(false),
+  published_at: z.string().nullable().optional().default(null),
+});
+
+/** Admin note editor. */
+export const adminNoteSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  content: z.string().default(""),
+  pinned: z.boolean().default(false),
+  completed: z.boolean().default(false),
+  color: z.string().nullable().optional().default(null),
+  image_url: optionalMediaUrlSchema.optional().default(null),
+});
+
+/** Public notification editor. */
+export const publicNotificationSchema = z.object({
+  title: z.string().min(1, "Title is required"),
+  message: z.string().min(1, "Message is required"),
+  type: z.enum(["info", "announcement", "alert", "success"]).default("info"),
+  active: z.boolean().default(true),
+});
+
+/** User role assignment. */
+export const profileRoleSchema = z.enum(["super_admin", "admin", "editor"]);
